@@ -10,61 +10,61 @@
     <link>https://lukebest.github.io/README</link>
     <guid>https://lukebest.github.io/README</guid>
     <description>About this OKF knowledge wiki</description>
-    <pubDate>Mon, 30 Nov 2026 01:09:22 GMT</pubDate>
-  </item><item>
-    <title>Update Log</title>
-    <link>https://lukebest.github.io/log</link>
-    <guid>https://lukebest.github.io/log</guid>
-    <description>Bundle update history</description>
-    <pubDate>Mon, 30 Nov 2026 01:09:22 GMT</pubDate>
+    <pubDate>Tue, 01 Dec 2026 01:08:49 GMT</pubDate>
   </item><item>
     <title>Schema</title>
     <link>https://lukebest.github.io/SCHEMA</link>
     <guid>https://lukebest.github.io/SCHEMA</guid>
     <description>OKF wiki schema and tag taxonomy</description>
-    <pubDate>Mon, 30 Nov 2026 01:09:22 GMT</pubDate>
+    <pubDate>Tue, 01 Dec 2026 01:08:49 GMT</pubDate>
+  </item><item>
+    <title>Update Log</title>
+    <link>https://lukebest.github.io/log</link>
+    <guid>https://lukebest.github.io/log</guid>
+    <description>Bundle update history</description>
+    <pubDate>Tue, 01 Dec 2026 01:08:49 GMT</pubDate>
   </item><item>
     <title>AI Infra LLM Wiki</title>
     <link>https://lukebest.github.io/</link>
     <guid>https://lukebest.github.io/</guid>
     <description>Open Knowledge Format 知识库 — AI 基础设施、互连网络、晶圆级加速器与 LLM 推理系统</description>
-    <pubDate>Mon, 30 Nov 2026 01:09:22 GMT</pubDate>
+    <pubDate>Tue, 01 Dec 2026 01:08:49 GMT</pubDate>
   </item><item>
     <title>index</title>
     <link>https://lukebest.github.io/papers/</link>
     <guid>https://lukebest.github.io/papers/</guid>
-    <description>Paper HBF-EventLab - 上海交大 / 华中科大 / 中国地质大学 — OCP HBF v0.7.0 事务级离散事件仿真，时序参数尚未对照硬件校准；与 RTX 5070 上 Qwen3-0.6B F16 真实执行拼接，TTFT 从零等待基线 6.392 ms 到覆盖 28 层 FFN 的 20.166 ms，平均 TPOT 从 4.872 ms 到 18.647 ms MixMoMo - 北京大学 / 天津大学 — OnePlus 15（Snapdragon 8 Elite Gen 5）与 OnePlus 13（Snapdragon 8 Elite）板测；三模型五基准平均 de...</description>
-    <pubDate>Mon, 30 Nov 2026 01:07:54 GMT</pubDate>
+    <description>Paper Upright DRAM on Logic - 复旦 / Trace Intelligence / 爱丁堡 — MPU 直立 DRAM 立方体立在光刻尺寸逻辑裸片上；已演示凸点间距下达 2.6 TB/s（旁置 HBM 8.9 TB/s），投影间距下达 45.2 TB/s（旁置 HBM 14.9 TB/s，受压降限制）；8B–70B 在 12 ms TPOT 下 decode 吞吐为旁置 HBM 的 2.1–2.4×（主机步进按 H100 拟合） NoP Generator - 复旦大学 — Network-on-Package 协同设计；七个商用处理器/加速器基准、100 万颗产量...</description>
+    <pubDate>Tue, 01 Dec 2026 01:07:11 GMT</pubDate>
+  </item><item>
+    <title>3D-Stacked AI Chip</title>
+    <link>https://lukebest.github.io/concepts/3d-stacked-ai-chip</link>
+    <guid>https://lukebest.github.io/concepts/3d-stacked-ai-chip</guid>
+    <description>3D 堆叠 AI 芯片：TSV 垂直堆叠 DRAM bank 于 AI core 之上，分布式内存与专用总线带来带宽扩展与利用率新挑战</description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+  </item><item>
+    <title>3D Stacking Technologies</title>
+    <link>https://lukebest.github.io/concepts/3d-stacking-technologies</link>
+    <guid>https://lukebest.github.io/concepts/3d-stacking-technologies</guid>
+    <description>3D 集成三路线对垒：TSV-based (via-middle 商业主流)、Monolithic 3D (实验性高密度)、Hybrid Bonding (Cu-Cu 是 2024 商业现实)；对 3D NoC 设计的根本含义对比</description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
     <title>Disaggregated Inference</title>
     <link>https://lukebest.github.io/concepts/disaggregated-inference</link>
     <guid>https://lukebest.github.io/concepts/disaggregated-inference</guid>
     <description>解耦推理：attention/FFN 分离部署，独立扩展，batch 聚合</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
-    <title>End-to-End Memory Data Path</title>
-    <link>https://lukebest.github.io/concepts/end-to-end-memory-data-path</link>
-    <guid>https://lukebest.github.io/concepts/end-to-end-memory-data-path</guid>
-    <description>存储篇综合（Day 17-22）：load 全路径 AMAT 层级展开、内存墙时间线、一致性决策树、同步成本量级、WSE 消除 off-chip 的简化路径</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    <title>DRAM and Memory System</title>
+    <link>https://lukebest.github.io/concepts/dram-memory-system</link>
+    <guid>https://lukebest.github.io/concepts/dram-memory-system</guid>
+    <description>DRAM 访问时序与 Row Buffer、Channel/Bank 并行、DDR/HBM 带宽公式、内存墙与 Roofline Ridge Point、WSE 分布式 SRAM 对 HBM 的绕过</description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
   </item><item>
-    <title>Heterogeneous Inference</title>
-    <link>https://lukebest.github.io/concepts/heterogeneous-inference</link>
-    <guid>https://lukebest.github.io/concepts/heterogeneous-inference</guid>
-    <description>GPU + LPU 异构推理，分别优化 prefill/decode</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Numeric Formats for AI Hardware</title>
-    <link>https://lukebest.github.io/concepts/numeric-formats-ai-hardware</link>
-    <guid>https://lukebest.github.io/concepts/numeric-formats-ai-hardware</guid>
-    <description>IEEE 754 浮点与 AI 数据格式（FP32/FP16/BF16/FP8/INT8）的精度、动态范围与硬件面积权衡</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
-  </item><item>
-    <title>Prefill-Decode Resource Divergence</title>
-    <link>https://lukebest.github.io/concepts/prefill-decode-divergence</link>
-    <guid>https://lukebest.github.io/concepts/prefill-decode-divergence</guid>
-    <description>Prefill（compute-bound）vs Decode（bandwidth-bound）资源需求正交，>99% 时间在 decode</description>
-    <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+    <title>DSpark Speculative Decoding</title>
+    <link>https://lukebest.github.io/concepts/dspark-speculative-decoding</link>
+    <guid>https://lukebest.github.io/concepts/dspark-speculative-decoding</guid>
+    <description>DeepSeek 半自回归 speculative decoding：并行 DFlash backbone + Markov sequential head、confidence-scheduled 负载感知 verify，V4 生产 +60–85% 单用户速度</description>
+    <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
   </item>
     </channel>
   </rss>
