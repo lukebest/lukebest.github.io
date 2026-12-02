@@ -1,9 +1,9 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"><url>
     <loc>https://lukebest.github.io/README</loc>
-    <lastmod>2026-12-01T01:08:49.763Z</lastmod>
+    <lastmod>2026-12-02T01:06:12.222Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/SCHEMA</loc>
-    <lastmod>2026-12-01T01:08:49.759Z</lastmod>
+    <lastmod>2026-12-02T01:06:12.218Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/analyses/ai-infra-book/ch00-preface</loc>
     <lastmod>2026-09-14T00:00:00.000Z</lastmod>
@@ -45,22 +45,22 @@
     <lastmod>2026-09-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/analyses/ai-infra-book/</loc>
-    <lastmod>2026-10-12T03:05:22.818Z</lastmod>
+    <lastmod>2026-12-01T10:01:43.916Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/analyses/cerebras-wse-vs-groq-network-comparison</loc>
-    <lastmod>2026-10-12T03:03:34.978Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/analyses/</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.316Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/analyses/waferllm-compiler-research-gaps</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.316Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/analyses/wse-nom-contradiction-analysis</loc>
-    <lastmod>2026-10-12T03:03:34.978Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.316Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/3d-stacked-ai-chip</loc>
-    <lastmod>2026-12-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/3d-stacking-technologies</loc>
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
@@ -69,7 +69,7 @@
     <lastmod>2026-11-20T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/aethereal-noc</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ai-infra-supernode</loc>
     <lastmod>2026-09-25T00:00:00.000Z</lastmod>
@@ -78,28 +78,28 @@
     <lastmod>2026-08-13T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/architecture-benchmark-methodology</loc>
-    <lastmod>2026-10-12T03:03:34.858Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.316Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/architecture-paper-reading-methodology</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.316Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/attention-residuals</loc>
     <lastmod>2026-07-30T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/basic-data-flow-processor</loc>
-    <lastmod>2026-10-12T03:03:34.858Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/black-box-epistemology</loc>
-    <lastmod>2026-10-12T03:03:34.858Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/branch-prediction</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/butterfly-min-topology</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cache-coherence</loc>
-    <lastmod>2026-10-12T03:03:34.858Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cerebras-color-mechanism</loc>
     <lastmod>2026-11-17T00:00:00.000Z</lastmod>
@@ -108,40 +108,40 @@
     <lastmod>2026-10-12T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cmp-noc-pareto-design-tradeoffs</loc>
-    <lastmod>2026-10-12T03:03:34.858Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cmx-stx</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/collective-capable-noc</loc>
     <lastmod>2026-09-03T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/constable-load-elimination</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/constraint-driven-ai-infra-design</loc>
     <lastmod>2026-09-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/core-group-dram-access</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.316Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cpu-pipeline-fundamentals</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/csa-hca</loc>
-    <lastmod>2026-10-12T03:03:34.914Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cxl-tiered-memory</loc>
     <lastmod>2026-11-26T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/cybernetics-and-scientific-methodology</loc>
-    <lastmod>2026-10-12T03:03:34.914Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/deadlock-free-routing-cdg-dally</loc>
     <lastmod>2026-11-20T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/deterministic-execution</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/deterministic-routing-dor</loc>
     <lastmod>2026-08-13T00:00:00.000Z</lastmod>
@@ -150,37 +150,37 @@
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/distributed-gemm-algorithms</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.340Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/dnn-accelerator-systolic-dataflow</loc>
     <lastmod>2026-11-27T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/dram-memory-system</loc>
-    <lastmod>2026-12-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/dsa-processor-design-tradeoffs</loc>
     <lastmod>2026-11-04T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/dsec-sandbox</loc>
-    <lastmod>2026-09-22T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/dspark-speculative-decoding</loc>
-    <lastmod>2026-12-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/duato-escape-vc-deadlock-free-routing</loc>
-    <lastmod>2026-10-12T03:03:34.878Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/end-to-end-memory-data-path</loc>
-    <lastmod>2026-12-01T00:00:00.000Z</lastmod>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/eyeriss-accelerator</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.380Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/feather-accelerator</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.380Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/flashattention-2</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.380Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/flashattention-3</loc>
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
@@ -189,19 +189,19 @@
     <lastmod>2026-11-09T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/flashdecoding-plus-plus</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/flashmoe-kernel</loc>
-    <lastmod>2026-11-06T01:05:13.842Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/flattened-butterfly-topology</loc>
     <lastmod>2026-10-06T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/flow-control-fundamentals</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.380Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/fp4-qat</loc>
-    <lastmod>2026-10-12T03:03:34.894Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.380Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/gemm-vs-gemv</loc>
     <lastmod>2026-09-23T00:00:00.000Z</lastmod>
@@ -213,25 +213,25 @@
     <lastmod>2026-11-30T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/high-radix-clos-adaptive-routing</loc>
-    <lastmod>2026-10-12T03:03:36.390Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/in-core-nonlinear-operator-acceleration</loc>
     <lastmod>2026-11-18T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/</loc>
-    <lastmod>2026-10-19T01:05:32.778Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/inference-capacity-trap</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/information-theoretic-value-model</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.380Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/instruction-level-parallelism</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/interconnection-network-cost-model</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/interconnection-network-design-space</loc>
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
@@ -240,13 +240,13 @@
     <lastmod>2026-09-25T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/interconnection-topology-metrics</loc>
-    <lastmod>2026-10-12T03:03:36.298Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/isa-design-principles</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.412Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/layout-aware-noc-flexible-dataflow</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.516Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/linear-attention-evolution</loc>
     <lastmod>2026-07-30T00:00:00.000Z</lastmod>
@@ -258,10 +258,10 @@
     <lastmod>2026-11-20T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/lpu-architecture</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.700Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/m2n-communication</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.700Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/megamoe-kernel</loc>
     <lastmod>2026-11-06T00:00:00.000Z</lastmod>
@@ -270,7 +270,7 @@
     <lastmod>2026-10-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/memory-fence-barrier</loc>
-    <lastmod>2026-10-12T03:03:36.298Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.700Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/memory-hierarchy-cache</loc>
     <lastmod>2026-10-26T00:00:00.000Z</lastmod>
@@ -279,7 +279,7 @@
     <lastmod>2026-10-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/mhc</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.700Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/mixed-precision-training</loc>
     <lastmod>2026-11-09T00:00:00.000Z</lastmod>
@@ -288,13 +288,13 @@
     <lastmod>2026-11-11T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/multi-plane-clos-topology</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/multicore-smt-nuca</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.700Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/muon-optimizer</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.700Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/network-interface-and-system-design</loc>
     <lastmod>2026-10-13T00:00:00.000Z</lastmod>
@@ -303,19 +303,19 @@
     <lastmod>2026-11-20T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/noc-fundamentals-hp-appendix-f</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.736Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/noc-research-methodology-case-studies</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/noc-router-microarchitecture</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/noc-router-pipeline-allocators</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.736Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/noc-router-pipeline-optimizations</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/numeric-formats-ai-hardware</loc>
     <lastmod>2026-11-30T00:00:00.000Z</lastmod>
@@ -336,7 +336,7 @@
     <lastmod>2026-10-07T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/plasticine-accelerator</loc>
-    <lastmod>2026-10-12T03:03:36.298Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/post-moore-architecture-frontiers</loc>
     <lastmod>2026-08-18T00:00:00.000Z</lastmod>
@@ -345,16 +345,16 @@
     <lastmod>2026-11-30T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/quantitative-architecture-fundamentals</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/reasoning-cliff</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.736Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/spada-programming-language</loc>
-    <lastmod>2026-10-12T03:03:36.390Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/srv6-source-routing</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.704Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ssd-nvme-storage-system</loc>
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
@@ -366,19 +366,19 @@
     <lastmod>2026-11-25T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/switching-elements</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.764Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/switching-networks</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.764Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/switching-principles</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.760Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/tilelang</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.764Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/tileloom-compiler</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.764Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/topology-optimization-variants</loc>
     <lastmod>2026-09-17T00:00:00.000Z</lastmod>
@@ -390,79 +390,79 @@
     <lastmod>2026-08-28T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-data-link-layer</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-memory-management</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.764Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-network-layer</loc>
-    <lastmod>2026-10-12T03:03:36.414Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.764Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-physical-layer</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-programming-models</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-resource-management</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-transaction-layer</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.872Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-transport-layer</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/ub-urpc</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.400Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/virtual-channel-flow-control</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.020Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/virtual-memory-tlb</loc>
-    <lastmod>2026-11-06T01:05:13.842Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/voxel-simulator</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.020Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/waferllm-system</loc>
     <lastmod>2026-11-17T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/wse-performance-model</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.872Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/wse-quantitative-architecture-analysis</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.880Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/concepts/wse-reduce-algorithms</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:10.864Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/bojieli-ai-infra-book</loc>
     <lastmod>2026-09-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/cassini</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/cerebras-wse</loc>
     <lastmod>2026-11-17T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/deepseek-v4</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/graphcore-ipu</loc>
-    <lastmod>2026-10-12T03:03:36.450Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/kyber-rack</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/moonshot-ai-kimi-k3</loc>
     <lastmod>2026-07-30T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/mrc</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/nvidia-groq-3-lpx</loc>
     <lastmod>2026-08-26T00:00:00.000Z</lastmod>
@@ -474,25 +474,25 @@
     <lastmod>2026-09-17T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/entities/vera-etl256</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/</loc>
-    <lastmod>2026-12-01T01:08:49.743Z</lastmod>
+    <lastmod>2026-12-02T01:06:12.218Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/log</loc>
-    <lastmod>2026-12-01T01:08:49.759Z</lastmod>
+    <lastmod>2026-12-02T01:06:12.222Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/3d-moe-complementarity-nmp-moe-decode</loc>
     <lastmod>2026-10-22T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/3dls-3d-logic-stacked-disaggregated-llm-serving</loc>
-    <lastmod>2026-10-12T03:03:41.494Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.804Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/adaptive-dhisparse-speculative-hierarchical-kv</loc>
     <lastmod>2026-10-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/aethereal-network-on-chip</loc>
-    <lastmod>2026-10-12T03:03:36.498Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/afore-afd-expert-reconfiguration</loc>
     <lastmod>2026-10-06T00:00:00.000Z</lastmod>
@@ -504,7 +504,7 @@
     <lastmod>2026-09-23T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/ai-accelerators-llm-inference</loc>
-    <lastmod>2026-10-12T03:03:36.494Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/ainfer-pd-inplace-prefill-decode-moe</loc>
     <lastmod>2026-09-04T00:00:00.000Z</lastmod>
@@ -513,7 +513,10 @@
     <lastmod>2026-07-30T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/alibaba-hpn-datacenter-network-llm</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
+  </url><url>
+    <loc>https://lukebest.github.io/papers/ambar-agentic-sandbox-memory</loc>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/amd-scheduling-data-to-compute-tdm-sdma</loc>
     <lastmod>2026-11-09T00:00:00.000Z</lastmod>
@@ -537,16 +540,16 @@
     <lastmod>2026-09-18T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/aurelia-cxl-fabric-tentacle</loc>
-    <lastmod>2026-10-12T03:03:36.378Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/balfour-tiled-cmp-noc-tradeoffs</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/basp-batch-aware-sequence-parallelism</loc>
     <lastmod>2026-09-07T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/batude-monolithic-3d-review-2011</loc>
-    <lastmod>2026-10-12T03:03:40.882Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.816Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/bloom-miraclegro-ooo-core</loc>
     <lastmod>2026-11-25T00:00:00.000Z</lastmod>
@@ -561,10 +564,10 @@
     <lastmod>2026-10-13T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/c2c-explorer-chip-to-chip-interconnect-llm</loc>
-    <lastmod>2026-10-12T03:03:41.506Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.844Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/cache-resident-llm-inference-llc</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/cachefit-cost-aware-llc-replacement</loc>
     <lastmod>2026-10-12T00:00:00.000Z</lastmod>
@@ -583,6 +586,9 @@
   </url><url>
     <loc>https://lukebest.github.io/papers/carrierkv-positional-carrier-kv</loc>
     <lastmod>2026-11-27T00:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://lukebest.github.io/papers/cascade-cost-aware-chbm-array</loc>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/causal-top-down-microarchitecture-analysis</loc>
     <lastmod>2026-10-19T00:00:00.000Z</lastmod>
@@ -603,10 +609,10 @@
     <lastmod>2026-09-08T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/cloud-scale-rpc-characterization</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/code-form-planning-llm-reasoning</loc>
-    <lastmod>2026-10-12T03:03:36.390Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/cofabric-unified-xpu-interconnection</loc>
     <lastmod>2026-09-25T00:00:00.000Z</lastmod>
@@ -615,7 +621,7 @@
     <lastmod>2026-11-09T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/collective-capable-noc-ml-accelerators</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/comet-erasure-coded-rdma-packet-tracking</loc>
     <lastmod>2026-09-22T00:00:00.000Z</lastmod>
@@ -627,10 +633,10 @@
     <lastmod>2026-11-03T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/constable-load-elimination</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/cosmos-disaggregated-memory-data-movement</loc>
-    <lastmod>2026-10-12T03:03:36.398Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/credit-dsmem-inter-cta-tiling</loc>
     <lastmod>2026-09-07T00:00:00.000Z</lastmod>
@@ -642,7 +648,7 @@
     <lastmod>2026-11-27T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dally-virtual-channel-flow-control</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.548Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dash-dual-path-hbf-moe-inference</loc>
     <lastmod>2026-08-28T00:00:00.000Z</lastmod>
@@ -651,10 +657,10 @@
     <lastmod>2026-11-13T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dennis-misunas-basic-data-flow-processor</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dice-detailed-inter-chiplet-end-to-end-phy-modeling</loc>
-    <lastmod>2026-10-12T03:04:03.718Z</lastmod>
+    <lastmod>2026-12-01T10:00:31.320Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/die-scaling-gpu-fine-grained-scheduling</loc>
     <lastmod>2026-09-23T00:00:00.000Z</lastmod>
@@ -666,7 +672,7 @@
     <lastmod>2026-09-22T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dspark-speculative-decoding</loc>
-    <lastmod>2026-10-12T03:03:36.306Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dualpace-decoupled-gpu-cpu-decoding</loc>
     <lastmod>2026-10-30T00:00:00.000Z</lastmod>
@@ -681,7 +687,7 @@
     <lastmod>2026-09-03T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dynax-sparse-attention-acceleration</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/dynbranch-speculative-subgraph-agentic</loc>
     <lastmod>2026-09-29T00:00:00.000Z</lastmod>
@@ -720,7 +726,7 @@
     <lastmod>2026-11-18T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/eyeriss-energy-efficient-cnn-accelerator</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/fancy-eviction-llm-prefix-cache</loc>
     <lastmod>2026-09-28T00:00:00.000Z</lastmod>
@@ -735,10 +741,10 @@
     <lastmod>2026-09-18T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/feather-reconfigurable-accelerator</loc>
-    <lastmod>2026-10-12T03:03:36.402Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/feero-3d-mesh-noc-stan-2008</loc>
-    <lastmod>2026-10-12T03:03:40.870Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.796Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/fengshui-chiplet-ecosystem-basic-codesign</loc>
     <lastmod>2026-09-14T00:00:00.000Z</lastmod>
@@ -750,28 +756,28 @@
     <lastmod>2026-11-11T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flashattention-2-faster-attention</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flashattention-3-asynchrony-low-precision</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flashattention-io-aware-exact-attention</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flashattention-long-vector-riscv</loc>
     <lastmod>2026-10-26T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flashdecoding-plus-plus-llm-gpu-inference</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flashmoe-fast-distributed-moe-single-kernel</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flatcake-flat-kvcache-storage</loc>
     <lastmod>2026-11-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flexinfer-on-device-llm-offloading</loc>
-    <lastmod>2026-10-12T03:03:36.390Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/flexposit-tunable-fractional-precision-llm</loc>
     <lastmod>2026-09-08T00:00:00.000Z</lastmod>
@@ -789,13 +795,16 @@
     <lastmod>2026-10-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/fovea-physical-implication-aware-wafer-scale-dse</loc>
-    <lastmod>2026-10-12T03:03:41.526Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.824Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/fuselse-intlse-logsumexp-neurips2026</loc>
     <lastmod>2026-10-29T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/gc-moe-green-context-expert-parallel</loc>
     <lastmod>2026-11-17T00:00:00.000Z</lastmod>
+  </url><url>
+    <loc>https://lukebest.github.io/papers/glimpse-edge-speculative-decoding</loc>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/gnof-gpu-native-nvme-of</loc>
     <lastmod>2026-11-23T00:00:00.000Z</lastmod>
@@ -906,7 +915,7 @@
     <lastmod>2026-08-26T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hcache-fast-state-restoration</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hccl-meta-mtia-300-collective-communication</loc>
     <lastmod>2026-08-26T00:00:00.000Z</lastmod>
@@ -915,7 +924,7 @@
     <lastmod>2026-09-10T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/heterogeneous-computing-ai-agent-inference</loc>
-    <lastmod>2026-10-12T03:03:36.318Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/heteroreason-fpga-gpu-speculative-reasoning</loc>
     <lastmod>2026-09-28T00:00:00.000Z</lastmod>
@@ -930,7 +939,7 @@
     <lastmod>2026-11-04T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hoskote-5ghz-mesh-polaris</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/host-tier-kv-npu-agent-workflows</loc>
     <lastmod>2026-11-16T00:00:00.000Z</lastmod>
@@ -942,22 +951,22 @@
     <lastmod>2026-09-08T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hybrid-bonding-3d-integration-recent</loc>
-    <lastmod>2026-10-12T03:03:40.890Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.820Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hydra-heterogeneous-chiplet-dse-hybrid-llm</loc>
-    <lastmod>2026-10-12T03:04:46.150Z</lastmod>
+    <lastmod>2026-12-01T10:01:09.612Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hypaic-hbf-personal-ai-computer</loc>
     <lastmod>2026-11-12T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/hypermr-hypergraph-matrix-storage-cim</loc>
-    <lastmod>2026-10-12T03:03:36.542Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/inc-moe-innetwork-collectives-moe-inference</loc>
     <lastmod>2026-10-29T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/</loc>
-    <lastmod>2026-12-01T01:07:11.039Z</lastmod>
+    <lastmod>2026-12-02T01:04:20.827Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/indexerstage-indexerk-memory-tiers</loc>
     <lastmod>2026-11-26T00:00:00.000Z</lastmod>
@@ -972,10 +981,10 @@
     <lastmod>2026-11-27T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/katti-tsv-technology-roadmap-2010</loc>
-    <lastmod>2026-10-12T03:03:41.246Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.828Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/kim-adaptive-routing-high-radix-clos</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/kiwi-reverse-offload-gpu-initiated</loc>
     <lastmod>2026-11-20T00:00:00.000Z</lastmod>
@@ -1011,13 +1020,13 @@
     <lastmod>2026-10-16T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/llm-inference-acceleration-comprehensive-hardware-survey</loc>
-    <lastmod>2026-10-12T03:03:36.358Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/llm-inference-parallelism-compute-comm-tradeoffs</loc>
     <lastmod>2026-10-07T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/looplynx-scalable-dataflow-llm-inference</loc>
-    <lastmod>2026-10-12T03:03:36.542Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/lws-learning-while-serving</loc>
     <lastmod>2026-11-18T00:00:00.000Z</lastmod>
@@ -1026,10 +1035,10 @@
     <lastmod>2026-10-22T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/m5-cxl-tiered-memory-page-migration</loc>
-    <lastmod>2026-10-12T03:03:36.594Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/maeri-flexible-dataflow-reconfigurable-interconnects</loc>
-    <lastmod>2026-10-12T03:03:37.022Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/maia-200-sdla</loc>
     <lastmod>2026-08-27T00:00:00.000Z</lastmod>
@@ -1050,7 +1059,7 @@
     <lastmod>2026-10-05T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/megascale-infer-2504.02263</loc>
-    <lastmod>2026-10-12T03:03:37.022Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/meshkv-noc-kv-cache-fabric</loc>
     <lastmod>2026-09-21T00:00:00.000Z</lastmod>
@@ -1062,7 +1071,7 @@
     <lastmod>2026-10-19T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/mixed-precision-training</loc>
-    <lastmod>2026-10-12T03:03:37.026Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/mixmomo-mobile-gpu-npu-moe</loc>
     <lastmod>2026-11-30T00:00:00.000Z</lastmod>
@@ -1071,13 +1080,13 @@
     <lastmod>2026-10-01T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/mocap-wafer-scale-chunked-pipelining</loc>
-    <lastmod>2026-10-12T03:03:37.022Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/mozart-35d-wafer-scale-moe-training</loc>
-    <lastmod>2026-10-12T03:03:41.502Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.812Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/multi-branch-self-drafting-llm-inference</loc>
-    <lastmod>2026-10-12T03:03:36.962Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/multi-threshold-non-monotonic-activations-finn</loc>
     <lastmod>2026-10-19T00:00:00.000Z</lastmod>
@@ -1095,13 +1104,13 @@
     <lastmod>2026-10-08T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/near-optimal-wafer-scale-reduce</loc>
-    <lastmod>2026-10-12T03:03:37.018Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/nested-parallel-von-neumann-nested-bsp</loc>
     <lastmod>2026-09-17T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/network-design-wafer-scale-wow-hybrid-bonding</loc>
-    <lastmod>2026-10-12T03:03:41.506Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.840Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/nop-generator-chiplet-package-codesign</loc>
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
@@ -1128,7 +1137,7 @@
     <lastmod>2026-11-23T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/optimizing-comm-comp-parallelism-training</loc>
-    <lastmod>2026-10-12T03:03:37.026Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/pafedse-pareto-feedback-microarch-dse</loc>
     <lastmod>2026-10-28T00:00:00.000Z</lastmod>
@@ -1140,7 +1149,7 @@
     <lastmod>2026-11-20T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/panda-adaptive-prefetch-dataflow</loc>
-    <lastmod>2026-10-12T03:03:36.862Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/pcm-programmable-congestion-management-rdma-nic</loc>
     <lastmod>2026-10-13T00:00:00.000Z</lastmod>
@@ -1155,7 +1164,7 @@
     <lastmod>2026-11-03T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/phost-coflow-aware-packet-scheduling</loc>
-    <lastmod>2026-10-12T03:03:36.566Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/pipeaxes-pipeline-compute-comm-granularity</loc>
     <lastmod>2026-11-30T00:00:00.000Z</lastmod>
@@ -1164,10 +1173,10 @@
     <lastmod>2026-09-17T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/plasticine-reconfigurable-parallel-patterns</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/preserve-prefetch-weights-kv-cache</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/protobridge-superpod-interconnect-sim</loc>
     <lastmod>2026-11-26T00:00:00.000Z</lastmod>
@@ -1179,7 +1188,7 @@
     <lastmod>2026-10-01T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/rabenseifner-collective-reduction-operations</loc>
-    <lastmod>2026-10-12T03:03:37.018Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/railwave-ep-rail-incast-scheduling</loc>
     <lastmod>2026-10-06T00:00:00.000Z</lastmod>
@@ -1188,7 +1197,7 @@
     <lastmod>2026-10-05T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/rdma-over-ethernet-meta-training</loc>
-    <lastmod>2026-10-12T03:03:36.962Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/react-tuning-collective-patterns-shared-clusters</loc>
     <lastmod>2026-09-08T00:00:00.000Z</lastmod>
@@ -1200,10 +1209,10 @@
     <lastmod>2026-10-19T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/resilient-ai-supercomputer-networking-mrc-srv6</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/rexpert-reram-nmc-disaggregated-moe</loc>
-    <lastmod>2026-10-12T03:04:45.938Z</lastmod>
+    <lastmod>2026-12-01T10:01:09.644Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/riscv-qbs-akv-block-quant-kv</loc>
     <lastmod>2026-11-30T00:00:00.000Z</lastmod>
@@ -1218,7 +1227,7 @@
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/route-packets-not-wires</loc>
-    <lastmod>2026-10-12T03:03:37.018Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/rrevict-prefix-cache-eviction-agentic</loc>
     <lastmod>2026-09-30T00:00:00.000Z</lastmod>
@@ -1230,7 +1239,7 @@
     <lastmod>2026-09-14T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/sambanova-sn40l-dataflow-coe</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/scalewire-scale-up-ethernet-simulation</loc>
     <lastmod>2026-11-26T00:00:00.000Z</lastmod>
@@ -1248,10 +1257,10 @@
     <lastmod>2026-09-10T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/sigma-sparse-gemm-flexible-interconnects</loc>
-    <lastmod>2026-10-12T03:03:36.906Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/silent-data-corruptions-production-cpu</loc>
-    <lastmod>2026-10-12T03:03:37.022Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/siliconforge-should-you-split-decode</loc>
     <lastmod>2026-11-11T00:00:00.000Z</lastmod>
@@ -1263,7 +1272,7 @@
     <lastmod>2026-11-16T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/smartmem-layout-transformation-elimination</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/snakecharmer-gpu-prefetch-backend-control</loc>
     <lastmod>2026-10-26T00:00:00.000Z</lastmod>
@@ -1272,7 +1281,10 @@
     <lastmod>2026-10-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/spada-spatial-dataflow-architecture</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
+  </url><url>
+    <loc>https://lukebest.github.io/papers/sparsewafer-dynamic-sparse-prefill-wse</loc>
+    <lastmod>2026-12-02T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/sparta-sparse-ternary-edge-llm-accelerator</loc>
     <lastmod>2026-10-28T00:00:00.000Z</lastmod>
@@ -1299,7 +1311,7 @@
     <lastmod>2026-11-25T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/superinfer-slo-aware-rotary-scheduling</loc>
-    <lastmod>2026-10-12T03:03:37.026Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/superscalar-loop-processors-schnizo</loc>
     <lastmod>2026-11-04T00:00:00.000Z</lastmod>
@@ -1323,7 +1335,7 @@
     <lastmod>2026-09-24T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/thame-3d-memory-enabled-heterogeneous-moe</loc>
-    <lastmod>2026-10-12T03:03:41.538Z</lastmod>
+    <lastmod>2026-12-01T10:00:14.816Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/thunderep-pcie-consumer-gpu-moe</loc>
     <lastmod>2026-11-17T00:00:00.000Z</lastmod>
@@ -1338,7 +1350,7 @@
     <lastmod>2026-10-20T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/tileloom-automatic-dataflow-planning</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/token-energy-law-llm-decode</loc>
     <lastmod>2026-10-22T00:00:00.000Z</lastmod>
@@ -1347,7 +1359,7 @@
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/tpu-v4-optically-reconfigurable</loc>
-    <lastmod>2026-10-12T03:03:36.962Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/transage-spatial-accelerator-generation</loc>
     <lastmod>2026-10-27T00:00:00.000Z</lastmod>
@@ -1374,7 +1386,7 @@
     <lastmod>2026-11-06T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/understanding-inference-scaling-for-llms</loc>
-    <lastmod>2026-10-12T03:03:37.018Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/unison-near-memory-scheduler-llm-agents</loc>
     <lastmod>2026-09-16T00:00:00.000Z</lastmod>
@@ -1383,7 +1395,7 @@
     <lastmod>2026-12-01T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/venus-versatile-reconfigurable-accelerator</loc>
-    <lastmod>2026-10-12T03:03:37.018Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/vla-workload-characterization-embodied-ai</loc>
     <lastmod>2026-10-07T00:00:00.000Z</lastmod>
@@ -1392,13 +1404,13 @@
     <lastmod>2026-09-15T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/voxel-3d-stacked-ai-chip-llm-inference</loc>
-    <lastmod>2026-10-12T03:03:37.018Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.408Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/wafer-scale-optical-interconnect-moe-thermal</loc>
     <lastmod>2026-08-27T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/waferllm-wafer-scale-llm-inference</loc>
-    <lastmod>2026-10-12T03:03:37.014Z</lastmod>
+    <lastmod>2026-12-01T10:00:11.796Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/papers/wafertetris-freeform-wafer-mapping</loc>
     <lastmod>2026-11-17T00:00:00.000Z</lastmod>
@@ -1431,23 +1443,23 @@
     <lastmod>2026-10-28T00:00:00.000Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/arch-study-30d-knowledge-map</loc>
-    <lastmod>2026-10-12T03:03:37.554Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.068Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/deepseek-v4</loc>
-    <lastmod>2026-10-12T03:03:37.490Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.068Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/distributed-gemm-and-compiler</loc>
-    <lastmod>2026-10-12T03:03:37.506Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.068Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/</loc>
-    <lastmod>2026-10-12T03:03:37.506Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.108Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/interconn-study-21d-knowledge-map</loc>
-    <lastmod>2026-10-12T03:03:37.490Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.068Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/paper-deepdive</loc>
-    <lastmod>2026-10-12T03:03:37.506Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.068Z</lastmod>
   </url><url>
     <loc>https://lukebest.github.io/summaries/superscalar-cpu-research-2023-2026</loc>
-    <lastmod>2026-10-12T03:03:37.490Z</lastmod>
+    <lastmod>2026-12-01T10:00:12.524Z</lastmod>
   </url></urlset>
