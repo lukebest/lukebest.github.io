@@ -1,0 +1,16 @@
+name: ping_me
+description: Leave a ping as a GitHub issue. This is not a live chat.
+title: ping_me
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Opened from the digital-twin terminal command `ping_me`.
+        The neural link is not commissioned. Nothing here is a chat reply.
+  - type: textarea
+    id: message
+    attributes:
+      label: Message
+      description: Write the note you want left on this repository.
+    validations:
+      required: true
