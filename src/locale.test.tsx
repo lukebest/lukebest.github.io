@@ -1,0 +1,118 @@
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, describe, expect, test, vi } from "vitest";
+import { App } from "./App";
+
+const STORAGE_KEY = "lukebest.locale";
+
+function metaDescription(): string {
+  return document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
+}
+
+describe("locale", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  test("defaults to Chinese when nothing is saved, even if the browser language is English", () => {
+    localStorage.removeItem(STORAGE_KEY);
+    vi.stubGlobal("navigator", {
+      ...navigator,
+      language: "en-US",
+      languages: ["en-US"],
+    });
+
+    render(<App />);
+
+    expect(navigator.language).toBe("en-US");
+    expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
+    expect(document.documentElement).toHaveAttribute("lang", "zh-CN");
+    expect(document.title).toBe("lukebest // 数字孪生");
+    expect(metaDescription()).toContain("神经链路未上线");
+    expect(screen.getByRole("heading", { name: "体征" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "光学" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "最近 3 条问答" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "指令" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "神经链路" })).toBeInTheDocument();
+    expect(screen.getAllByText("空槽")).toHaveLength(3);
+    expect(screen.getAllByText("缓冲内无问答")).toHaveLength(3);
+    expect(screen.getByText("无载波")).toBeInTheDocument();
+    expect(screen.getByText("接入神经链路")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("本地一行，不发送")).toBeInTheDocument();
+    expect(screen.getByRole("group", { name: "界面语言" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "中文" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.svg");
+    expect(screen.getByTestId("cmd-ping_me")).toHaveTextContent("ping_me");
+    expect(screen.getByTestId("cmd-ping_me")).toHaveTextContent("打开 GitHub issue");
+    expect(document.body).not.toHaveTextContent("ENTER NEURAL LINK");
+    expect(document.body).not.toHaveTextContent("NO CARRIER");
+  });
+
+  test("ignores a stored value that is not zh or en", () => {
+    localStorage.setItem(STORAGE_KEY, "fr");
+    render(<App />);
+    expect(document.documentElement).toHaveAttribute("lang", "zh-CN");
+    expect(screen.getByRole("heading", { name: "体征" })).toBeInTheDocument();
+  });
+
+  test("toggling the language switch updates visible copy, the card, and document language", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByTestId("neural-submit"));
+    expect(screen.getByTestId("notice")).toHaveTextContent("无载波。字段为空。什么都没发出。");
+
+    await user.click(screen.getByRole("button", { name: "EN" }));
+
+    expect(document.documentElement).toHaveAttribute("lang", "en");
+    expect(document.title).toBe("lukebest // digital twin");
+    expect(metaDescription()).toContain("The neural link is not online.");
+    expect(localStorage.getItem(STORAGE_KEY)).toBe("en");
+    expect(screen.getByRole("heading", { name: "Vitals" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Optic" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Latest 3 exchanges" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Commands" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Neural link" })).toBeInTheDocument();
+    expect(screen.getAllByText("empty")).toHaveLength(3);
+    expect(screen.getAllByText("no exchange in this buffer")).toHaveLength(3);
+    expect(screen.getByText("NO CARRIER")).toBeInTheDocument();
+    expect(screen.getByText("ENTER NEURAL LINK")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("local line, not sent")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.en.svg");
+    expect(screen.getByTestId("notice")).toHaveTextContent(
+      "No carrier. The field is empty. Nothing was sent.",
+    );
+    expect(screen.queryByText("空槽")).not.toBeInTheDocument();
+    expect(document.body).not.toHaveTextContent("接入神经链路");
+
+    const href = screen.getByTestId("cmd-ask_tech").getAttribute("href") ?? "";
+    expect(new URL(href).searchParams.get("body")).toContain("The neural link is not commissioned.");
+
+    await user.click(screen.getByRole("button", { name: "中文" }));
+
+    expect(document.documentElement).toHaveAttribute("lang", "zh-CN");
+    expect(document.title).toBe("lukebest // 数字孪生");
+    expect(localStorage.getItem(STORAGE_KEY)).toBe("zh");
+    expect(screen.getByRole("heading", { name: "体征" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "中文" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.svg");
+    expect(screen.getByTestId("notice")).toHaveTextContent("无载波。字段为空。什么都没发出。");
+  });
+
+  test("keeps the selected language when the terminal is mounted again", async () => {
+    const user = userEvent.setup();
+    const first = render(<App />);
+    await user.click(screen.getByRole("button", { name: "EN" }));
+    expect(localStorage.getItem(STORAGE_KEY)).toBe("en");
+    first.unmount();
+
+    render(<App />);
+
+    expect(document.documentElement).toHaveAttribute("lang", "en");
+    expect(document.title).toBe("lukebest // digital twin");
+    expect(screen.getByRole("heading", { name: "Vitals" })).toBeInTheDocument();
+    expect(screen.getByText("ENTER NEURAL LINK")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
+  });
+});

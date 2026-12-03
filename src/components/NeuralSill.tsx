@@ -1,4 +1,5 @@
 import { useId, useRef } from "react";
+import { useLocale } from "../i18n/LocaleProvider";
 
 type NeuralSillProps = {
   notice: string;
@@ -6,6 +7,7 @@ type NeuralSillProps = {
 };
 
 export function NeuralSill({ notice, onHold }: NeuralSillProps) {
+  const { t } = useLocale();
   const inputRef = useRef<HTMLInputElement>(null);
   const hintId = useId();
   const noticeId = useId();
@@ -13,10 +15,10 @@ export function NeuralSill({ notice, onHold }: NeuralSillProps) {
   return (
     <section className="sill" aria-labelledby="sill-title">
       <div className="sill-head">
-        <h2 id="sill-title">Neural link</h2>
+        <h2 id="sill-title">{t.sill.title}</h2>
         <p className="led">
           <span className="led-lamp" aria-hidden="true" />
-          phase 1 · standby
+          {t.sill.phase}
         </p>
       </div>
       <form
@@ -32,7 +34,7 @@ export function NeuralSill({ notice, onHold }: NeuralSillProps) {
         }}
       >
         <label className="line-field">
-          <span className="sr-only">Line to hold locally</span>
+          <span className="sr-only">{t.sill.field}</span>
           <span className="glyph" aria-hidden="true">
             &gt;
           </span>
@@ -47,18 +49,17 @@ export function NeuralSill({ notice, onHold }: NeuralSillProps) {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="done"
-            placeholder="local line, not sent"
+            placeholder={t.sill.placeholder}
             aria-describedby={`${hintId} ${noticeId}`}
           />
         </label>
         <button type="submit" className="link-btn" data-testid="neural-submit">
-          <span className="link-kicker">no uplink</span>
-          <span className="link-label">ENTER NEURAL LINK</span>
+          <span className="link-kicker">{t.sill.kicker}</span>
+          <span className="link-label">{t.sill.submit}</span>
         </button>
       </form>
       <p id={hintId} className="fine sill-hint">
-        Phase 1 has no chat backend. Submitting holds the line locally and does not
-        generate a reply.
+        {t.sill.hint}
       </p>
       <p id={noticeId} className="notice" role="status" data-testid="notice">
         {notice}

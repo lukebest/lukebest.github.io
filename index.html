@@ -1,15 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>lukebest // digital twin</title>
+    <title>lukebest // 数字孪生</title>
     <meta
       name="description"
-      content="Public digital-twin host for GitHub user lukebest. Terminal rebuild in progress. The neural link is not online."
+      content="GitHub 用户 lukebest 的公开数字孪生主机。终端正在重建。神经链路未上线。"
     />
     <meta name="theme-color" content="#070806" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script>
+      (function () {
+        var saved;
+        try {
+          saved = localStorage.getItem("lukebest.locale");
+        } catch (e) {
+          return;
+        }
+        if (saved !== "en") return;
+        document.documentElement.lang = "en";
+        document.title = "lukebest // digital twin";
+        var meta = document.querySelector('meta[name="description"]');
+        if (meta) {
+          meta.setAttribute(
+            "content",
+            "Public digital-twin host for GitHub user lukebest. Terminal rebuild in progress. The neural link is not online.",
+          );
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

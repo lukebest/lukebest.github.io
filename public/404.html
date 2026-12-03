@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>404 // not on this host</title>
+    <title>404 // 此主机无此路径</title>
     <meta name="theme-color" content="#070806" />
     <style>
       :root { color-scheme: dark; }
@@ -14,7 +14,7 @@
           repeating-linear-gradient(to bottom, rgba(0,0,0,.18) 0 1px, transparent 1px 4px),
           #070806;
         color: #e7f0c8;
-        font: 14px/1.5 ui-monospace, "Cascadia Code", monospace;
+        font: 14px/1.5 ui-monospace, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       }
       main {
         max-width: 42rem;
@@ -26,24 +26,45 @@
         background: repeating-linear-gradient(-45deg, #ff6a1a 0 8px, #140e08 8px 16px);
       }
       h1 {
-        font-family: "Arial Narrow", Impact, sans-serif;
+        font-family: "Arial Narrow", "PingFang SC", "Microsoft YaHei", Impact, sans-serif;
         letter-spacing: 0.12em;
         color: #dff25a;
         font-size: 28px;
       }
       a { color: #f4ffc2; }
-      .zh { color: #a3b08a; }
+      [hidden] { display: none !important; }
     </style>
+    <script>
+      (function () {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("lukebest.locale");
+        } catch (e) {
+          return;
+        }
+        if (saved !== "en") return;
+        document.documentElement.lang = "en";
+        document.title = "404 // not on this host";
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-lang") !== "en";
+        });
+      })();
+    </script>
   </head>
   <body>
     <div class="tape"></div>
     <main>
-      <h1>404 // NOT ON THIS HOST</h1>
-      <p>This path is not part of the digital-twin terminal for GitHub user lukebest.</p>
-      <p class="zh">此路径不在 lukebest 的 digital twin 终端上。原先挂在这个域名上的 Quartz wiki 页面不会再由本站提供。</p>
-      <p>The wiki source repository was not modified:</p>
+      <h1 data-lang="zh">404 // 此主机无此路径</h1>
+      <h1 data-lang="en" hidden>404 // NOT ON THIS HOST</h1>
+      <p data-lang="zh">此路径不在 lukebest 的 digital twin 终端上。原先挂在这个域名上的 Quartz wiki 页面不会再由本站提供。</p>
+      <p data-lang="en" hidden>This path is not part of the digital-twin terminal for GitHub user lukebest.</p>
+      <p data-lang="zh">wiki 源仓库未被改动：</p>
+      <p data-lang="en" hidden>The wiki source repository was not modified:</p>
       <p><a href="https://github.com/lukebest/AI_infra_LLM_wiki">github.com/lukebest/AI_infra_LLM_wiki</a></p>
-      <p><a href="/">return to the terminal</a></p>
+      <p>
+        <a data-lang="zh" href="/">返回终端</a>
+        <a data-lang="en" href="/" hidden>return to the terminal</a>
+      </p>
     </main>
   </body>
 </html>
