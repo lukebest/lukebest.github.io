@@ -1,0 +1,22 @@
+name: ask_tech
+description: Ask a technical question as a GitHub issue. This is not a live chat.
+title: ask_tech
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Opened from the digital-twin terminal command `ask_tech`.
+        The neural link is not commissioned. Nothing here is a chat reply.
+  - type: textarea
+    id: topic
+    attributes:
+      label: Topic
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: What you want looked at. This issue does not call a model.
+    validations:
+      required: true
