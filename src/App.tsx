@@ -32,7 +32,7 @@ function Terminal() {
   }
 
   return (
-    <div className="chassis" data-build="phase-1" data-locale={locale}>
+    <div className="chassis" data-build="activity-voice" data-locale={locale}>
       <a className="skip" href="#neural-line">
         {t.skip}
       </a>
@@ -47,7 +47,7 @@ function Terminal() {
           <CommandLinks />
         </div>
       </main>
-      <NeuralSill notice={notice ? t.notices[notice] : ""} onHold={holdLine} />
+      <NeuralSill notice={notice ? t.notices[notice] : ""} onHold={holdLine} onNotice={setNotice} />
     </div>
   );
 }

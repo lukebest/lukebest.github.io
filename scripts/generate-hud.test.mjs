@@ -4,28 +4,65 @@ import { readFileSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { hudData, hudEn, renderHudSvg } from "./generate-hud.mjs";
+import { hudView, renderHudSvg } from "./generate-hud.mjs";
+import { normalizePublicActivity, unavailableActivity } from "./public-signals.mjs";
+
+const fetchedAt = "2026-12-03T03:40:00.000Z";
+
+function activityWithOnePush() {
+  return normalizePublicActivity({
+    fetchedAt,
+    repoPageComplete: true,
+    userPublicRepos: 1,
+    events: [
+      {
+        id: "push-1",
+        type: "PushEvent",
+        public: true,
+        created_at: "2026-12-01T01:09:19Z",
+        repo: { name: "lukebest/hccl" },
+        payload: { ref: "refs/heads/master", head: "abc123abc123abc1", before: "def456def456def4" },
+      },
+    ],
+    repos: [
+      {
+        full_name: "lukebest/hccl",
+        private: false,
+        pushed_at: "2026-12-01T03:01:02Z",
+        stargazers_count: 0,
+        language: "C++",
+        html_url: "https://github.com/lukebest/hccl",
+      },
+    ],
+    stars: [],
+    languages: { "lukebest/hccl": { "C++": 80, Python: 20 } },
+    compares: {},
+  });
+}
 
 function assertSafeSvg(svg) {
   assert.match(svg, /^<\?xml version="1.0"/);
   assert.match(svg, /<svg\b/);
   assert.match(svg, /<\/svg>\s*$/);
   assert.match(svg, /<style[\s>]/);
+  assert.match(svg, /prefers-reduced-motion:\s*reduce/);
+  assert.match(svg, /class="reduced-only"/);
+  assert.match(svg, /class="motion"/);
   assert.match(svg, /<animate[\s>]/);
   assert.match(svg, /<animateTransform[\s>]/);
   assert.match(svg, /id="tw-clip"/);
+  assert.match(svg, /id="radar"/);
+  assert.match(svg, /id="code-core"/);
+  assert.match(svg, /id="signal-core"/);
+  assert.match(svg, /id="activity-grid"/);
   assert.match(svg, /class="scanlines"/);
-  assert.match(svg, /wordglow/);
-  assert.match(svg, new RegExp(hudData.operator));
   assert.doesNotMatch(svg, /<script/i);
   assert.doesNotMatch(svg, /foreignObject/i);
   assert.doesNotMatch(svg, /javascript:/i);
   assert.doesNotMatch(svg, /\son[a-z]+=/i);
-  assert.ok(svg.length < 200_000, `svg is unexpectedly large (${svg.length})`);
-  const clip = svg.match(/values="0;(\d+);\1;0"/);
-  assert.ok(clip, "tty clip animation missing");
-  const width = Number(clip[1]);
-  assert.ok(width > 40 && width < 860, `tty clip width ${width} is outside the card`);
+  assert.doesNotMatch(svg, /PLACEHOLDER/);
+  assert.doesNotMatch(svg, /占位数据/);
+  assert.ok(svg.length < 220_000, `svg is unexpectedly large (${svg.length})`);
 }
 
 function assertWellFormed(svg) {
@@ -39,43 +76,82 @@ function assertWellFormed(svg) {
   ]);
 }
 
-test("default status card is the Chinese placeholder card", () => {
-  const svg = renderHudSvg();
-  assert.equal(hudData.badge, "占位数据");
-  assertSafeSvg(svg);
-  assert.match(svg, /占位数据/);
-  assert.match(svg, /代码核/);
-  assert.match(svg, /信号核/);
-  assert.match(svg, /非提交记录/);
-  assert.match(svg, /非实时/);
-  assert.match(svg, /lukebest/);
-  assert.doesNotMatch(svg, /PLACEHOLDER DATA/);
-  assert.doesNotMatch(svg, /CODE CORE/);
-  assertWellFormed(svg);
+function tagHistogram(svg) {
+  const counts = {};
+  for (const match of svg.matchAll(/<([a-zA-Z]+)\b/g)) {
+    counts[match[1]] = (counts[match[1]] || 0) + 1;
+  }
+  return counts;
+}
+
+test("unavailable cards stay empty instead of inventing sample numbers", () => {
+  const activity = unavailableActivity(fetchedAt, "events request failed");
+  const en = renderHudSvg(hudView(activity, "en"));
+  const zh = renderHudSvg(hudView(activity, "zh"));
+  assertSafeSvg(en);
+  assertSafeSvg(zh);
+  assert.match(en, /DATA UNAVAILABLE/);
+  assert.match(en, /CODE CORE/);
+  assert.match(en, /SIGNAL CORE/);
+  assert.match(en, /public repo stars: unavailable/);
+  assert.match(en, /X NOT CONNECTED/);
+  assert.match(en, /NO POSTS/);
+  assert.match(en, /events request failed/);
+  assert.doesNotMatch(en, /public repo stars \d/);
+  assert.match(zh, /数据不可用/);
+  assert.match(zh, /代码核/);
+  assert.match(zh, /信号核/);
+  assert.match(zh, /未连接 X/);
+  assert.match(zh, /星标合计：不可用/);
+  assert.doesNotMatch(zh, /CODE CORE/);
+  assert.doesNotMatch(en, /代码核/);
+  assert.deepEqual(tagHistogram(en), tagHistogram(zh));
+  assertWellFormed(en);
+  assertWellFormed(zh);
 });
 
-test("english status card keeps the previous english labels", () => {
-  const svg = renderHudSvg(hudEn);
-  assert.equal(hudEn.badge, "PLACEHOLDER DATA");
-  assertSafeSvg(svg);
-  assert.match(svg, /CODE CORE/);
-  assert.match(svg, /SIGNAL CORE/);
-  assert.match(svg, /PLACEHOLDER DATA/);
-  assert.match(svg, /NOT A COMMIT HISTORY/);
-  assert.match(svg, /NOT A LIVE X/);
-  assert.doesNotMatch(svg, /占位数据/);
-  assert.doesNotMatch(svg, /代码核/);
-  assertWellFormed(svg);
+test("code core renders dated public GitHub facts and leaves X disconnected", () => {
+  const activity = activityWithOnePush();
+  const en = renderHudSvg(hudView(activity, "en"));
+  const zh = renderHudSvg(hudView(activity, "zh"));
+  assertSafeSvg(en);
+  assertSafeSvg(zh);
+  assert.match(en, /data-date="2026-12-01" data-count="1"/);
+  assert.match(en, /data-date="2026-12-02" data-count="0"/);
+  assert.match(en, /lukebest\/hccl/);
+  assert.match(en, /commit count unavailable/);
+  assert.match(en, /source GitHub API · 2026-12-03/);
+  assert.match(en, /not a contribution graph/);
+  assert.match(en, /public repo stars 0/);
+  assert.match(en, /C\+\+ 80%/);
+  assert.match(en, /X NOT CONNECTED/);
+  assert.match(en, /no signal/);
+  assert.doesNotMatch(en, /SAMPLE GRID/);
+  assert.match(zh, /2026-12-01/);
+  assert.match(zh, /来源 GitHub API · 2026-12-03/);
+  assert.match(zh, /未连接 X/);
+  assert.doesNotMatch(zh, /X NOT CONNECTED/);
+  assert.deepEqual(tagHistogram(en), tagHistogram(zh));
+  assertWellFormed(en);
+  assertWellFormed(zh);
 });
 
-test("committed /hud.svg stays the Chinese card and /hud.en.svg is English", () => {
+test("committed cards match the generator and the checked-in snapshot", () => {
+  const activity = JSON.parse(readFileSync(new URL("../public/neural-status.json", import.meta.url), "utf8"));
   const zh = readFileSync(new URL("../public/hud.svg", import.meta.url), "utf8");
   const en = readFileSync(new URL("../public/hud.en.svg", import.meta.url), "utf8");
-  assert.match(zh, /占位数据/);
-  assert.match(zh, /代码核/);
-  assert.doesNotMatch(zh, /PLACEHOLDER DATA/);
-  assert.match(en, /PLACEHOLDER DATA/);
-  assert.match(en, /CODE CORE/);
-  assert.doesNotMatch(en, /<script/i);
-  assert.doesNotMatch(en, /foreignObject/i);
+  assert.equal(zh, renderHudSvg(hudView(activity, "zh")));
+  assert.equal(en, renderHudSvg(hudView(activity, "en")));
+  assertSafeSvg(zh);
+  assertSafeSvg(en);
+  if (activity.ok && activity.events?.length) {
+    assert.match(zh, /来源 GitHub API/);
+    assert.match(en, /source GitHub API/);
+    assert.match(zh, new RegExp(activity.events[0].repo.replaceAll("/", "\\/")));
+  } else {
+    assert.match(zh, /数据不可用/);
+    assert.match(en, /DATA UNAVAILABLE/);
+  }
+  assert.match(en, /X NOT CONNECTED/);
+  assert.match(zh, /未连接 X/);
 });

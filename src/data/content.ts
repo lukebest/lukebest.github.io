@@ -11,7 +11,7 @@ export const memoryFiles = [
   { file: "projects.md", role: "stub" },
   { file: "voice.md", role: "stub" },
   { file: "views.md", role: "stub" },
-  { file: "recent_memory.md", role: "stub" },
+  { file: "recent_memory.md", role: "draft" },
 ] as const;
 
 export const wikiSource = "https://github.com/lukebest/AI_infra_LLM_wiki";

@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "vite",
     "generate:hud": "node scripts/generate-hud.mjs",
+    "sync:activity": "node scripts/sync-public-activity.mjs",
     "prebuild": "node scripts/generate-hud.mjs",
     "build": "tsc -p tsconfig.app.json --noEmit && tsc -p tsconfig.node.json --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1 --port 4173",
