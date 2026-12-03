@@ -45,10 +45,10 @@ npm run preview
 
 ## 这个阶段有什么
 
-- `src/`：终端界面。状态区、最新 3 条问答（一开始是空槽）、`[ > ping_me ]` / `[ > ask_tech ]`（打开本仓库的新 Issue）、底部的 ENTER NEURAL LINK。输入只留在浏览器里，不会请求聊天接口。
+- `src/`：终端界面。状态区、最新 3 条问答（一开始是空槽）、`[ > ping_me ]` / `[ > ask_tech ]`（打开本仓库的新 Issue）、底部的神经链路入口。输入只留在浏览器里，不会请求聊天接口。第一次打开默认中文，不看浏览器语言。顶栏可以切到 English，选择记在 `localStorage`（`lukebest.locale`）。
 - `brain/`：`SCHEMA.md` 和 tech stack、projects、voice、views、recent_memory。后五个等 Luke 自己写。
-- `scripts/generate-hud.mjs`：生成双栏状态卡。Code Core 和 Signal Core 都是标明了的占位数据。动画只用 CSS 和 SMIL，SVG 里没有脚本。
-- `public/hud.svg`：已提交的生成结果。Pages 发布后地址是 `https://lukebest.github.io/hud.svg`。
+- `scripts/generate-hud.mjs`：生成双栏状态卡。代码核和信号核都是标明了的占位数据。动画只用 CSS 和 SMIL，SVG 里没有脚本。
+- `public/hud.svg`：默认中文卡，已提交。Pages 发布后地址仍是 `https://lukebest.github.io/hud.svg`。英文卡是 `public/hud.en.svg`，页面切到 English 时用它。
 - 语音（Web Speech API）和 3D 线框头像留在 `src/phase2/hooks.ts`，这一阶段不接线。
 
 聊天后端不在这个 PR。下一阶段才是 Vercel + xAI Grok API。

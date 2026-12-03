@@ -1,16 +1,17 @@
-import { BOOT } from "../data/content";
 import { useTypewriter } from "../hooks/useTypewriter";
+import { useLocale } from "../i18n/LocaleProvider";
 import { Reticle } from "./Reticle";
 
 export function Viewport() {
-  const { shown, done } = useTypewriter(BOOT);
+  const { t } = useLocale();
+  const { shown, done } = useTypewriter(t.optic.boot);
 
   return (
     <section className="panel viewport" id="optic" aria-labelledby="optic-title">
       <header className="panel-head">
         <span className="index">02</span>
-        <h2 id="optic-title">Optic</h2>
-        <span className="head-note">status card is placeholder data</span>
+        <h2 id="optic-title">{t.optic.title}</h2>
+        <span className="head-note">{t.optic.note}</span>
       </header>
       <div className="optic-stage">
         <p className="hull" aria-hidden="true">
@@ -18,24 +19,19 @@ export function Viewport() {
         </p>
         <div className="reticle-wrap">
           <Reticle />
-          <p className="mount-label">mount empty</p>
+          <p className="mount-label">{t.optic.mount}</p>
         </div>
-        <p className="sr-only">{BOOT}</p>
+        <p className="sr-only">{t.optic.boot}</p>
         <pre className="boot" aria-hidden="true">
           {shown}
           <span className={done ? "caret caret-steady" : "caret"} />
         </pre>
       </div>
       <figure className="card-bay">
-        <img
-          src="/hud.svg"
-          width={960}
-          height={380}
-          alt="Placeholder status card for lukebest. Code Core and Signal Core show sample data, not live GitHub or X activity."
-        />
+        <img src={t.optic.cardSrc} width={960} height={380} alt={t.optic.cardAlt} />
         <figcaption>
-          <a href="/hud.svg">/hud.svg</a>
-          <span>generated card · sample numbers · no live feed</span>
+          <a href={t.optic.cardSrc}>{t.optic.cardPath}</a>
+          <span>{t.optic.cardCaption}</span>
         </figcaption>
       </figure>
     </section>

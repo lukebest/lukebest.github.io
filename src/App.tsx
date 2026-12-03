@@ -5,26 +5,36 @@ import { NeuralSill } from "./components/NeuralSill";
 import { Transcript, type HeldLine } from "./components/Transcript";
 import { Viewport } from "./components/Viewport";
 import { Vitals } from "./components/Vitals";
-import { EMPTY_NOTICE, HELD_NOTICE } from "./data/content";
+import { LocaleProvider, useLocale } from "./i18n/LocaleProvider";
+import type { NoticeCode } from "./i18n/copy";
 
 export function App() {
+  return (
+    <LocaleProvider>
+      <Terminal />
+    </LocaleProvider>
+  );
+}
+
+function Terminal() {
+  const { locale, t } = useLocale();
   const [held, setHeld] = useState<HeldLine[]>([]);
-  const [notice, setNotice] = useState("");
+  const [notice, setNotice] = useState<NoticeCode | "">("");
 
   function holdLine(line: string) {
     const prompt = line.trim();
     if (!prompt) {
-      setNotice(EMPTY_NOTICE);
+      setNotice("empty");
       return;
     }
     setHeld((current) => [{ id: crypto.randomUUID(), prompt }, ...current].slice(0, 3));
-    setNotice(HELD_NOTICE);
+    setNotice("held");
   }
 
   return (
-    <div className="chassis" data-build="phase-1">
+    <div className="chassis" data-build="phase-1" data-locale={locale}>
       <a className="skip" href="#neural-line">
-        skip to neural link
+        {t.skip}
       </a>
       <div className="scanlines" aria-hidden="true" />
       <div className="sweep" aria-hidden="true" />
@@ -37,7 +47,7 @@ export function App() {
           <CommandLinks />
         </div>
       </main>
-      <NeuralSill notice={notice} onHold={holdLine} />
+      <NeuralSill notice={notice ? t.notices[notice] : ""} onHold={holdLine} />
     </div>
   );
 }

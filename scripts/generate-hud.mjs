@@ -1,10 +1,10 @@
 /**
- * Build public/hud.svg — a standalone status card.
+ * Build public/hud.svg (Chinese, the default card) and public/hud.en.svg.
  * Animation is CSS and SMIL only. No script, no foreignObject.
  * Numbers in the card are placeholder samples, not live GitHub or X data.
  *
  * Martian Mono and Tektur are OFL and embedded so the card still renders
- * when an <img> cannot fetch external fonts.
+ * when an <img> cannot fetch external fonts. CJK falls back to a system font.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -15,9 +15,14 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 /** Measured from Martian Mono latin-400 (unitsPerEm 1000, average advance). */
 const MONO_EM = 0.69;
 
-export const hudData = {
+const shell = {
   operator: "lukebest",
   wordmark: "LUKEBEST",
+};
+
+export const hudEn = {
+  ...shell,
+  lang: "en",
   badge: "PLACEHOLDER DATA",
   tty: "STANDBY // lukebest // public digital twin // uplink not commissioned",
   codeCaption: "SAMPLE GRID · NOT A COMMIT HISTORY",
@@ -35,7 +40,74 @@ export const hudData = {
     { title: "NO TOKEN", detail: "no credentials in this card" },
     { title: "BUFFER EMPTY", detail: "no posts loaded" },
   ],
+  title: "lukebest status card, placeholder data",
+  description:
+    "Dual-pane status card for GitHub user lukebest. Code Core and Signal Core use labeled sample data. This is not live commit activity and not a live X feed. The neural link is not commissioned.",
+  statusLabel: "// STATUS CARD",
+  operatorLabel: "OP",
+  codeTitle: "CODE CORE",
+  sampleTag: "SAMPLE",
+  decorative: "decorative sample",
+  signalTitle: "SIGNAL CORE",
+  rxTag: "RX OFF",
+  ttyLabel: "TTY",
 };
+
+export const hudZh = {
+  ...shell,
+  lang: "zh-CN",
+  badge: "占位数据",
+  tty: "待机 // lukebest // 公开数字孪生 // 上行未接通",
+  codeCaption: "样本格 · 非提交记录",
+  langsNote: "语言槽 · 样本",
+  langs: [
+    { slot: "槽 A", ratio: 0.78, label: "未设定" },
+    { slot: "槽 B", ratio: 0.46, label: "未设定" },
+    { slot: "槽 C", ratio: 0.22, label: "未设定" },
+  ],
+  reposNote: "活跃仓库 · 无链接",
+  repos: ["未链接", "未链接", "未链接"],
+  signalNote: "非实时 X / 信号馈送",
+  signalRows: [
+    { title: "无实时馈送", detail: "未抓取" },
+    { title: "无令牌", detail: "此卡无凭证" },
+    { title: "缓冲为空", detail: "未载入帖子" },
+  ],
+  title: "lukebest 状态卡，占位数据",
+  description:
+    "GitHub 用户 lukebest 的双栏状态卡。代码核与信号核使用标明的样本数据。这不是实时提交活动，也不是实时 X 馈送。神经链路未接通。",
+  statusLabel: "// 状态卡",
+  operatorLabel: "操作员",
+  codeTitle: "代码核",
+  sampleTag: "样本",
+  decorative: "装饰样本",
+  signalTitle: "信号核",
+  rxTag: "接收关",
+  ttyLabel: "终端",
+};
+
+/** Default card is Chinese. /hud.svg keeps that address. */
+export const hudData = hudZh;
+
+const MONO_FAMILY =
+  "Martian Mono, 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei Mono', 'WenQuanYi Micro Hei', 'Droid Sans Fallback', ui-monospace, monospace";
+const DISPLAY_FAMILY =
+  "Tektur, 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei', 'Droid Sans Fallback', 'Arial Narrow', sans-serif";
+
+export function measureText(text, fontSize) {
+  let units = 0;
+  for (const ch of String(text)) {
+    units += (ch.codePointAt(0) ?? 0) > 0xff ? 1 : MONO_EM;
+  }
+  return Math.ceil(units * fontSize);
+}
+
+function tracking(text) {
+  for (const ch of String(text)) {
+    if ((ch.codePointAt(0) ?? 0) > 0xff) return "1.2";
+  }
+  return "1.8";
+}
 
 function esc(value) {
   return String(value).replace(/[&<>"']/g, (ch) => {
@@ -184,15 +256,21 @@ function renderSignals(data, x, y) {
 
 export function renderHudSvg(data = hudData) {
   const fontSize = 12;
-  const ttyWidth = Math.ceil(data.tty.length * MONO_EM * fontSize);
+  const ttyWidth = measureText(data.tty, fontSize);
   const ttyX = 78;
   const clipWidth = ttyWidth + 14;
   const caretTravel = `${ttyX};${ttyX + ttyWidth};${ttyX + ttyWidth};${ttyX}`;
+  const badgeX = 742;
+  const badgeWidth = 186;
+  const opText = `${data.operatorLabel} ${data.operator}`;
+  const opWidth = measureText(opText, 12);
+  const opX = Math.min(612, badgeX - 14 - opWidth);
+  const rxX = 928 - measureText(data.rxTag, 11);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" aria-labelledby="hud-title hud-desc" overflow="hidden">
-  <title id="hud-title">lukebest status card, placeholder data</title>
-  <desc id="hud-desc">Dual-pane status card for GitHub user lukebest. Code Core and Signal Core use labeled sample data. This is not live commit activity and not a live X feed. The neural link is not commissioned.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" xml:lang="${esc(data.lang)}" aria-labelledby="hud-title hud-desc" overflow="hidden">
+  <title id="hud-title">${esc(data.title)}</title>
+  <desc id="hud-desc">${esc(data.description)}</desc>
   ${styleBlock()}
   <defs>
     <clipPath id="tape"><rect x="16" y="14" width="928" height="8"/></clipPath>
@@ -226,31 +304,31 @@ export function renderHudSvg(data = hudData) {
   <path class="frame" d="M28 12 H932 L948 28 V352 L932 368 H28 L12 352 V28 Z" fill="none" stroke="#dff25a" stroke-width="1.5" stroke-opacity="0.45">
     <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
   </path>
-  <g font-family="Martian Mono, ui-monospace, monospace">
-    <text class="wordmark" x="28" y="48" fill="#dff25a" stroke="none" font-family="Tektur, Arial Narrow, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6" filter="url(#glow)">${esc(data.wordmark)}</text>
-    <text x="248" y="48" fill="#a3b08a" font-size="12">// STATUS CARD</text>
-    <text x="612" y="48" fill="#e7f0c8" font-size="12">OP ${esc(data.operator)}</text>
-    <rect x="742" y="32" width="186" height="22" fill="#241208" stroke="#ff6a1a"/>
-    <text x="754" y="47" fill="#ff6a1a" font-size="11" font-weight="600">${esc(data.badge)}</text>
+  <g font-family="${MONO_FAMILY}">
+    <text class="wordmark" x="28" y="48" fill="#dff25a" stroke="none" font-family="${DISPLAY_FAMILY}" font-size="22" font-weight="700" letter-spacing="1.6" filter="url(#glow)">${esc(data.wordmark)}</text>
+    <text x="248" y="48" fill="#a3b08a" font-size="12">${esc(data.statusLabel)}</text>
+    <text x="${opX}" y="48" fill="#e7f0c8" font-size="12">${esc(opText)}</text>
+    <rect x="${badgeX}" y="32" width="${badgeWidth}" height="22" fill="#241208" stroke="#ff6a1a"/>
+    <text x="${badgeX + 12}" y="47" fill="#ff6a1a" font-size="11" font-weight="600">${esc(data.badge)}</text>
     <line x1="24" y1="62" x2="936" y2="62" stroke="#dff25a" stroke-opacity="0.35"/>
 
-    <text x="34" y="98" fill="#dff25a" font-family="Tektur, Arial Narrow, sans-serif" font-size="16" font-weight="700" letter-spacing="1.8">CODE CORE</text>
-    <text x="430" y="98" fill="#ff6a1a" font-size="11">SAMPLE</text>
-    <text x="34" y="118" fill="#a3b08a" font-size="11">decorative sample</text>
+    <text x="34" y="98" fill="#dff25a" font-family="${DISPLAY_FAMILY}" font-size="16" font-weight="700" letter-spacing="${tracking(data.codeTitle)}">${esc(data.codeTitle)}</text>
+    <text x="430" y="98" fill="#ff6a1a" font-size="11">${esc(data.sampleTag)}</text>
+    <text x="34" y="118" fill="#a3b08a" font-size="11">${esc(data.decorative)}</text>
     ${heatCells(34, 132)}
     <text x="34" y="236" fill="#ff6a1a" font-size="10">${esc(data.codeCaption)}</text>
-    <text x="268" y="146" fill="#a3b08a" font-size="10">${esc(data.langsNote)}</text>
+    <text x="268" y="130" fill="#a3b08a" font-size="10">${esc(data.langsNote)}</text>
     ${renderLangs(data, 268, 156)}
     <text x="34" y="262" fill="#a3b08a" font-size="10">${esc(data.reposNote)}</text>
     ${renderRepos(data, 34, 272)}
 
-    <text x="620" y="98" fill="#dff25a" font-family="Tektur, Arial Narrow, sans-serif" font-size="16" font-weight="700" letter-spacing="1.8">SIGNAL CORE</text>
-    <text x="868" y="98" fill="#ff6a1a" font-size="11">RX OFF</text>
+    <text x="620" y="98" fill="#dff25a" font-family="${DISPLAY_FAMILY}" font-size="16" font-weight="700" letter-spacing="${tracking(data.signalTitle)}">${esc(data.signalTitle)}</text>
+    <text x="${rxX}" y="98" fill="#ff6a1a" font-size="11">${esc(data.rxTag)}</text>
     <text x="620" y="118" fill="#a3b08a" font-size="11">${esc(data.signalNote)}</text>
     ${renderSignals(data, 620, 132)}
 
     <line x1="24" y1="326" x2="936" y2="326" stroke="#dff25a" stroke-opacity="0.35"/>
-    <text x="28" y="348" fill="#ff6a1a" font-size="12" font-weight="600">TTY</text>
+    <text x="28" y="348" fill="#ff6a1a" font-size="12" font-weight="600">${esc(data.ttyLabel)}</text>
     <text x="${ttyX}" y="348" fill="#f3ffb0" font-size="${fontSize}" clip-path="url(#tw-clip)">${esc(data.tty)}</text>
     <rect class="caret" x="${ttyX}" y="336" width="8" height="14" fill="#dff25a">
       <animate attributeName="x" values="${caretTravel}" keyTimes="0;0.62;0.86;1" dur="8s" repeatCount="indefinite"/>
@@ -276,8 +354,14 @@ function isMain() {
 }
 
 if (isMain()) {
-  const out = path.join(root, "public", "hud.svg");
-  const svg = renderHudSvg();
-  writeFileSync(out, svg);
-  process.stdout.write(`wrote ${out} (${svg.length} bytes)\n`);
+  const outputs = [
+    ["hud.svg", hudZh],
+    ["hud.en.svg", hudEn],
+  ];
+  for (const [name, data] of outputs) {
+    const out = path.join(root, "public", name);
+    const svg = renderHudSvg(data);
+    writeFileSync(out, svg);
+    process.stdout.write(`wrote ${out} (${svg.length} bytes)\n`);
+  }
 }

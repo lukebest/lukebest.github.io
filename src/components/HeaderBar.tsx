@@ -1,7 +1,9 @@
 import { useUtcClock } from "../hooks/useUtcClock";
+import { useLocale } from "../i18n/LocaleProvider";
 
 export function HeaderBar() {
   const clock = useUtcClock();
+  const { locale, setLocale, t } = useLocale();
 
   return (
     <header className="topbar">
@@ -9,17 +11,28 @@ export function HeaderBar() {
       <div className="topbar-row">
         <a className="brand" href="#optic">
           <span className="brand-mark" aria-hidden="true" />
-          <span className="brand-id">SYS / lukebest</span>
+          <span className="brand-id">{t.header.brand}</span>
         </a>
-        <p className="topbar-title">digital twin host</p>
+        <div className="lang-switch" role="group" aria-label={t.lang.group}>
+          <span className="lang-kicker" aria-hidden="true">
+            {t.lang.kicker}
+          </span>
+          <button type="button" aria-pressed={locale === "zh"} onClick={() => setLocale("zh")}>
+            中文
+          </button>
+          <button type="button" aria-pressed={locale === "en"} onClick={() => setLocale("en")}>
+            EN
+          </button>
+        </div>
+        <p className="topbar-title">{t.header.title}</p>
         <p className="chassis-no">
-          chassis <span>07</span>
+          {t.header.chassis} <span>07</span>
         </p>
         <p className="clock">
-          <span className="sr-only">UTC clock</span>
+          <span className="sr-only">{t.header.clock}</span>
           {clock}
         </p>
-        <p className="carrier" title="The neural link is not commissioned">
+        <p className="carrier" title={t.header.carrierTitle}>
           <span className="bars" aria-hidden="true">
             <i />
             <i />
@@ -27,10 +40,10 @@ export function HeaderBar() {
             <i />
             <i />
           </span>
-          NO CARRIER
+          {t.header.carrier}
         </p>
         <a className="top-jump" href="#neural-line">
-          NEURAL LINK · STANDBY
+          {t.header.jump}
         </a>
       </div>
     </header>

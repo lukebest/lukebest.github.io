@@ -10,8 +10,8 @@
   --hazard-ink: #2a1208;
   --line: rgba(223, 242, 90, 0.38);
   --line-soft: rgba(223, 242, 90, 0.14);
-  --display: "Tektur", "Arial Narrow", Impact, sans-serif;
-  --mono: "Martian Mono", ui-monospace, "Cascadia Code", monospace;
+  --display: "Tektur", "Arial Narrow", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei", "Droid Sans Fallback", sans-serif;
+  --mono: "Martian Mono", "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "WenQuanYi Micro Hei Mono", "WenQuanYi Micro Hei", "Droid Sans Fallback", ui-monospace, "Cascadia Code", monospace;
   color-scheme: dark;
 }
 
@@ -169,7 +169,8 @@ p {
 .topbar-row {
   display: flex;
   align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 12px 16px;
   min-height: 52px;
   padding: 8px 16px 10px;
   border-bottom: 1px solid var(--line);
@@ -224,12 +225,65 @@ p {
   margin-right: auto;
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  border: 1px solid var(--acid);
+  background: rgba(223, 242, 90, 0.06);
+  box-shadow: 0 0 14px rgba(223, 242, 90, 0.16);
+}
+
+.lang-kicker,
+.lang-switch button {
+  font-family: var(--display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lang-kicker {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--hazard);
+  font-size: 11px;
+  border-right: 1px solid var(--line);
+}
+
+.lang-switch button {
+  border: 0;
+  background: transparent;
+  color: var(--mute);
+  cursor: pointer;
+  font-size: 12px;
+  padding: 6px 10px;
+}
+
+.lang-switch button + button {
+  border-left: 1px solid var(--line);
+}
+
+.lang-switch button[aria-pressed="true"] {
+  background: var(--acid);
+  color: #14180a;
+}
+
+.lang-switch button:hover {
+  color: var(--acid-2);
+}
+
+.lang-switch button[aria-pressed="true"]:hover {
+  color: #14180a;
+}
+
 .carrier {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
   color: var(--hazard);
   font-size: 12px;
+  white-space: nowrap;
 }
 
 .bars {
@@ -258,6 +312,8 @@ p {
   text-decoration: none;
   font-size: 12px;
   padding: 6px 8px;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .top-jump:hover {
@@ -878,6 +934,28 @@ p {
     min-width: 0;
     width: 100%;
   }
+}
+
+html[lang^="zh"] :is(
+  .brand-id,
+  .topbar-title,
+  .chassis-no,
+  .clock,
+  .carrier,
+  .top-jump,
+  .lang-kicker,
+  .lang-switch button,
+  .panel-head h2,
+  .subhead,
+  .sill-head h2,
+  .vitals-list dt,
+  .mount-label,
+  .slot-state,
+  .led,
+  .link-kicker,
+  .link-label
+) {
+  letter-spacing: 0.04em;
 }
 
 @media (prefers-reduced-motion: reduce) {
