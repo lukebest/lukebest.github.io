@@ -34,9 +34,18 @@ test("locale provider remembers a choice and does not sniff the browser", () => 
 test("locale copy does not invent a biography", () => {
   const text = readFileSync(new URL("../src/i18n/copy.ts", import.meta.url), "utf8");
   assert.match(text, /lukebest/);
-  assert.match(text, /占位/);
-  assert.match(text, /WAITING|占位数据|PLACEHOLDER/);
+  assert.match(text, /数字孪生/);
+  assert.match(text, /数字分身/);
+  assert.match(text, /未连接 X/);
   assert.doesNotMatch(text, email);
   assert.doesNotMatch(text, /Shenzhen|深圳/);
   assert.doesNotMatch(text, /刘|Liu /);
+  assert.doesNotMatch(text, /xai-|XAI_API|api\.x\.ai|sk-/i);
+});
+
+test("the chat uplink stub has no endpoint and no key", () => {
+  const text = readFileSync(new URL("../src/phase2/uplink.ts", import.meta.url), "utf8");
+  assert.match(text, /CHAT_ENDPOINT: null = null/);
+  assert.doesNotMatch(text, /xai-|XAI_API|api\.x\.ai|sk-/i);
+  assert.doesNotMatch(text, /fetch\(/);
 });

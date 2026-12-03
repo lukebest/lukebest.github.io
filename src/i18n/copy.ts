@@ -1,6 +1,6 @@
 export type Locale = "zh" | "en";
 
-export type NoticeCode = "empty" | "held";
+export type NoticeCode = "empty" | "held" | "voice-denied" | "voice-error";
 
 export type Copy = {
   meta: { htmlLang: string; title: string; description: string };
@@ -30,10 +30,10 @@ export type Copy = {
     rows: ReadonlyArray<{ id: string; label: string; value: string; tone?: "standby" }>;
     voice: string;
     wire: string;
-    speech: { dormant: string };
+    speech: { available: string; unsupported: string };
     wireframe: { unmounted: string };
     memoryBank: string;
-    roles: { rules: string; stub: string };
+    roles: { rules: string; stub: string; draft: string };
     publicLinks: string;
     profile: string;
     separateRepo: string;
@@ -42,13 +42,21 @@ export type Copy = {
   };
   transcript: {
     title: string;
+    source: string;
     clear: string;
     held: string;
     empty: string;
     quiet: string;
-    reply: string;
+    localTitle: string;
+    localEmpty: string;
+    localReply: string;
+    twin: string;
+    twinReply: string;
     input: string;
     system: string;
+    noExcerpt: string;
+    stateOpen: string;
+    stateClosed: string;
   };
   commands: {
     title: string;
@@ -63,6 +71,10 @@ export type Copy = {
     kicker: string;
     submit: string;
     hint: string;
+    voiceKicker: string;
+    voiceStart: string;
+    voiceStop: string;
+    voiceUnavailable: string;
   };
   notices: Record<NoticeCode, string>;
 };
@@ -87,23 +99,23 @@ const en: Copy = {
   },
   optic: {
     title: "Optic",
-    note: "status card is placeholder data",
+    note: "Code Core is a public GitHub snapshot · Signal Core is not connected to X",
     mount: "mount empty",
     boot: `LAYER-2 HOST BOOT
 operator ...... lukebest
 host .......... lukebest.github.io
 construct ..... public digital twin
-phase ......... 1 · terminal shell
-memory ........ stubs only
-uplink ........ not commissioned
+memory ........ public activity draft
+uplink ........ offline
 chat .......... no backend in this build
-optic ......... mount empty
+voice ......... local, after you ask
+signal ........ X not connected
 standby.`,
     cardAlt:
-      "Placeholder status card for lukebest. Code Core and Signal Core show sample data, not live GitHub or X activity.",
+      "Status card for lukebest. Code Core shows a dated public GitHub snapshot. Signal Core is not connected to X and shows no posts.",
     cardSrc: "/hud.en.svg",
     cardPath: "/hud.en.svg",
-    cardCaption: "generated card · sample numbers · no live feed",
+    cardCaption: "generated card · public GitHub snapshot · X not connected",
   },
   vitals: {
     title: "Vitals",
@@ -112,30 +124,39 @@ standby.`,
       { id: "host", label: "HOST", value: "lukebest.github.io" },
       { id: "construct", label: "CONSTRUCT", value: "public digital twin" },
       { id: "state", label: "STATE", value: "rebuild" },
-      { id: "memory", label: "MEMORY", value: "stubs only" },
-      { id: "uplink", label: "UPLINK", value: "standby", tone: "standby" },
+      { id: "memory", label: "MEMORY", value: "public activity draft" },
+      { id: "uplink", label: "UPLINK", value: "offline", tone: "standby" },
     ],
     voice: "VOICE",
     wire: "WIREFRAME",
-    speech: { dormant: "dormant" },
+    speech: { available: "press to start", unsupported: "unavailable" },
     wireframe: { unmounted: "unmounted" },
     memoryBank: "Memory bank",
-    roles: { rules: "rules", stub: "stub" },
+    roles: { rules: "rules", stub: "stub", draft: "draft" },
     publicLinks: "Public links",
     profile: "profile",
     separateRepo: "separate repo",
     wikiNote: "Quartz wiki is not served here. Its source repo was not modified.",
-    phaseNote: "Voice and the 3D wireframe avatar are not wired in this phase.",
+    phaseNote: "Voice transcribes on this device only after you press the button. The 3D wireframe is not mounted. Chat is offline.",
   },
   transcript: {
     title: "Latest 3 exchanges",
+    source:
+      "These three slots are the latest GitHub issues in this repo. Fewer than three stays empty. A live refresh that fails keeps the snapshot. A reply line is the digital twin, not Luke.",
     clear: "clear local buffer",
     held: "held locally",
     empty: "empty",
-    quiet: "no exchange in this buffer",
-    reply: "NOT ANSWERED · uplink offline · not transmitted",
+    quiet: "no GitHub issue in this slot",
+    localTitle: "local unanswered lines",
+    localEmpty: "nothing held in this browser",
+    localReply: "NOT ANSWERED · uplink offline · not transmitted",
+    twin: "digital twin",
+    twinReply: "no reply · uplink offline · not Luke",
     input: "IN",
     system: "SYS",
+    noExcerpt: "no issue text",
+    stateOpen: "open",
+    stateClosed: "closed",
   },
   commands: {
     title: "Commands",
@@ -157,16 +178,22 @@ standby.`,
   },
   sill: {
     title: "Neural link",
-    phase: "phase 1 · standby",
+    phase: "uplink offline",
     field: "Line to hold locally",
     placeholder: "local line, not sent",
     kicker: "no uplink",
     submit: "ENTER NEURAL LINK",
-    hint: "Phase 1 has no chat backend. Submitting holds the line locally and does not generate a reply.",
+    hint: "No chat backend. Submit or voice holds the line in this browser and does not generate a reply. The microphone starts only after you press voice input.",
+    voiceKicker: "local",
+    voiceStart: "voice input",
+    voiceStop: "stop voice",
+    voiceUnavailable: "voice unavailable",
   },
   notices: {
     empty: "No carrier. The field is empty. Nothing was sent.",
     held: "Held in this browser only. Uplink is offline, so no reply was generated and nothing was transmitted.",
+    "voice-denied": "Microphone permission was denied. Recognition did not start, and nothing was sent.",
+    "voice-error": "Voice recognition failed. Nothing was sent.",
   },
 };
 
@@ -189,22 +216,22 @@ const zh: Copy = {
   },
   optic: {
     title: "光学",
-    note: "状态卡为占位数据",
+    note: "代码核为公开 GitHub 快照 · 信号核未连接 X",
     mount: "挂载空",
     boot: `L2 主机引导
 操作员 ...... lukebest
 主机 ........ lukebest.github.io
 构造 ........ 公开数字孪生
-阶段 ........ 1 · 终端壳体
-记忆 ........ 仅占位
-上行 ........ 未接通
+记忆 ........ 公开活动草稿
+上行 ........ 离线
 对话 ........ 本构建无后端
-光学 ........ 挂载空
+语音 ........ 按下后仅在本机
+信号 ........ 未连接 X
 待机。`,
-    cardAlt: "lukebest 的占位状态卡。代码核与信号核为样本数据，不是实时 GitHub 或 X 活动。",
+    cardAlt: "lukebest 状态卡。代码核是标明日期的公开 GitHub 快照。信号核未连接 X，没有帖子。",
     cardSrc: "/hud.svg",
     cardPath: "/hud.svg",
-    cardCaption: "生成卡 · 样本数字 · 无实时馈送",
+    cardCaption: "生成卡 · 公开 GitHub 快照 · X 未连接",
   },
   vitals: {
     title: "体征",
@@ -213,30 +240,39 @@ const zh: Copy = {
       { id: "host", label: "主机", value: "lukebest.github.io" },
       { id: "construct", label: "构造", value: "公开数字孪生" },
       { id: "state", label: "状态", value: "重建中" },
-      { id: "memory", label: "记忆", value: "仅占位" },
-      { id: "uplink", label: "上行", value: "待机", tone: "standby" },
+      { id: "memory", label: "记忆", value: "公开活动草稿" },
+      { id: "uplink", label: "上行", value: "离线", tone: "standby" },
     ],
     voice: "语音",
     wire: "线框",
-    speech: { dormant: "休眠" },
+    speech: { available: "待按下", unsupported: "不可用" },
     wireframe: { unmounted: "未挂载" },
     memoryBank: "记忆库",
-    roles: { rules: "规则", stub: "占位" },
+    roles: { rules: "规则", stub: "占位", draft: "草稿" },
     publicLinks: "公开链接",
     profile: "主页",
     separateRepo: "独立仓库",
     wikiNote: "本站不提供 Quartz wiki。其源仓库未被改动。",
-    phaseNote: "本阶段未接入语音与三维线框头像。",
+    phaseNote: "语音只在按下按钮后于本机听写。三维线框未挂载。聊天未接通。",
   },
   transcript: {
     title: "最近 3 条问答",
+    source:
+      "这三槽是本仓库最新的 GitHub issue。不足 3 条就留空。实时刷新失败时仍用快照。回复行署名数字分身，不是 Luke 本人。",
     clear: "清空本地缓冲",
     held: "仅本地保留",
     empty: "空槽",
-    quiet: "缓冲内无问答",
-    reply: "未作答 · 上行离线 · 未发送",
+    quiet: "此槽没有 GitHub issue",
+    localTitle: "本地未答行",
+    localEmpty: "浏览器里没有未答行",
+    localReply: "未作答 · 上行离线 · 未发送",
+    twin: "数字分身",
+    twinReply: "未作答 · 上行离线 · 不是 Luke 本人",
     input: "输入",
     system: "系统",
+    noExcerpt: "issue 无正文",
+    stateOpen: "开放",
+    stateClosed: "已关闭",
   },
   commands: {
     title: "指令",
@@ -258,16 +294,22 @@ const zh: Copy = {
   },
   sill: {
     title: "神经链路",
-    phase: "阶段 1 · 待机",
+    phase: "上行离线",
     field: "本地保留的一行",
     placeholder: "本地一行，不发送",
     kicker: "无上行",
     submit: "接入神经链路",
-    hint: "阶段 1 没有聊天后端。提交只在本地保留这一行，不会生成回复。",
+    hint: "没有聊天后端。提交或语音只把这一行留在浏览器里，不会生成回复。麦克风只在按下语音输入后才会请求。",
+    voiceKicker: "本地",
+    voiceStart: "语音输入",
+    voiceStop: "停止听写",
+    voiceUnavailable: "语音不可用",
   },
   notices: {
     empty: "无载波。字段为空。什么都没发出。",
     held: "仅保留在此浏览器。上行离线，所以未生成回复，也未发送。",
+    "voice-denied": "麦克风被拒绝。没有开始听写，也没有发送。",
+    "voice-error": "听写失败。没有发送。",
   },
 };
 

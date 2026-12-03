@@ -1,10 +1,18 @@
 name: Deploy GitHub Pages
 
+# Push deploys feature merges. workflow_run deploys the public-activity
+# snapshot after Sync public activity completes. The sync commit is made
+# with GITHUB_TOKEN, which does not emit a push workflow, so the sync job
+# cannot call this deploy and then be called back.
+
 on:
   push:
     branches: [master]
   pull_request:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Sync public activity"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -33,14 +41,20 @@ jobs:
       - name: Build
         run: npm run build
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+        if: >-
+          github.event_name != 'pull_request' &&
+          (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+          (github.ref == 'refs/heads/master' || github.event.workflow_run.head_branch == 'master')
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
           include-hidden-files: true
 
   deploy:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: >-
+      github.event_name != 'pull_request' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.ref == 'refs/heads/master' || github.event.workflow_run.head_branch == 'master')
     needs: build
     runs-on: ubuntu-latest
     environment:

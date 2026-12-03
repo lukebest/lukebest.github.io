@@ -1,7 +1,8 @@
 /**
- * Build public/hud.svg (Chinese, the default card) and public/hud.en.svg.
- * Animation is CSS and SMIL only. No script, no foreignObject.
- * Numbers in the card are placeholder samples, not live GitHub or X data.
+ * Build public/hud.svg (Chinese, the default card) and public/hud.en.svg
+ * from public/neural-status.json. Animation is CSS and SMIL only.
+ * Code Core uses the snapshot. Signal Core stays "X not connected".
+ * Missing numbers stay unavailable. The SVG has no script.
  *
  * Martian Mono and Tektur are OFL and embedded so the card still renders
  * when an <img> cannot fetch external fonts. CJK falls back to a system font.
@@ -9,85 +10,12 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildHeatmap, unavailableActivity } from "./public-signals.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 /** Measured from Martian Mono latin-400 (unitsPerEm 1000, average advance). */
 const MONO_EM = 0.69;
-
-const shell = {
-  operator: "lukebest",
-  wordmark: "LUKEBEST",
-};
-
-export const hudEn = {
-  ...shell,
-  lang: "en",
-  badge: "PLACEHOLDER DATA",
-  tty: "STANDBY // lukebest // public digital twin // uplink not commissioned",
-  codeCaption: "SAMPLE GRID · NOT A COMMIT HISTORY",
-  langsNote: "LANG SLOTS · SAMPLE",
-  langs: [
-    { slot: "SLOT A", ratio: 0.78, label: "unset" },
-    { slot: "SLOT B", ratio: 0.46, label: "unset" },
-    { slot: "SLOT C", ratio: 0.22, label: "unset" },
-  ],
-  reposNote: "ACTIVE REPOS · NONE LINKED",
-  repos: ["UNLINKED", "UNLINKED", "UNLINKED"],
-  signalNote: "NOT A LIVE X / SIGNAL FEED",
-  signalRows: [
-    { title: "NO LIVE FEED", detail: "nothing fetched" },
-    { title: "NO TOKEN", detail: "no credentials in this card" },
-    { title: "BUFFER EMPTY", detail: "no posts loaded" },
-  ],
-  title: "lukebest status card, placeholder data",
-  description:
-    "Dual-pane status card for GitHub user lukebest. Code Core and Signal Core use labeled sample data. This is not live commit activity and not a live X feed. The neural link is not commissioned.",
-  statusLabel: "// STATUS CARD",
-  operatorLabel: "OP",
-  codeTitle: "CODE CORE",
-  sampleTag: "SAMPLE",
-  decorative: "decorative sample",
-  signalTitle: "SIGNAL CORE",
-  rxTag: "RX OFF",
-  ttyLabel: "TTY",
-};
-
-export const hudZh = {
-  ...shell,
-  lang: "zh-CN",
-  badge: "占位数据",
-  tty: "待机 // lukebest // 公开数字孪生 // 上行未接通",
-  codeCaption: "样本格 · 非提交记录",
-  langsNote: "语言槽 · 样本",
-  langs: [
-    { slot: "槽 A", ratio: 0.78, label: "未设定" },
-    { slot: "槽 B", ratio: 0.46, label: "未设定" },
-    { slot: "槽 C", ratio: 0.22, label: "未设定" },
-  ],
-  reposNote: "活跃仓库 · 无链接",
-  repos: ["未链接", "未链接", "未链接"],
-  signalNote: "非实时 X / 信号馈送",
-  signalRows: [
-    { title: "无实时馈送", detail: "未抓取" },
-    { title: "无令牌", detail: "此卡无凭证" },
-    { title: "缓冲为空", detail: "未载入帖子" },
-  ],
-  title: "lukebest 状态卡，占位数据",
-  description:
-    "GitHub 用户 lukebest 的双栏状态卡。代码核与信号核使用标明的样本数据。这不是实时提交活动，也不是实时 X 馈送。神经链路未接通。",
-  statusLabel: "// 状态卡",
-  operatorLabel: "操作员",
-  codeTitle: "代码核",
-  sampleTag: "样本",
-  decorative: "装饰样本",
-  signalTitle: "信号核",
-  rxTag: "接收关",
-  ttyLabel: "终端",
-};
-
-/** Default card is Chinese. /hud.svg keeps that address. */
-export const hudData = hudZh;
 
 const MONO_FAMILY =
   "Martian Mono, 'Noto Sans SC', 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'WenQuanYi Micro Hei Mono', 'WenQuanYi Micro Hei', 'Droid Sans Fallback', ui-monospace, monospace";
@@ -126,6 +54,17 @@ function esc(value) {
   });
 }
 
+function fit(text, fontSize, maxPx) {
+  const raw = String(text ?? "");
+  if (measureText(raw, fontSize) <= maxPx) return raw;
+  let out = "";
+  for (const ch of raw) {
+    if (measureText(`${out}${ch}…`, fontSize) > maxPx) break;
+    out += ch;
+  }
+  return `${out}…`;
+}
+
 function fontCss(family, weight, relPath) {
   const file = path.join(root, relPath);
   if (!existsSync(file)) return "";
@@ -154,57 +93,230 @@ function styleBlock() {
 
   const css = `${faces}
 .wordmark { animation: wordglow 2.8s ease-in-out infinite; }
+.frame { animation: framepulse 2.8s ease-in-out infinite; }
+.blink { animation: caret 1.05s steps(1, end) infinite; }
 @keyframes wordglow {
   0%, 100% { fill: #dff25a; }
   50% { fill: #f4ffc4; }
 }
-.caret { animation: caret 1.05s steps(1, end) infinite; }
+@keyframes framepulse {
+  0%, 100% { stroke-opacity: 0.35; }
+  50% { stroke-opacity: 1; }
+}
 @keyframes caret {
   0%, 45% { opacity: 1; }
   50%, 100% { opacity: 0; }
 }
+.reduced-only { display: none; }
 @media (prefers-reduced-motion: reduce) {
-  .wordmark, .caret { animation: none; }
+  .motion { display: none; }
+  .reduced-only { display: inline; }
+  .wordmark, .frame, .blink { animation: none; }
 }`;
 
   const safe = css.replaceAll("]]>", "]]]]><![CDATA[>");
   return `<style><![CDATA[\n${safe}\n]]></style>`;
 }
 
-function lcg(seed) {
-  let state = seed >>> 0;
-  return () => {
-    state = (1664525 * state + 1013904223) >>> 0;
-    return state / 4294967296;
+function heatPaint(count) {
+  if (count <= 0) return { fill: "#1c2618", opacity: "1" };
+  if (count === 1) return { fill: "#dff25a", opacity: "0.45" };
+  if (count === 2) return { fill: "#dff25a", opacity: "0.72" };
+  return { fill: "#dff25a", opacity: "1" };
+}
+
+function dayStamp(iso) {
+  return String(iso || "").slice(0, 10) || "----";
+}
+
+function shortRepo(name) {
+  const text = String(name || "");
+  const slash = text.indexOf("/");
+  return slash >= 0 ? text.slice(slash + 1) : text;
+}
+
+function padRows(items, empty) {
+  const rows = items.slice(0, 3);
+  while (rows.length < 3) rows.push(empty);
+  return rows;
+}
+
+function languageRows(activity, zh) {
+  const repos = activity.ok ? activity.repos.slice(0, 3) : [];
+  return padRows(
+    repos.map((repo) => {
+      const bytes = activity.languages?.[repo.full_name];
+      if (bytes && typeof bytes === "object") {
+        const entries = Object.entries(bytes).filter((entry) => Number.isFinite(entry[1]));
+        const total = entries.reduce((sum, entry) => sum + entry[1], 0);
+        entries.sort((a, b) => b[1] - a[1]);
+        if (entries.length && total > 0) {
+          const [name, count] = entries[0];
+          return {
+            slot: shortRepo(repo.full_name),
+            ratio: count / total,
+            label: `${name} ${Math.round((count / total) * 100)}%`,
+          };
+        }
+      }
+      if (repo.language) {
+        return {
+          slot: shortRepo(repo.full_name),
+          ratio: null,
+          label: zh ? `${repo.language} 占比不可用` : `${repo.language} share unavailable`,
+        };
+      }
+      return {
+        slot: shortRepo(repo.full_name),
+        ratio: null,
+        label: zh ? "语言未标明" : "language unset",
+      };
+    }),
+    {
+      slot: zh ? "空" : "none",
+      ratio: null,
+      label: zh ? "不可用" : "unavailable",
+    },
+  );
+}
+
+function eventRows(activity, zh) {
+  const events = activity.ok ? activity.events.slice(0, 3) : [];
+  return padRows(
+    events.map((event) => {
+      const action = event.action ? ` ${event.action}` : "";
+      const commit =
+        event.kind === "push"
+          ? event.commit_count_state === "known"
+            ? ` · commits ${event.commit_count}`
+            : " · commit count unavailable"
+          : "";
+      const number = event.number ? ` #${event.number}` : "";
+      return {
+        title: `${dayStamp(event.at)} · ${event.kind}${action}`,
+        detail: `${event.repo}${number}${commit}`,
+      };
+    }),
+    {
+      title: zh ? "没有更多公开事件" : "no further public event",
+      detail: zh ? "此行留空" : "left blank",
+    },
+  );
+}
+
+function repoRows(activity, zh) {
+  const repos = activity.ok ? activity.repos.slice(0, 3) : [];
+  return padRows(
+    repos.map((repo) => ({
+      name: shortRepo(repo.full_name),
+      meta:
+        repo.stargazers_count === null
+          ? zh
+            ? "星不可用"
+            : "stars unavailable"
+          : zh
+            ? `星 ${repo.stargazers_count} · ${dayStamp(repo.pushed_at)}`
+            : `stars ${repo.stargazers_count} · ${dayStamp(repo.pushed_at)}`,
+    })),
+    {
+      name: zh ? "不可用" : "unavailable",
+      meta: zh ? "无仓库行" : "no repo row",
+    },
+  );
+}
+
+function copyFor(lang, activity) {
+  const zh = lang === "zh";
+  const day = dayStamp(activity.fetched_at);
+  const newest = activity.ok ? activity.events[0] : null;
+  const newestBit = newest
+    ? `${dayStamp(newest.at)} ${newest.kind} ${newest.repo}`
+    : zh
+      ? "这次抓取没有公开事件"
+      : "no public event in this fetch";
+  const star = !activity.ok || activity.public_star_sum === null
+    ? zh
+      ? "公开仓库星标合计：不可用"
+      : "public repo stars: unavailable"
+    : zh
+      ? `公开仓库星标合计 ${activity.public_star_sum}`
+      : `public repo stars ${activity.public_star_sum}`;
+  return {
+    lang: zh ? "zh-CN" : "en",
+    wordmark: "LUKEBEST",
+    operator: "lukebest",
+    badge: activity.ok ? (zh ? `公开 GH · ${day.slice(5)}` : `PUBLIC GH · ${day.slice(5)}`) : zh ? "数据不可用" : "DATA UNAVAILABLE",
+    title: activity.ok
+      ? zh
+        ? "lukebest 状态卡，公开 GitHub 数据"
+        : "lukebest status card, public GitHub data"
+      : zh
+        ? "lukebest 状态卡，数据不可用"
+        : "lukebest status card, data unavailable",
+    description: activity.ok
+      ? zh
+        ? `代码核来自 GitHub 公开 API 快照 ${activity.fetched_at}。格子是公开事件，不是贡献图。信号核未连接 X，没有帖子。`
+        : `Code Core is the public GitHub API snapshot ${activity.fetched_at}. Cells are public events, not a contribution graph. Signal Core is not connected to X and has no posts.`
+      : zh
+        ? "没有可用的 GitHub 快照。代码核不为缺失字段填写样本数字。信号核未连接 X。"
+        : "No GitHub snapshot is available. Code Core does not fill missing fields with sample numbers. Signal Core is not connected to X.",
+    statusLabel: zh ? "// 状态卡" : "// STATUS CARD",
+    operatorLabel: zh ? "操作员" : "OP",
+    codeTitle: zh ? "代码核" : "CODE CORE",
+    signalTitle: zh ? "信号核" : "SIGNAL CORE",
+    rxTag: zh ? "接收关" : "RX OFF",
+    ttyLabel: zh ? "终端" : "TTY",
+    tty: activity.ok
+      ? zh
+        ? `${newestBit} · X 未连接`
+        : `${newestBit} · X not connected`
+      : zh
+        ? "快照不可用 · X 未连接"
+        : "snapshot unavailable · X not connected",
+    sourceLine: activity.ok
+      ? zh
+        ? `来源 GitHub API · ${day}`
+        : `source GitHub API · ${day}`
+      : zh
+        ? "GitHub API 不可用"
+        : "GitHub API unavailable",
+    heatCaption: activity.ok
+      ? zh
+        ? "不是贡献图 · 公开事件/日，空格表示当天没有抓到事件"
+        : "not a contribution graph · events/day, dark means none"
+      : zh
+        ? `无快照 · ${activity.reason}`
+        : `no snapshot · ${activity.reason}`,
+    starLine: star,
+    langsNote: zh ? "仓库主语言 · 字节占比，未知则不画条" : "byte share · blank if unknown",
+    langs: languageRows(activity, zh),
+    events: eventRows(activity, zh),
+    reposNote: zh ? "最近推送的公开仓库" : "recently pushed public repos",
+    repos: repoRows(activity, zh),
+    signalNote: zh ? "不是 X 馈送 · 雷达只是表盘" : "not an X feed · radar is the instrument",
+    signalRows: zh
+      ? [
+          { title: "未连接 X", detail: "没有信号" },
+          { title: "无令牌", detail: "此卡无 X 凭证" },
+          { title: "无帖子", detail: "未写入任何帖子" },
+        ]
+      : [
+          { title: "X NOT CONNECTED", detail: "no signal" },
+          { title: "NO TOKEN", detail: "no X token on this card" },
+          { title: "NO POSTS", detail: "no posts were written" },
+        ],
+    heat: buildHeatmap(activity.ok ? activity.events : [], activity.fetched_at),
   };
 }
 
-function heatCells(x, y) {
-  const rand = lcg(0x48554431);
-  const cols = 16;
-  const rows = 7;
-  const step = 13;
-  const size = 10;
-  const parts = [];
-  for (let row = 0; row < rows; row += 1) {
-    for (let col = 0; col < cols; col += 1) {
-      const roll = rand();
-      const level = roll < 0.2 ? 0 : roll < 0.48 ? 0.28 : roll < 0.74 ? 0.58 : 1;
-      const fill = level === 0 ? "#1c2618" : "#dff25a";
-      parts.push(
-        `<rect x="${x + col * step}" y="${y + row * step}" width="${size}" height="${size}" fill="${fill}" opacity="${level === 0 ? 1 : level}"/>`,
-      );
-    }
-  }
-  return parts.join("");
+export function hudView(activity, lang) {
+  return copyFor(lang === "zh" ? "zh" : "en", activity ?? unavailableActivity("", "no activity"));
 }
 
 function hazardTape() {
   const parts = [`<rect x="16" y="14" width="928" height="8" fill="#140e08"/>`];
   for (let x = -8; x < 980; x += 16) {
-    parts.push(
-      `<polygon points="${x},14 ${x + 8},14 ${x + 15},22 ${x + 7},22" fill="#ff6a1a"/>`,
-    );
+    parts.push(`<polygon points="${x},14 ${x + 8},14 ${x + 15},22 ${x + 7},22" fill="#ff6a1a"/>`);
   }
   return `<g clip-path="url(#tape)">${parts.join("")}</g>`;
 }
@@ -217,55 +329,97 @@ function scanlines(height) {
   return parts.join("");
 }
 
-function renderLangs(data, x, y) {
-  return data.langs
-    .map((lang, index) => {
-      const rowY = y + index * 28;
-      const track = 148;
-      const fill = Math.round(track * lang.ratio);
-      return `<text x="${x}" y="${rowY}" fill="#a3b08a" font-size="11">${esc(lang.slot)}</text>
-<rect x="${x + 62}" y="${rowY - 10}" width="${track}" height="10" fill="#1c2618"/>
-<rect x="${x + 62}" y="${rowY - 10}" width="${fill}" height="10" fill="#dff25a" opacity="0.85"/>
-<text x="${x + 218}" y="${rowY}" fill="#ff6a1a" font-size="11">${esc(lang.label)}</text>`;
+function renderHeat(cells) {
+  const originX = 34;
+  const originY = 122;
+  const step = 11;
+  return cells
+    .map((cell, index) => {
+      const col = Math.floor(index / 7);
+      const row = index % 7;
+      const paint = heatPaint(cell.count);
+      return `<rect data-date="${esc(cell.date)}" data-count="${cell.count}" x="${originX + col * step}" y="${originY + row * step}" width="8" height="8" fill="${paint.fill}" opacity="${paint.opacity}"><title>${esc(cell.date)} · ${cell.count}</title></rect>`;
     })
     .join("");
 }
 
-function renderRepos(data, x, y) {
-  return data.repos
-    .map((label, index) => {
-      const chipX = x + index * 184;
-      return `<rect x="${chipX}" y="${y}" width="172" height="34" fill="#10160f" stroke="#dff25a" stroke-opacity="0.45"/>
-<text x="${chipX + 10}" y="${y + 22}" fill="#ff6a1a" font-size="12" font-weight="600">${String(index + 1).padStart(2, "0")}</text>
-<text x="${chipX + 36}" y="${y + 22}" fill="#e7f0c8" font-size="12">${esc(label)}</text>`;
-    })
-    .join("");
-}
-
-function renderSignals(data, x, y) {
-  return data.signalRows
+function renderLangs(rows) {
+  return rows
     .map((row, index) => {
-      const rowY = y + index * 54;
-      return `<rect x="${x}" y="${rowY}" width="306" height="48" fill="#10160f" stroke="#dff25a" stroke-opacity="0.35"/>
-<text x="${x + 12}" y="${rowY + 20}" fill="#ff6a1a" font-size="12" font-weight="600">${String(index + 1).padStart(2, "0")}</text>
-<text x="${x + 40}" y="${rowY + 20}" fill="#f3ffb0" font-size="13" font-weight="600">${esc(row.title)}</text>
-<text x="${x + 40}" y="${rowY + 38}" fill="#a3b08a" font-size="11">${esc(row.detail)}</text>`;
+      const y = 136 + index * 24;
+      const track = 64;
+      const fill = row.ratio == null ? 0 : Math.max(0, Math.min(track, Math.round(track * row.ratio)));
+      return `<text x="252" y="${y}" fill="#a3b08a" font-size="10">${esc(fit(row.slot, 10, 136))}</text>
+<rect x="394" y="${y - 8}" width="${track}" height="6" fill="#1c2618"/>
+<rect x="394" y="${y - 8}" width="${fill}" height="6" fill="#dff25a" opacity="0.9"/>
+<text x="466" y="${y}" fill="#ff6a1a" font-size="10">${esc(fit(row.label, 10, 108))}</text>`;
     })
     .join("");
 }
 
-export function renderHudSvg(data = hudData) {
+function renderEvents(rows) {
+  return rows
+    .map((row, index) => {
+      const y = 232 + index * 14;
+      const line = fit(`${row.title} · ${row.detail}`, 11, 540);
+      return `<text x="34" y="${y}" fill="${index === 0 ? "#f3ffb0" : "#c5d2a4"}" font-size="11">${esc(line)}</text>`;
+    })
+    .join("");
+}
+
+function renderRepos(rows) {
+  return rows
+    .map((row, index) => {
+      const x = 34 + index * 184;
+      return `<rect x="${x}" y="284" width="176" height="34" fill="#10160f" stroke="#dff25a" stroke-opacity="0.4"/>
+<text x="${x + 8}" y="296" fill="#e7f0c8" font-size="11" font-weight="600">${esc(fit(row.name, 11, 160))}</text>
+<text x="${x + 8}" y="312" fill="#a3b08a" font-size="10">${esc(fit(row.meta, 10, 160))}</text>`;
+    })
+    .join("");
+}
+
+function renderSignals(rows) {
+  return rows
+    .map((row, index) => {
+      const y = 132 + index * 42;
+      return `<rect x="620" y="${y}" width="196" height="36" fill="#10160f" stroke="#dff25a" stroke-opacity="0.35"/>
+<text x="630" y="${y + 15}" fill="#f3ffb0" font-size="11" font-weight="600">${esc(fit(row.title, 11, 176))}</text>
+<text x="630" y="${y + 29}" fill="#a3b08a" font-size="10">${esc(fit(row.detail, 10, 176))}</text>`;
+    })
+    .join("");
+}
+
+function radar() {
+  return `<g id="radar" transform="translate(868,196)" fill="none" stroke="#dff25a">
+    <circle r="48" stroke-opacity="0.28"/>
+    <circle r="32" stroke-opacity="0.22"/>
+    <circle r="16" stroke-opacity="0.4"/>
+    <path d="M-48 0 H48 M0 -48 V48" stroke-opacity="0.18"/>
+    <g class="motion">
+      <path d="M0 0 L0 -48 A48 48 0 0 1 34 -34 Z" fill="#dff25a" stroke="none" opacity="0.2">
+        <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="5.5s" repeatCount="indefinite"/>
+      </path>
+    </g>
+    <circle r="2.5" fill="#ff6a1a" stroke="none"/>
+  </g>`;
+}
+
+export function renderHudSvg(data) {
   const fontSize = 12;
-  const ttyWidth = measureText(data.tty, fontSize);
+  const tty = fit(data.tty, fontSize, 820);
+  const ttyWidth = measureText(tty, fontSize);
   const ttyX = 78;
-  const clipWidth = ttyWidth + 14;
+  const clipWidth = Math.max(ttyWidth + 14, 16);
   const caretTravel = `${ttyX};${ttyX + ttyWidth};${ttyX + ttyWidth};${ttyX}`;
-  const badgeX = 742;
-  const badgeWidth = 186;
+  const badgeWidth = measureText(data.badge, 11) + 22;
+  const badgeX = 936 - badgeWidth;
   const opText = `${data.operatorLabel} ${data.operator}`;
   const opWidth = measureText(opText, 12);
-  const opX = Math.min(612, badgeX - 14 - opWidth);
-  const rxX = 928 - measureText(data.rxTag, 11);
+  const opX = Math.max(360, badgeX - 14 - opWidth);
+  const rxX = 812 - measureText(data.rxTag, 11);
+  const starWidth = measureText(data.starLine, 10);
+  const starX = 574 - starWidth;
+  const heatMax = Math.max(80, starX - 34 - 12);
 
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380" role="img" xml:lang="${esc(data.lang)}" aria-labelledby="hud-title hud-desc" overflow="hidden">
@@ -280,7 +434,7 @@ export function renderHudSvg(data = hudData) {
       </rect>
     </clipPath>
     <filter id="glow" x="-40%" y="-80%" width="180%" height="260%">
-      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feGaussianBlur stdDeviation="2.4" result="blur"/>
       <feMerge>
         <feMergeNode in="blur"/>
         <feMergeNode in="SourceGraphic"/>
@@ -296,55 +450,77 @@ export function renderHudSvg(data = hudData) {
     </pattern>
   </defs>
   <rect width="960" height="380" fill="#070806"/>
-  <rect x="18" y="74" width="574" height="242" fill="#0c110b"/>
-  <rect x="18" y="74" width="574" height="242" fill="url(#grid)"/>
-  <rect x="604" y="74" width="338" height="242" fill="#0c110b"/>
-  <rect x="604" y="74" width="338" height="242" fill="url(#grid)"/>
+  <rect x="18" y="70" width="574" height="248" fill="#0c110b"/>
+  <rect x="18" y="70" width="574" height="248" fill="url(#grid)"/>
+  <rect x="604" y="70" width="338" height="248" fill="#0c110b"/>
+  <rect x="604" y="70" width="338" height="248" fill="url(#grid)"/>
   ${hazardTape()}
-  <path class="frame" d="M28 12 H932 L948 28 V352 L932 368 H28 L12 352 V28 Z" fill="none" stroke="#dff25a" stroke-width="1.5" stroke-opacity="0.45">
-    <animate attributeName="stroke-opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
-  </path>
+  <path class="frame" d="M28 12 H932 L948 28 V352 L932 368 H28 L12 352 V28 Z" fill="none" stroke="#dff25a" stroke-width="1.5" filter="url(#glow)"/>
   <g font-family="${MONO_FAMILY}">
     <text class="wordmark" x="28" y="48" fill="#dff25a" stroke="none" font-family="${DISPLAY_FAMILY}" font-size="22" font-weight="700" letter-spacing="1.6" filter="url(#glow)">${esc(data.wordmark)}</text>
-    <text x="248" y="48" fill="#a3b08a" font-size="12">${esc(data.statusLabel)}</text>
+    <text x="236" y="48" fill="#a3b08a" font-size="12">${esc(data.statusLabel)}</text>
     <text x="${opX}" y="48" fill="#e7f0c8" font-size="12">${esc(opText)}</text>
     <rect x="${badgeX}" y="32" width="${badgeWidth}" height="22" fill="#241208" stroke="#ff6a1a"/>
-    <text x="${badgeX + 12}" y="47" fill="#ff6a1a" font-size="11" font-weight="600">${esc(data.badge)}</text>
-    <line x1="24" y1="62" x2="936" y2="62" stroke="#dff25a" stroke-opacity="0.35"/>
+    <text x="${badgeX + 10}" y="47" fill="#ff6a1a" font-size="11" font-weight="600">${esc(data.badge)}</text>
+    <line x1="24" y1="60" x2="936" y2="60" stroke="#dff25a" stroke-opacity="0.35"/>
 
-    <text x="34" y="98" fill="#dff25a" font-family="${DISPLAY_FAMILY}" font-size="16" font-weight="700" letter-spacing="${tracking(data.codeTitle)}">${esc(data.codeTitle)}</text>
-    <text x="430" y="98" fill="#ff6a1a" font-size="11">${esc(data.sampleTag)}</text>
-    <text x="34" y="118" fill="#a3b08a" font-size="11">${esc(data.decorative)}</text>
-    ${heatCells(34, 132)}
-    <text x="34" y="236" fill="#ff6a1a" font-size="10">${esc(data.codeCaption)}</text>
-    <text x="268" y="130" fill="#a3b08a" font-size="10">${esc(data.langsNote)}</text>
-    ${renderLangs(data, 268, 156)}
-    <text x="34" y="262" fill="#a3b08a" font-size="10">${esc(data.reposNote)}</text>
-    ${renderRepos(data, 34, 272)}
+    <g id="code-core">
+      <text x="34" y="92" fill="#dff25a" font-family="${DISPLAY_FAMILY}" font-size="16" font-weight="700" letter-spacing="${tracking(data.codeTitle)}">${esc(data.codeTitle)}</text>
+      <text id="source-line" x="34" y="110" fill="#a3b08a" font-size="10">${esc(fit(data.sourceLine, 10, 210))}</text>
+      <g id="activity-grid">${renderHeat(data.heat)}</g>
+      <text x="252" y="118" fill="#a3b08a" font-size="10">${esc(fit(data.langsNote, 10, 318))}</text>
+      ${renderLangs(data.langs)}
+      <text x="34" y="214" fill="#ff6a1a" font-size="10">${esc(fit(data.heatCaption, 10, heatMax))}</text>
+      <text id="star-sum" x="${starX}" y="214" fill="#e7f0c8" font-size="10">${esc(data.starLine)}</text>
+      ${renderEvents(data.events)}
+      <text x="34" y="276" fill="#a3b08a" font-size="10">${esc(data.reposNote)}</text>
+      ${renderRepos(data.repos)}
+    </g>
 
-    <text x="620" y="98" fill="#dff25a" font-family="${DISPLAY_FAMILY}" font-size="16" font-weight="700" letter-spacing="${tracking(data.signalTitle)}">${esc(data.signalTitle)}</text>
-    <text x="${rxX}" y="98" fill="#ff6a1a" font-size="11">${esc(data.rxTag)}</text>
-    <text x="620" y="118" fill="#a3b08a" font-size="11">${esc(data.signalNote)}</text>
-    ${renderSignals(data, 620, 132)}
+    <g id="signal-core">
+      <text x="620" y="92" fill="#dff25a" font-family="${DISPLAY_FAMILY}" font-size="16" font-weight="700" letter-spacing="${tracking(data.signalTitle)}">${esc(data.signalTitle)}</text>
+      <text x="${rxX}" y="92" fill="#ff6a1a" font-size="11">${esc(data.rxTag)}</text>
+      <text x="620" y="112" fill="#a3b08a" font-size="10">${esc(fit(data.signalNote, 10, 300))}</text>
+      ${renderSignals(data.signalRows)}
+      ${radar()}
+    </g>
 
     <line x1="24" y1="326" x2="936" y2="326" stroke="#dff25a" stroke-opacity="0.35"/>
-    <text x="28" y="348" fill="#ff6a1a" font-size="12" font-weight="600">${esc(data.ttyLabel)}</text>
-    <text x="${ttyX}" y="348" fill="#f3ffb0" font-size="${fontSize}" clip-path="url(#tw-clip)">${esc(data.tty)}</text>
-    <rect class="caret" x="${ttyX}" y="336" width="8" height="14" fill="#dff25a">
+    <text x="28" y="350" fill="#ff6a1a" font-size="12" font-weight="600">${esc(data.ttyLabel)}</text>
+    <text class="motion" x="${ttyX}" y="350" fill="#f3ffb0" font-size="${fontSize}" clip-path="url(#tw-clip)">${esc(tty)}</text>
+    <rect class="motion blink" x="${ttyX}" y="338" width="8" height="14" fill="#dff25a">
       <animate attributeName="x" values="${caretTravel}" keyTimes="0;0.62;0.86;1" dur="8s" repeatCount="indefinite"/>
     </rect>
+    <g class="reduced-only">
+      <text x="${ttyX}" y="350" fill="#f3ffb0" font-size="${fontSize}">${esc(tty)}</text>
+      <rect x="${ttyX + ttyWidth + 4}" y="338" width="8" height="14" fill="#dff25a"/>
+    </g>
   </g>
-  <g class="scanlines" opacity="0.28" style="pointer-events:none">
+  <g class="scanlines" opacity="0.16">${scanlines(380)}</g>
+  <g class="motion" opacity="0.2">
     <g>
-      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 4" dur="0.8s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" from="0 0" to="0 4" dur="0.9s" repeatCount="indefinite"/>
       ${scanlines(380)}
     </g>
   </g>
-  <rect x="0" y="-40" width="960" height="46" fill="url(#sweep)" style="pointer-events:none">
+  <rect class="motion" x="0" y="-46" width="960" height="46" fill="url(#sweep)">
     <animate attributeName="y" from="-46" to="380" dur="7.5s" repeatCount="indefinite"/>
   </rect>
 </svg>
 `;
+}
+
+export function renderHudFiles(activity) {
+  return {
+    "public/hud.svg": renderHudSvg(hudView(activity, "zh")),
+    "public/hud.en.svg": renderHudSvg(hudView(activity, "en")),
+  };
+}
+
+function loadActivity() {
+  const file = path.join(root, "public", "neural-status.json");
+  if (!existsSync(file)) return unavailableActivity(new Date().toISOString(), "no local snapshot");
+  return JSON.parse(readFileSync(file, "utf8"));
 }
 
 function isMain() {
@@ -354,13 +530,9 @@ function isMain() {
 }
 
 if (isMain()) {
-  const outputs = [
-    ["hud.svg", hudZh],
-    ["hud.en.svg", hudEn],
-  ];
-  for (const [name, data] of outputs) {
-    const out = path.join(root, "public", name);
-    const svg = renderHudSvg(data);
+  const activity = loadActivity();
+  for (const [name, svg] of Object.entries(renderHudFiles(activity))) {
+    const out = path.join(root, name);
     writeFileSync(out, svg);
     process.stdout.write(`wrote ${out} (${svg.length} bytes)\n`);
   }

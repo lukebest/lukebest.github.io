@@ -1,0 +1,72 @@
+name: Sync public activity
+
+# Data-commit path. It is separate from feature work, which still goes
+# through pull requests.
+#
+# Triggers are schedule and workflow_dispatch only.
+# Do not add a push trigger. This job commits snapshots to master, and a
+# push trigger would run it again on its own output.
+#
+# The commit uses the job's GITHUB_TOKEN. GitHub does not start push
+# workflows from that token, so this job cannot loop. Pages listens for
+# this workflow to finish and deploys master once. Pages does not commit,
+# so the chain stops there.
+#
+# The snapshot is factual public GitHub API data only. It must not add
+# personality, views, or private facts, and it must not edit views.md,
+# voice.md, projects.md, or tech_stack.md.
+
+on:
+  schedule:
+    # Once a day. Not tied to pushes of the files this job writes.
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-public-activity
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Setup Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Fetch public GitHub activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/sync-public-activity.mjs
+
+      - name: Commit snapshot when public data changed
+        run: |
+          git add -- public/neural-status.json public/issues.json public/hud.svg public/hud.en.svg brain/recent_memory.md
+          if git diff --cached --quiet; then
+            echo "Public activity snapshot is unchanged."
+            exit 0
+          fi
+          unexpected="$(git diff --cached --name-only | grep -v -E '^(public/neural-status.json|public/issues.json|public/hud.svg|public/hud.en.svg|brain/recent_memory.md)$' || true)"
+          if [ -n "$unexpected" ]; then
+            echo "Refusing to commit unexpected files:"
+            printf '%s\n' "$unexpected"
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh public GitHub activity snapshot"
+          git push origin HEAD:master

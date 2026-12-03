@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { issueSnapshot, refreshIssueLog, type IssueSnapshot } from "../data/issues";
 import { useLocale } from "../i18n/LocaleProvider";
 
 export type HeldLine = {
@@ -8,35 +10,62 @@ export type HeldLine = {
 type TranscriptProps = {
   held: HeldLine[];
   onClear: () => void;
+  issueLog?: IssueSnapshot;
+  refreshIssues?: (current: IssueSnapshot) => Promise<IssueSnapshot>;
 };
 
-export function Transcript({ held, onClear }: TranscriptProps) {
+export function Transcript({ held, onClear, issueLog, refreshIssues }: TranscriptProps) {
   const { t } = useLocale();
-  const slots = [0, 1, 2].map((index) => held[index] ?? null);
+  const initial = issueLog ?? issueSnapshot;
+  const [log, setLog] = useState(initial);
+  const slots = [0, 1, 2].map((index) => log.issues[index] ?? null);
+
+  useEffect(() => {
+    const refresh = refreshIssues ?? refreshIssueLog;
+    let cancel = false;
+    refresh(initial)
+      .then((next) => {
+        if (!cancel && next !== initial) setLog(next);
+      })
+      .catch(() => {
+        /* refreshIssueLog already fails open; this guards a custom refresher */
+      });
+    return () => {
+      cancel = true;
+    };
+  }, [initial, refreshIssues]);
 
   return (
     <section className="panel transcript" aria-labelledby="log-title">
       <header className="panel-head">
         <span className="index">03</span>
         <h2 id="log-title">{t.transcript.title}</h2>
-        <button type="button" className="text-btn" onClick={onClear} disabled={held.length === 0}>
-          {t.transcript.clear}
-        </button>
       </header>
+      <p className="fine">{t.transcript.source}</p>
       <ol className="slots" aria-live="polite">
-        {slots.map((slot, index) => (
-          <li key={slot?.id ?? `empty-${index}`} className={slot ? "slot held" : "slot empty"}>
+        {slots.map((issue, index) => (
+          <li
+            key={issue ? `issue-${issue.number}` : `empty-${index}`}
+            data-testid={`issue-slot-${index}`}
+            className={issue ? "slot held" : "slot empty"}
+          >
             <span className="slot-index">{String(index + 1).padStart(2, "0")}</span>
-            {slot ? (
+            {issue ? (
               <div>
-                <p className="slot-state">{t.transcript.held}</p>
-                <p>
-                  <span className="who">{t.transcript.input}</span>
-                  {slot.prompt}
+                <p className="slot-state">
+                  <a href={issue.html_url} target="_blank" rel="noopener noreferrer">
+                    {issue.title}
+                  </a>
                 </p>
                 <p>
-                  <span className="who">{t.transcript.system}</span>
-                  {t.transcript.reply}
+                  <span className="who">{issue.state === "closed" ? t.transcript.stateClosed : t.transcript.stateOpen}</span>
+                  <time dateTime={issue.created_at}>{issue.created_at.slice(0, 10)}</time>
+                </p>
+                <p>{issue.excerpt || t.transcript.noExcerpt}</p>
+                {issue.labels.length > 0 ? <p className="slot-quiet">{issue.labels.join(" · ")}</p> : null}
+                <p>
+                  <span className="who">{t.transcript.twin}</span>
+                  {t.transcript.twinReply}
                 </p>
               </div>
             ) : (
@@ -48,6 +77,33 @@ export function Transcript({ held, onClear }: TranscriptProps) {
           </li>
         ))}
       </ol>
+      <div className="local-log">
+        <header className="panel-head">
+          <h3>{t.transcript.localTitle}</h3>
+          <button type="button" className="text-btn" onClick={onClear} disabled={held.length === 0}>
+            {t.transcript.clear}
+          </button>
+        </header>
+        {held.length === 0 ? (
+          <p className="slot-quiet">{t.transcript.localEmpty}</p>
+        ) : (
+          <ul className="local-lines">
+            {held.map((line) => (
+              <li key={line.id} data-testid="local-line">
+                <p className="slot-state">{t.transcript.held}</p>
+                <p>
+                  <span className="who">{t.transcript.input}</span>
+                  {line.prompt}
+                </p>
+                <p>
+                  <span className="who">{t.transcript.system}</span>
+                  {t.transcript.localReply}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
     </section>
   );
 }

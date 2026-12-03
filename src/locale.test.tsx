@@ -35,7 +35,10 @@ describe("locale", () => {
     expect(screen.getByRole("heading", { name: "指令" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "神经链路" })).toBeInTheDocument();
     expect(screen.getAllByText("空槽")).toHaveLength(3);
-    expect(screen.getAllByText("缓冲内无问答")).toHaveLength(3);
+    expect(screen.getAllByText("此槽没有 GitHub issue")).toHaveLength(3);
+    expect(screen.getByText("浏览器里没有未答行")).toBeInTheDocument();
+    expect(screen.getByTestId("voice-button")).toHaveTextContent("语音不可用");
+    expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "offline");
     expect(screen.getByText("无载波")).toBeInTheDocument();
     expect(screen.getByText("接入神经链路")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("本地一行，不发送")).toBeInTheDocument();
@@ -74,7 +77,10 @@ describe("locale", () => {
     expect(screen.getByRole("heading", { name: "Commands" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Neural link" })).toBeInTheDocument();
     expect(screen.getAllByText("empty")).toHaveLength(3);
-    expect(screen.getAllByText("no exchange in this buffer")).toHaveLength(3);
+    expect(screen.getAllByText("no GitHub issue in this slot")).toHaveLength(3);
+    expect(screen.getByText("nothing held in this browser")).toBeInTheDocument();
+    expect(screen.getByTestId("voice-button")).toHaveTextContent("voice unavailable");
+    expect(screen.getByText(/digital twin, not Luke/)).toBeInTheDocument();
     expect(screen.getByText("NO CARRIER")).toBeInTheDocument();
     expect(screen.getByText("ENTER NEURAL LINK")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("local line, not sent")).toBeInTheDocument();
