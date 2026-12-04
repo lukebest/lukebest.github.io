@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { emptyXStatus, normalizeXStatus, xSummary } from "./x-status.mjs";
 
@@ -68,4 +69,56 @@ test("the empty document is the not-yet-synced schema", () => {
   assert.equal(status.handle, null);
   assert.deepEqual(status.posts, []);
   assert.equal(normalizeXStatus(null).reason, "handle_not_documented");
+});
+
+test("note text and posts beyond a card row are kept whole", () => {
+  const note = `line one\n\n${"详细".repeat(200)}`;
+  const posts = Array.from({ length: 9 }, (_, index) => ({
+    id: String(index + 1),
+    url: `https://x.com/snapshot_handle/status/${index + 1}`,
+    created_at: "2026-12-01T00:00:00Z",
+    text: index === 8 ? note : `post ${index + 1}`,
+  }));
+  const status = normalizeXStatus({
+    handle: "@snapshot_handle",
+    posts,
+    outbound: { publishes: true, mode: "draft_only", drafts: [] },
+  });
+  assert.equal(status.posts.length, 9);
+  assert.equal(status.posts[8].text, note);
+  assert.equal(status.posts[8].text.length > 280, true);
+  assert.equal(status.outbound.publishes, false);
+  assert.equal(status.outbound.mode, "draft_only");
+  assert.equal(xSummary(status).post_count, 9);
+});
+
+test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
+  const raw = JSON.parse(readFileSync(new URL("../public/x-status.json", import.meta.url), "utf8"));
+  const status = normalizeXStatus(raw);
+  assert.equal(raw.schema, 1);
+  assert.equal(raw.kind, "x-public-posts");
+  assert.equal(status.status, "synced");
+  assert.equal(status.handle, "Luke_Shanks_Liu");
+  assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
+  assert.equal(status.reason, null);
+  assert.equal(status.source, "x_api:get_users_posts");
+  assert.equal(status.posts.length, 19);
+  assert.deepEqual(
+    status.posts.map((post) => post.text),
+    raw.posts.map((post) => post.text),
+  );
+  assert.deepEqual(
+    status.posts.map((post) => post.url),
+    raw.posts.map((post) => post.url),
+  );
+  const harness = status.posts.find((post) => post.id === "2126680655266451702");
+  const neon = status.posts.find((post) => post.id === "2126301566806143385");
+  assert.equal(harness.text.includes("无所适从"), true);
+  assert.equal(harness.text.length > 280, true);
+  assert.equal(neon.text.includes("大概等了多久"), true);
+  assert.equal(neon.text.length > 280, true);
+  assert.equal(status.outbound.mode, "draft_only");
+  assert.equal(status.outbound.publishes, false);
+  assert.deepEqual(status.outbound.drafts, []);
+  assert.deepEqual(status.posts, normalizeXStatus(status).posts);
 });

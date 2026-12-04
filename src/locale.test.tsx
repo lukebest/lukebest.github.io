@@ -39,7 +39,10 @@ describe("locale", () => {
     expect(screen.getByText("这次会话还没有发送")).toBeInTheDocument();
     expect(screen.getByTestId("voice-button")).toHaveTextContent("语音不可用");
     expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "standby");
-    expect(screen.getByTestId("signal-core")).toHaveAttribute("data-x-status", "not_synced");
+    expect(screen.getByTestId("signal-core")).toHaveAttribute("data-x-status", "synced");
+    expect(screen.getByTestId("signal-core")).toHaveTextContent("@Luke_Shanks_Liu");
+    expect(screen.getByTestId("signal-core")).toHaveTextContent("19");
+    expect(screen.getByText("代码核为公开 GitHub 快照 · 信号核 X @Luke_Shanks_Liu · 19 条快照帖")).toBeInTheDocument();
     expect(screen.getByText("链路待命")).toBeInTheDocument();
     expect(screen.getByText("接入神经链路")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("发给数字分身的一行")).toBeInTheDocument();
@@ -85,7 +88,11 @@ describe("locale", () => {
     expect(screen.getByText("LINK STANDBY")).toBeInTheDocument();
     expect(screen.getByText("ENTER NEURAL LINK")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("a line for the digital twin")).toBeInTheDocument();
-    expect(screen.getByTestId("signal-core")).toHaveTextContent("not yet synced");
+    expect(screen.getByTestId("signal-core")).toHaveTextContent(
+      "@Luke_Shanks_Liu · 19 public posts in the snapshot · draft only, nothing publishes",
+    );
+    expect(screen.getByText("Code Core is a public GitHub snapshot · Signal Core X @Luke_Shanks_Liu · 19 snapshot posts")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /publish|发布/i })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.en.svg");
     expect(screen.getByTestId("notice")).toHaveTextContent(

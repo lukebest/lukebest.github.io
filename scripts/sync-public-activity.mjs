@@ -1,6 +1,7 @@
 /**
  * Refresh factual public GitHub snapshots.
  * This script does not post, comment, call a chat model, or call the X API.
+ * A new fetched_at in public/x-status.json may append brain/public_x_memory.md.
  * On failure it writes nothing, so a bad response cannot wipe the last good snapshot.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -8,6 +9,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { renderHudFiles } from "./generate-hud.mjs";
 import {
+  ensurePublicXMemory,
   fingerprintActivity,
   fingerprintIssues,
   normalizeIssues,
@@ -112,13 +114,16 @@ export async function syncPublicActivity({ fetchJson, readText, writeText, now }
   const xStatus = normalizeXStatus(parseJson(readText("public/x-status.json")));
   const previousActivity = parseJson(readText("public/neural-status.json"));
   const previousIssues = parseJson(readText("public/issues.json"));
+  const previousXMemory = readText("brain/public_x_memory.md");
+  const nextXMemory = ensurePublicXMemory(previousXMemory, xStatus);
   const recorded = snapshotFiles(activity, issues, xStatus);
   const nextActivity = JSON.parse(recorded["public/neural-status.json"]);
   if (
     previousActivity &&
     previousIssues &&
     fingerprintActivity(previousActivity) === fingerprintActivity(nextActivity) &&
-    fingerprintIssues(previousIssues) === fingerprintIssues(issues)
+    fingerprintIssues(previousIssues) === fingerprintIssues(issues) &&
+    nextXMemory === previousXMemory
   ) {
     return { wrote: false, reason: "unchanged" };
   }
@@ -127,6 +132,9 @@ export async function syncPublicActivity({ fetchJson, readText, writeText, now }
     ...recorded,
     ...renderHudFiles(activity, xStatus),
   };
+  if (nextXMemory.trim()) {
+    files["brain/public_x_memory.md"] = nextXMemory.endsWith("\n") ? nextXMemory : `${nextXMemory}\n`;
+  }
   const allowed = new Set(plannedWritePaths());
   for (const file of Object.keys(files)) {
     if (!allowed.has(file)) throw new Error(`refusing to write ${file}`);

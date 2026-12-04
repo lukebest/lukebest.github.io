@@ -137,9 +137,13 @@ describe("neural-link worker", () => {
     expect(prompt).toContain("WAITING FOR LUKE");
     expect(prompt).toContain("status: stub");
     expect(prompt).toContain("Do not invent biography");
+    expect(prompt).toContain("public_x_memory.md");
     expect(prompt).toContain("数字分身");
     expect(prompt).not.toMatch(/Shenzhen|深圳|\bLiu\b/);
     expect(BRAIN_CONTEXT).toContain("workflow:sync-public-activity");
+    expect(BRAIN_CONTEXT).toContain("# public_x_memory");
+    expect(BRAIN_CONTEXT).toContain("confirmed public X handle @Luke_Shanks_Liu");
+    expect(BRAIN_CONTEXT).toContain("WAITING FOR LUKE");
   });
 
   test("calls runtime fetch with the global receiver and still reaches xAI", async () => {

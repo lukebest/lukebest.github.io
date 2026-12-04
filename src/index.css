@@ -636,6 +636,7 @@ p {
 
 .signal-core li {
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 
 .card-bay a {

@@ -1,0 +1,68 @@
+---
+id: public_x_memory
+status: draft
+owner: lukebest
+asserted_by: workflow:sync-public-activity
+---
+
+# public_x_memory
+
+Draft public-signal memory for chat. Later syncs may append another dated section when `public/x-status.json` has a new `fetched_at`. Earlier sections stay as written. This file stays `draft`. It is not an active personal-views file.
+
+Source of this section: public posts on the confirmed public X handle @Luke_Shanks_Liu. That handle is the confirmed public X handle stored in the snapshot. This file does not confirm a display name, an X bio, or a location.
+
+These sentences record public posts only. They are not biography. They are not permission to edit `views.md`, `voice.md`, `projects.md`, or `tech_stack.md`. Those four files stay stubs until Luke writes them.
+
+## 2026-12-04
+
+- fetched_at: 2026-12-04T09:37:02Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 19
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says.
+
+1. Rules and tidy systems. The post says Zhu Yuanzhang should have known this point: he set rules and the yellow registers (黄册) so that everyone would keep a fixed role for generations, and an extremely quantifiable, tidy system often dies by the second generation.
+   - 2026-12-04T01:38:12.000Z · https://x.com/Luke_Shanks_Liu/status/2128665137624326307
+
+2. Google AI Pro, Antigravity, and a Hong Kong payment profile. The posts describe a payment-profile mismatch. They do not state where anyone lives.
+   - 2026-12-03T07:17:17.000Z · The post says Antigravity is now open for Hong Kong and Macau, and that people who previously chose the wrong payment details can use it. · https://x.com/Luke_Shanks_Liu/status/2128388085352370319
+   - 2026-12-01T15:25:26.000Z · The post says many buyers of Google AI Pro have not used all of it, and that the post lists what Pro can do as a checklist. · https://x.com/Luke_Shanks_Liu/status/2127786157568368859
+   - 2026-11-30T09:34:20.000Z · The post says the wrong Hong Kong payment details were chosen for #GoogleAIPro, Antigravity could not be used, a refund was unavailable, and the author would keep the subscription and try to use the rest of its value. · https://x.com/Luke_Shanks_Liu/status/2127335408912736357
+   - 2026-11-28T04:19:27.000Z · The post says a Gemini Black Friday purchase used the wrong Hong Kong payment details, Antigravity could not be used, and a refund was in progress. · https://x.com/Luke_Shanks_Liu/status/2126531391886332109
+   - 2026-11-27T13:06:12.000Z · The post says a paid Google AI Pro plan had just been bought; the same account showed Pro on the Gemini site and could select Neon, while Antigravity still showed Starter Quota and could not use Neon. It says paid Pro in Antigravity should have a higher quota, refreshing about every five hours, plus a weekly limit, and should include Gemini 4 Neon. It says Neon had been open to paid Pro and Ultra since 18 November and that the website side had already taken effect. It says the two products looked unmatched for that account, that a developer forum had similar reports, and that it was unclear whether the mismatch was general. It asks whether other new paid Pro subscribers can use Neon in Antigravity or are still on Starter Quota, and how long a spontaneous fix took. The post's own closing question is "大概等了多久？" · https://x.com/Luke_Shanks_Liu/status/2126301566806143385
+
+3. A self-introduction inside one public post. This is the post's wording, not a confirmed identity, job, or biography. The post addresses other X users and says the following is a personal introduction: "认知扩展", "芯片创业技术合伙人", "前 AI 时代的芯片研发者", and that the account shares something likely outside the reader's current knowledge each day.
+   - 2026-12-03T02:18:05.000Z · https://x.com/Luke_Shanks_Liu/status/2128312786342355262
+
+4. Money creation. The post states that in a modern economy about 97% of money is not printed by a central-bank press and is not produced by a bank taking deposits and then lending them out. It says commercial banks create that money by booking both sides of the balance sheet when they approve a loan.
+   - 2026-12-03T01:56:40.000Z · https://x.com/Luke_Shanks_Liu/status/2128307400092659896
+
+5. Huawei Ascend 950. The post, tagged #ASCEND950, says the product's link-to-compute ratio (连算比) is more than twice that of NV products, and that deploying it in the NV product's form would waste that ratio, like building high-speed rail between villages.
+   - 2026-11-28T15:01:29.000Z · https://x.com/Luke_Shanks_Liu/status/2126692964718027073
+
+6. Models and harnesses. Two posts on 2026-11-28 talk about DeepSeek-V4.1-Flash-1017 and harness choice.
+   - 2026-11-28T14:12:34.000Z · The post says its own understanding is that a model can be treated as a company employee and a harness as company rules and process. It says looser rules fit strong, self-driven staff, and names DeepSeek as that kind of freer company, where heavy process gets in the way. It says ordinary staff are given checklists so they still ship. It says swapping those two processes and those two kinds of staff fits neither side. It says that for DeepSeek-V4.1-Flash-1017, a foreign Codex or Claude Code harness has a lower pass rate than ZCode, which fits if ZCode is a relatively complete process that makes the model careful. The post's own closing image is "无所适从。" · https://x.com/Luke_Shanks_Liu/status/2126680655266451702
+   - 2026-11-28T11:06:08.000Z · The post says the harness that best fits DeepSeek-V4.1-Flash-1017 is out, the result was unexpected, and a setup method is attached. · https://x.com/Luke_Shanks_Liu/status/2126633737131807140
+
+7. Other public posts in the same snapshot. These are recorded as the posts' own lines. They are not expanded into private views.
+   - 2026-12-03T01:53:16.000Z · The post is the lyric-like line "当初是你要分开，分开就分开，现在又要用真爱，把我哄回来~" plus a link. · https://x.com/Luke_Shanks_Liu/status/2128306544253219022
+   - 2026-12-02T00:14:53.000Z · The post says "人死了钱没花了，RIP" plus a link. · https://x.com/Luke_Shanks_Liu/status/2127919396756795514
+   - 2026-12-01T17:10:26.000Z · The post says "降智的前提是他得有智" plus a link. · https://x.com/Luke_Shanks_Liu/status/2127812579951309233
+   - 2026-12-01T15:11:44.000Z · The post says "Impotence is the greatest blessing a middle-aged man can have." and "阳痿是中年男人最大的福报。" · https://x.com/Luke_Shanks_Liu/status/2127782708663439502
+   - 2026-11-30T09:43:09.000Z · The post asks whether real-life "地球online" has the same mechanism, plus a link. · https://x.com/Luke_Shanks_Liu/status/2127337628425183283
+   - 2026-11-27T09:39:24.000Z · The post text is "我土耳其人说什么了吗" plus a link. This file does not record that line as a nationality. · https://x.com/Luke_Shanks_Liu/status/2126249521374200140
+   - 2026-11-27T05:20:04.000Z · The post says "see you again~~~~~" plus a link. · https://x.com/Luke_Shanks_Liu/status/2126184259492978720
+   - 2026-11-27T05:12:20.000Z · The post says "hail 之欲出" plus a link. · https://x.com/Luke_Shanks_Liu/status/2126182311456915498
+
+## Not written
+
+No display name, X bio, or location is stored here as an identity fact.
+No personality, private view, email, or legal name is stored here.
+`views.md`, `voice.md`, `projects.md`, and `tech_stack.md` are not updated from this file.
+Those files stay stubs until Luke edits them. This file stays `draft` when a workflow wrote it. It is not `active`.

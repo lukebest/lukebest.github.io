@@ -154,6 +154,40 @@ test("sync keeps a supplied X snapshot and ignores a GitHub twitter field", asyn
   assert.doesNotMatch([...files.values()].join("\n"), /gh_twitter_field/);
 });
 
+test("sync keeps every supplied post, including note text past 280 characters", async () => {
+  const note = `opening line\n\n${"详细".repeat(160)}`;
+  const posts = Array.from({ length: 9 }, (_, index) => ({
+    id: String(index + 1),
+    url: `https://x.com/snapshot_handle/status/${index + 1}`,
+    created_at: "2026-12-01T00:00:00Z",
+    text: index === 8 ? note : `post ${index + 1}`,
+  }));
+  const files = new Map();
+  files.set(
+    "public/x-status.json",
+    JSON.stringify({
+      status: "synced",
+      handle: "snapshot_handle",
+      posts,
+      outbound: { publishes: true, drafts: [] },
+    }),
+  );
+  await syncPublicActivity({
+    fetchJson: fixtureFetch(),
+    readText: (file) => files.get(file) ?? "",
+    writeText: (file, contents) => files.set(file, contents),
+    now: () => "2026-12-03T03:40:00.000Z",
+  });
+  const status = JSON.parse(files.get("public/x-status.json"));
+  assert.equal(status.posts.length, 9);
+  assert.equal(status.posts[8].text, note);
+  assert.equal(status.outbound.publishes, false);
+  assert.equal(status.outbound.mode, "draft_only");
+  assert.match(files.get("brain/recent_memory.md"), /opening line/);
+  assert.match(files.get("brain/recent_memory.md"), /详细详细/);
+  assert.doesNotMatch([...files.values()].join("\n"), /gh_twitter_field/);
+});
+
 test("an unchanged public snapshot is not rewritten", async () => {
   const files = new Map();
   const deps = {
