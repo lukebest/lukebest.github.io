@@ -24,6 +24,28 @@ const MAX_FACTS_CHARS = 4_000;
 
 const PRODUCTION_ORIGIN = "https://lukebest.github.io";
 
+/**
+ * workerd will not transmit these on an outbound header.
+ * U+0000, U+000A, and U+000D throw TypeError before the request is sent.
+ * Other C0 controls except U+0009 TAB, and U+007F DEL, make fetch return 400
+ * without leaving the isolate. TAB, space, quotes, and the rest of Latin-1 are sent.
+ * Trim runs first, so a secret stored with a trailing newline stays usable.
+ */
+const UNUSABLE_HEADER_CHAR = /[\u0000-\u0008\u000A-\u001F\u007F]/;
+
+function publicErrorName(error: unknown): string {
+  const name = error instanceof Error ? error.name : "";
+  if (/^[A-Za-z][A-Za-z0-9]{0,40}$/.test(name)) return name;
+  return "Error";
+}
+
+function invokeFetch(fetchImpl: typeof fetch, input: RequestInfo | URL, init: RequestInit): Promise<Response> {
+  // `deps.fetch(...)` sets `this` to `deps`. workerd's fetch is a WebIDL
+  // operation and throws TypeError "Illegal invocation" before the request
+  // is sent. Node's fetch ignores the receiver. Bind the call to the global object.
+  return fetchImpl.call(globalThis, input, init);
+}
+
 export type ChatDeps = {
   fetch: typeof fetch;
   brain: string;
@@ -136,6 +158,14 @@ export async function handleChat(request: Request, env: NeuralLinkEnv, deps: Cha
       origin,
     );
   }
+  if (UNUSABLE_HEADER_CHAR.test(key)) {
+    logEvent("error", { message: "invalid_key" });
+    return json(
+      { error: "invalid_key", message: "XAI_API_KEY cannot be used as a request header." },
+      400,
+      origin,
+    );
+  }
 
   const model = modelName(env.XAI_MODEL);
   const effort = reasoningEffort(env.XAI_REASONING_EFFORT);
@@ -150,7 +180,7 @@ export async function handleChat(request: Request, env: NeuralLinkEnv, deps: Cha
 
   let upstream: Response;
   try {
-    upstream = await deps.fetch(XAI_CHAT_COMPLETIONS_URL, {
+    upstream = await invokeFetch(deps.fetch, XAI_CHAT_COMPLETIONS_URL, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${key}`,
@@ -159,11 +189,12 @@ export async function handleChat(request: Request, env: NeuralLinkEnv, deps: Cha
       body: JSON.stringify(outbound),
     });
   } catch (error) {
+    const name = publicErrorName(error);
     logEvent("error", {
       message: "upstream_unreachable",
-      error: error instanceof Error ? error.name : "Error",
+      error: name,
     });
-    return json({ error: "upstream_unreachable" }, 502, origin);
+    return json({ error: "upstream_unreachable", name }, 502, origin);
   }
 
   if (!upstream.ok) {

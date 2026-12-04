@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, test, vi } from "vitest";
 import { BRAIN_CONTEXT } from "./brain";
-import { handleChat, type NeuralLinkEnv } from "./index";
+import worker, { handleChat, type NeuralLinkEnv } from "./index";
 import { buildSystemPrompt, TWIN_LABEL } from "./prompt";
 
 const ORIGIN = "https://lukebest.github.io";
@@ -140,6 +140,163 @@ describe("neural-link worker", () => {
     expect(prompt).toContain("数字分身");
     expect(prompt).not.toMatch(/Shenzhen|深圳|\bLiu\b/);
     expect(BRAIN_CONTEXT).toContain("workflow:sync-public-activity");
+  });
+
+  test("calls runtime fetch with the global receiver and still reaches xAI", async () => {
+    const realFetch = globalThis.fetch;
+    const calls: string[] = [];
+    function runtimeFetch(this: unknown, input: RequestInfo | URL, init?: RequestInit): Promise<Response> {
+      if (this !== globalThis && this !== undefined) {
+        throw new TypeError("Illegal invocation: function called with incorrect this reference.");
+      }
+      calls.push(String(input));
+      const headers = new Headers(init?.headers);
+      expect(headers.get("authorization")).toBe(`Bearer ${KEY}`);
+      expect(init?.method).toBe("POST");
+      return Promise.resolve(
+        new Response(JSON.stringify({ choices: [{ message: { content: "the site is known" } }] }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+    }
+    globalThis.fetch = runtimeFetch as typeof fetch;
+    try {
+      const response = await worker.fetch(
+        chat({ locale: "en", messages: [{ role: "user", content: "what is known?" }] }),
+        { XAI_API_KEY: KEY, XAI_MODEL: "grok-4.7", XAI_REASONING_EFFORT: "low" },
+      );
+      expect(calls).toEqual(["https://api.x.ai/v1/chat/completions"]);
+      expect(response.status).toBe(200);
+      const payload = (await response.json()) as { reply: string; label: string };
+      expect(payload.label).toBe("数字分身");
+      expect(payload.reply).toContain("数字分身");
+    } finally {
+      globalThis.fetch = realFetch;
+    }
+  });
+
+  test("a fetch throw before any response is upstream_unreachable with only the error name", async () => {
+    const errors: string[] = [];
+    vi.spyOn(console, "error").mockImplementation((line) => {
+      errors.push(String(line));
+    });
+    const sentinel = "do-not-echo-this";
+    const fetcher = vi.fn(async () => {
+      throw new TypeError(sentinel);
+    });
+    const response = await handleChat(
+      chat({ messages: [{ role: "user", content: "who is this?" }] }),
+      { XAI_API_KEY: KEY },
+      { fetch: fetcher as unknown as typeof fetch, brain: "" },
+    );
+    expect(response.status).toBe(502);
+    const body = await response.json();
+    expect(body).toEqual({ error: "upstream_unreachable", name: "TypeError" });
+    const leaked = `${JSON.stringify(body)}\n${errors.join("\n")}`;
+    expect(leaked).not.toContain(sentinel);
+    expect(leaked).not.toContain(KEY);
+    expect(leaked).not.toMatch(/authorization/i);
+  });
+
+  test("does not echo an error name that is not a class token", async () => {
+    const errors: string[] = [];
+    vi.spyOn(console, "error").mockImplementation((line) => {
+      errors.push(String(line));
+    });
+    const sentinel = "do-not-echo-this";
+    const fetcher = vi.fn(async () => {
+      const error = new TypeError("failed before the request");
+      error.name = sentinel;
+      throw error;
+    });
+    const response = await handleChat(
+      chat({ messages: [{ role: "user", content: "who is this?" }] }),
+      { XAI_API_KEY: KEY },
+      { fetch: fetcher as unknown as typeof fetch, brain: "" },
+    );
+    expect(response.status).toBe(502);
+    const body = await response.json();
+    expect(body).toEqual({ error: "upstream_unreachable", name: "Error" });
+    const leaked = `${JSON.stringify(body)}\n${errors.join("\n")}`;
+    expect(leaked).not.toContain(sentinel);
+    expect(leaked).not.toContain(KEY);
+  });
+
+  test("trims surrounding whitespace and still sends a header-safe key", async () => {
+    const fetcher = vi.fn(async (_url: string, init?: RequestInit) => {
+      expect(new Headers(init?.headers).get("authorization")).toBe(`Bearer ${KEY}`);
+      return new Response(JSON.stringify({ choices: [{ message: { content: "known" } }] }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    const response = await handleChat(
+      chat({ messages: [{ role: "user", content: "who is this?" }] }),
+      { XAI_API_KEY: `\r\n${KEY}\n` },
+      { fetch: fetcher as unknown as typeof fetch, brain: "" },
+    );
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(response.status).toBe(200);
+  });
+
+  test("a key that cannot be a request header is invalid_key and does not call fetch", async () => {
+    const errors: string[] = [];
+    vi.spyOn(console, "error").mockImplementation((line) => {
+      errors.push(String(line));
+    });
+    const samples = ["aa\nbb", "aa\rbb", "aa\u0000bb", "aa\u0007bb", "aa\u007Fbb"];
+    for (const secret of samples) {
+      const fetcher = vi.fn(async () =>
+        new Response(JSON.stringify({ choices: [{ message: { content: "known" } }] }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        }),
+      );
+      const response = await handleChat(
+        chat({ messages: [{ role: "user", content: "who is this?" }] }),
+        { XAI_API_KEY: secret },
+        { fetch: fetcher as unknown as typeof fetch, brain: "" },
+      );
+      expect(response.status).toBe(400);
+      const body = (await response.json()) as { error?: string; message?: string };
+      expect(body.error).toBe("invalid_key");
+      expect(body.message).toBe("XAI_API_KEY cannot be used as a request header.");
+      const leaked = `${JSON.stringify(body)}\n${errors.join("\n")}`;
+      expect(leaked).not.toContain("aa");
+      expect(leaked).not.toContain("bb");
+      expect(fetcher).not.toHaveBeenCalled();
+    }
+  });
+
+  test("quotes in a key are legal header characters and still call fetch", async () => {
+    const secret = `pre"post`;
+    const fetcher = vi.fn(async () =>
+      new Response(JSON.stringify({ choices: [{ message: { content: "known" } }] }), {
+        status: 200,
+        headers: { "content-type": "application/json" },
+      }),
+    );
+    const response = await handleChat(
+      chat({ messages: [{ role: "user", content: "who is this?" }] }),
+      { XAI_API_KEY: secret },
+      { fetch: fetcher as unknown as typeof fetch, brain: "" },
+    );
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    expect(response.status).toBe(200);
+    expect(await response.text()).not.toContain(secret);
+  });
+
+  test("a whitespace-only secret stays missing_key", async () => {
+    const fetcher = vi.fn();
+    const response = await handleChat(
+      chat({ messages: [{ role: "user", content: "who is this?" }] }),
+      { XAI_API_KEY: " \r\n\t" },
+      { fetch: fetcher as unknown as typeof fetch, brain: "" },
+    );
+    expect(response.status).toBe(503);
+    expect((await response.json()).error).toBe("missing_key");
+    expect(fetcher).not.toHaveBeenCalled();
   });
 
   test("rejects an oversized body before calling xAI", async () => {
