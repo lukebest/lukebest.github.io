@@ -1,7 +1,8 @@
 /**
  * Build public/hud.svg (Chinese, the default card) and public/hud.en.svg
  * from public/neural-status.json. Animation is CSS and SMIL only.
- * Code Core uses the snapshot. Signal Core stays "X not connected".
+ * Code Core uses the snapshot. Signal Core reads public/x-status.json.
+ * A snapshot with no documented handle stays "not yet synced".
  * Missing numbers stay unavailable. The SVG has no script.
  *
  * Martian Mono and Tektur are OFL and embedded so the card still renders
@@ -11,6 +12,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildHeatmap, unavailableActivity } from "./public-signals.mjs";
+import { emptyXStatus, normalizeXStatus } from "./x-status.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -225,7 +227,62 @@ function repoRows(activity, zh) {
   );
 }
 
-function copyFor(lang, activity) {
+function signalCopy(xStatus, zh) {
+  const synced = xStatus?.status === "synced" && xStatus.handle;
+  if (!synced) {
+    return {
+      rxTag: zh ? "接收关" : "RX OFF",
+      signalNote: zh ? "不是实时 X 接口 · 没有已记录账号" : "not a live X API · no handle recorded",
+      signalBit: zh ? "X 尚未同步" : "X not yet synced",
+      rows: zh
+        ? [
+            { title: "尚未同步", detail: "没有已记录的公开账号" },
+            { title: "无令牌", detail: "此仓库不发布到 X" },
+            { title: "无帖子", detail: "快照里没有帖子" },
+          ]
+        : [
+            { title: "NOT YET SYNCED", detail: "no handle recorded" },
+            { title: "NO TOKEN", detail: "this repo does not publish" },
+            { title: "NO POSTS", detail: "snapshot has no posts" },
+          ],
+    };
+  }
+  const posts = Array.isArray(xStatus.posts) ? xStatus.posts.slice(0, 3) : [];
+  const rows = posts.map((post) => ({
+    title: `${dayStamp(post.created_at)} · ${xStatus.handle}`,
+    detail: post.text || (zh ? "帖子无正文" : "post has no text"),
+  }));
+  if (rows.length === 0) {
+    rows.push({
+      title: zh ? `已同步 ${xStatus.handle}` : `SYNCED ${xStatus.handle}`,
+      detail: zh ? "快照没有公开帖" : "snapshot lists no posts",
+    });
+  }
+  while (rows.length < 3) {
+    rows.push({
+      title: zh ? "仅草稿" : "DRAFT ONLY",
+      detail: zh ? "不会自动发布" : "nothing here publishes",
+    });
+  }
+  return {
+    rxTag: posts.length ? (zh ? "接收开" : "RX ON") : zh ? "接收关" : "RX OFF",
+    signalNote: zh ? `公开帖快照 · ${xStatus.handle}` : `public post snapshot · ${xStatus.handle}`,
+    signalBit: zh ? `X @${xStatus.handle}` : `X @${xStatus.handle}`,
+    rows: rows.slice(0, 3),
+  };
+}
+
+function syncedSentence(xStatus, zh) {
+  if (xStatus?.status === "synced" && xStatus.handle) {
+    const count = Array.isArray(xStatus.posts) ? xStatus.posts.length : 0;
+    return zh
+      ? `信号核读取公开 X 快照 @${xStatus.handle}，帖子 ${count} 条，不编造。`
+      : `Signal Core reads the public X snapshot @${xStatus.handle}, ${count} posts, none invented.`;
+  }
+  return zh ? "信号核尚未同步 X，没有已记录的公开账号，也没有帖子。" : "Signal Core is not yet synced to X and has no recorded handle or posts.";
+}
+
+function copyFor(lang, activity, xStatus = emptyXStatus()) {
   const zh = lang === "zh";
   const day = dayStamp(activity.fetched_at);
   const newest = activity.ok ? activity.events[0] : null;
@@ -241,6 +298,8 @@ function copyFor(lang, activity) {
     : zh
       ? `公开仓库星标合计 ${activity.public_star_sum}`
       : `public repo stars ${activity.public_star_sum}`;
+  const signal = signalCopy(xStatus, zh);
+  const signalSentence = syncedSentence(xStatus, zh);
   return {
     lang: zh ? "zh-CN" : "en",
     wordmark: "LUKEBEST",
@@ -255,24 +314,22 @@ function copyFor(lang, activity) {
         : "lukebest status card, data unavailable",
     description: activity.ok
       ? zh
-        ? `代码核来自 GitHub 公开 API 快照 ${activity.fetched_at}。格子是公开事件，不是贡献图。信号核未连接 X，没有帖子。`
-        : `Code Core is the public GitHub API snapshot ${activity.fetched_at}. Cells are public events, not a contribution graph. Signal Core is not connected to X and has no posts.`
+        ? `代码核来自 GitHub 公开 API 快照 ${activity.fetched_at}。格子是公开事件，不是贡献图。${signalSentence}`
+        : `Code Core is the public GitHub API snapshot ${activity.fetched_at}. Cells are public events, not a contribution graph. ${signalSentence}`
       : zh
-        ? "没有可用的 GitHub 快照。代码核不为缺失字段填写样本数字。信号核未连接 X。"
-        : "No GitHub snapshot is available. Code Core does not fill missing fields with sample numbers. Signal Core is not connected to X.",
+        ? `没有可用的 GitHub 快照。代码核不为缺失字段填写样本数字。${signalSentence}`
+        : `No GitHub snapshot is available. Code Core does not fill missing fields with sample numbers. ${signalSentence}`,
     statusLabel: zh ? "// 状态卡" : "// STATUS CARD",
     operatorLabel: zh ? "操作员" : "OP",
     codeTitle: zh ? "代码核" : "CODE CORE",
     signalTitle: zh ? "信号核" : "SIGNAL CORE",
-    rxTag: zh ? "接收关" : "RX OFF",
+    rxTag: signal.rxTag,
     ttyLabel: zh ? "终端" : "TTY",
     tty: activity.ok
-      ? zh
-        ? `${newestBit} · X 未连接`
-        : `${newestBit} · X not connected`
+      ? `${newestBit} · ${signal.signalBit}`
       : zh
-        ? "快照不可用 · X 未连接"
-        : "snapshot unavailable · X not connected",
+        ? `快照不可用 · ${signal.signalBit}`
+        : `snapshot unavailable · ${signal.signalBit}`,
     sourceLine: activity.ok
       ? zh
         ? `来源 GitHub API · ${day}`
@@ -293,24 +350,18 @@ function copyFor(lang, activity) {
     events: eventRows(activity, zh),
     reposNote: zh ? "最近推送的公开仓库" : "recently pushed public repos",
     repos: repoRows(activity, zh),
-    signalNote: zh ? "不是 X 馈送 · 雷达只是表盘" : "not an X feed · radar is the instrument",
-    signalRows: zh
-      ? [
-          { title: "未连接 X", detail: "没有信号" },
-          { title: "无令牌", detail: "此卡无 X 凭证" },
-          { title: "无帖子", detail: "未写入任何帖子" },
-        ]
-      : [
-          { title: "X NOT CONNECTED", detail: "no signal" },
-          { title: "NO TOKEN", detail: "no X token on this card" },
-          { title: "NO POSTS", detail: "no posts were written" },
-        ],
+    signalNote: signal.signalNote,
+    signalRows: signal.rows,
     heat: buildHeatmap(activity.ok ? activity.events : [], activity.fetched_at),
   };
 }
 
-export function hudView(activity, lang) {
-  return copyFor(lang === "zh" ? "zh" : "en", activity ?? unavailableActivity("", "no activity"));
+export function hudView(activity, lang, xStatus) {
+  return copyFor(
+    lang === "zh" ? "zh" : "en",
+    activity ?? unavailableActivity("", "no activity"),
+    xStatus ?? emptyXStatus(),
+  );
 }
 
 function hazardTape() {
@@ -510,10 +561,11 @@ export function renderHudSvg(data) {
 `;
 }
 
-export function renderHudFiles(activity) {
+export function renderHudFiles(activity, xStatus) {
+  const signal = xStatus ?? emptyXStatus();
   return {
-    "public/hud.svg": renderHudSvg(hudView(activity, "zh")),
-    "public/hud.en.svg": renderHudSvg(hudView(activity, "en")),
+    "public/hud.svg": renderHudSvg(hudView(activity, "zh", signal)),
+    "public/hud.en.svg": renderHudSvg(hudView(activity, "en", signal)),
   };
 }
 
@@ -521,6 +573,12 @@ function loadActivity() {
   const file = path.join(root, "public", "neural-status.json");
   if (!existsSync(file)) return unavailableActivity(new Date().toISOString(), "no local snapshot");
   return JSON.parse(readFileSync(file, "utf8"));
+}
+
+function loadXStatus() {
+  const file = path.join(root, "public", "x-status.json");
+  if (!existsSync(file)) return emptyXStatus();
+  return normalizeXStatus(JSON.parse(readFileSync(file, "utf8")));
 }
 
 function isMain() {
@@ -531,7 +589,8 @@ function isMain() {
 
 if (isMain()) {
   const activity = loadActivity();
-  for (const [name, svg] of Object.entries(renderHudFiles(activity))) {
+  const xStatus = loadXStatus();
+  for (const [name, svg] of Object.entries(renderHudFiles(activity, xStatus))) {
     const out = path.join(root, name);
     writeFileSync(out, svg);
     process.stdout.write(`wrote ${out} (${svg.length} bytes)\n`);

@@ -5,3 +5,9 @@ public/brain
 *.local
 .vite
 .cache
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler
+worker/**/.wrangler

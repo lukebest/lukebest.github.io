@@ -8,7 +8,8 @@ test("index.html defaults to Chinese and does not read the browser language", ()
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
   assert.match(html, /<html lang="zh-CN">/);
   assert.match(html, /<title>lukebest \/\/ 数字孪生<\/title>/);
-  assert.match(html, /神经链路未上线/);
+  assert.match(html, /神经链路会请求 Cloudflare Worker/);
+  assert.match(html, /不会编造回复/);
   assert.match(html, /lukebest\.locale/);
   assert.match(html, /saved !== "en"/);
   assert.doesNotMatch(html, /navigator\.language/);
@@ -36,16 +37,17 @@ test("locale copy does not invent a biography", () => {
   assert.match(text, /lukebest/);
   assert.match(text, /数字孪生/);
   assert.match(text, /数字分身/);
-  assert.match(text, /未连接 X/);
+  assert.match(text, /尚未同步/);
+  assert.match(text, /数字孪生/);
   assert.doesNotMatch(text, email);
   assert.doesNotMatch(text, /Shenzhen|深圳/);
   assert.doesNotMatch(text, /刘|Liu /);
   assert.doesNotMatch(text, /xai-|XAI_API|api\.x\.ai|sk-/i);
 });
 
-test("the chat uplink stub has no endpoint and no key", () => {
+test("the chat uplink calls the Worker and does not carry an xAI key", () => {
   const text = readFileSync(new URL("../src/phase2/uplink.ts", import.meta.url), "utf8");
-  assert.match(text, /CHAT_ENDPOINT: null = null/);
+  assert.match(text, /https:\/\/neural-link\.lukebest\.workers\.dev\/chat/);
   assert.doesNotMatch(text, /xai-|XAI_API|api\.x\.ai|sk-/i);
-  assert.doesNotMatch(text, /fetch\(/);
+  assert.match(text, /does not invent a reply/);
 });

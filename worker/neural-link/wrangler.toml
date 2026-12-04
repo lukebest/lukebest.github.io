@@ -1,0 +1,40 @@
+# Public chat proxy for https://lukebest.github.io
+# Script name "neural-link" on the existing workers.dev subdomain "lukebest":
+# https://neural-link.lukebest.workers.dev
+#
+# XAI_API_KEY is a secret_text binding. This file declares the name only.
+# Set the value yourself after deploy:
+#   npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
+# Never put the key in this file, in vars, or in a committed env file.
+
+name = "neural-link"
+main = "src/index.ts"
+compatibility_date = "2026-12-04"
+workers_dev = true
+
+[vars]
+# Documented xAI Chat Completions model (docs.x.ai, model grok-4.7).
+# Not a secret. Change this value to switch models; do not store the API key here.
+XAI_MODEL = "grok-4.7"
+# grok-4.7 rejects reasoning_effort "none". "low" keeps a public terminal reply shorter.
+XAI_REASONING_EFFORT = "low"
+
+# secret_text. Name only — Wrangler refuses deploy until this secret exists on the Worker.
+[secrets]
+required = ["XAI_API_KEY"]
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.01
+
+[[rules]]
+type = "Text"
+globs = ["**/*.md"]
+fallthrough = true

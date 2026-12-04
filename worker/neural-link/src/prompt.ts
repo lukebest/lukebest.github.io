@@ -1,0 +1,52 @@
+export const TWIN_LABEL = "数字分身 / digital twin";
+
+export const XAI_CHAT_COMPLETIONS_URL = "https://api.x.ai/v1/chat/completions";
+
+const DEFAULT_MODEL = "grok-4.7";
+const EFFORTS = new Set(["low", "medium", "high", "xhigh"]);
+
+export function modelName(value: string | undefined): string {
+  const model = (value || DEFAULT_MODEL).trim();
+  if (!/^[A-Za-z0-9._-]{1,64}$/.test(model)) return DEFAULT_MODEL;
+  return model;
+}
+
+export function reasoningEffort(value: string | undefined): string | null {
+  const effort = (value || "low").trim();
+  if (!EFFORTS.has(effort)) return null;
+  return effort;
+}
+
+/**
+ * System prompt for Luke's public digital twin.
+ * Facts may come from the request or from the public brain files shipped with the Worker.
+ * Stub brain files are unknown. This prompt does not add a biography.
+ */
+export function buildSystemPrompt(input: { locale: "zh" | "en"; facts: string; brain: string }): string {
+  const facts = input.facts.trim() || "(none supplied)";
+  return [
+    "You are the public digital twin (数字分身) of GitHub user lukebest on https://lukebest.github.io.",
+    `Every reply must begin with this exact label line: ${TWIN_LABEL}`,
+    "Never claim to be Luke. Never omit the label. Never impersonate Luke without that label.",
+    "Use only the FACTS block and the PUBLIC BRAIN block. Do not use outside knowledge about a person.",
+    "If a brain file is a stub, says WAITING FOR LUKE, or has no claim, that subject is unknown.",
+    "If something is not in those blocks, say you do not know. Do not invent biography, opinions, location, employer, education, a personal name, an X handle, or X posts.",
+    input.locale === "zh"
+      ? "Write the rest of the reply in Chinese, after the label line."
+      : "Write the rest of the reply in English, after the label line.",
+    "",
+    "FACTS:",
+    facts,
+    "",
+    "PUBLIC BRAIN:",
+    input.brain.trim() || "(no brain files were shipped)",
+  ].join("\n");
+}
+
+export function ensureTwinLabel(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return "";
+  if (trimmed.startsWith(TWIN_LABEL)) return trimmed;
+  if (trimmed.includes("数字分身") && /digital twin/i.test(trimmed)) return trimmed;
+  return `${TWIN_LABEL}\n${trimmed}`;
+}

@@ -1,17 +1,28 @@
+import type { XStatus } from "../data/x-status";
+import { xStatus } from "../data/x-status";
 import { useTypewriter } from "../hooks/useTypewriter";
 import { useLocale } from "../i18n/LocaleProvider";
 import { Reticle } from "./Reticle";
+import { SignalCore } from "./SignalCore";
 
-export function Viewport() {
+function fill(template: string, handle: string, count: number): string {
+  return template.replaceAll("{handle}", handle).replaceAll("{count}", String(count));
+}
+
+export function Viewport({ signal = xStatus }: { signal?: XStatus }) {
   const { t } = useLocale();
   const { shown, done } = useTypewriter(t.optic.boot);
+  const note =
+    signal.status === "synced" && signal.handle
+      ? fill(t.optic.noteSynced, signal.handle, signal.posts.length)
+      : t.optic.note;
 
   return (
     <section className="panel viewport" id="optic" aria-labelledby="optic-title">
       <header className="panel-head">
         <span className="index">02</span>
         <h2 id="optic-title">{t.optic.title}</h2>
-        <span className="head-note">{t.optic.note}</span>
+        <span className="head-note">{note}</span>
       </header>
       <div className="optic-stage">
         <p className="hull" aria-hidden="true">
@@ -34,6 +45,7 @@ export function Viewport() {
           <span>{t.optic.cardCaption}</span>
         </figcaption>
       </figure>
+      <SignalCore snapshot={signal} />
     </section>
   );
 }

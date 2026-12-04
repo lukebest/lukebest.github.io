@@ -2,9 +2,14 @@ import { useEffect, useState } from "react";
 import { issueSnapshot, refreshIssueLog, type IssueSnapshot } from "../data/issues";
 import { useLocale } from "../i18n/LocaleProvider";
 
+import type { UplinkFailure } from "../phase2/uplink";
+
 export type HeldLine = {
   id: string;
   prompt: string;
+  state: "pending" | "replied" | "failed";
+  reply?: string;
+  failure?: UplinkFailure;
 };
 
 type TranscriptProps = {
@@ -95,10 +100,21 @@ export function Transcript({ held, onClear, issueLog, refreshIssues }: Transcrip
                   <span className="who">{t.transcript.input}</span>
                   {line.prompt}
                 </p>
-                <p>
-                  <span className="who">{t.transcript.system}</span>
-                  {t.transcript.localReply}
-                </p>
+                {line.state === "replied" && line.reply ? (
+                  <p className="twin-reply" data-testid="twin-reply">
+                    <span className="who">{t.transcript.twin}</span>
+                    {line.reply}
+                  </p>
+                ) : (
+                  <p>
+                    <span className="who">{t.transcript.system}</span>
+                    {line.state === "pending"
+                      ? t.transcript.pending
+                      : line.failure
+                        ? t.notices[line.failure]
+                        : t.transcript.failedReply}
+                  </p>
+                )}
               </li>
             ))}
           </ul>

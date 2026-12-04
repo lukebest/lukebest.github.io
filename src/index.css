@@ -611,6 +611,33 @@ p {
   font-size: 11px;
 }
 
+.signal-core {
+  margin-top: 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.signal-core h3 {
+  margin: 0;
+  color: var(--acid);
+  font-family: var(--display);
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.signal-core ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.signal-core li {
+  overflow-wrap: anywhere;
+}
+
 .card-bay a {
   color: var(--acid);
   text-decoration: none;
@@ -868,6 +895,12 @@ p {
   padding: 0;
   display: grid;
   gap: 8px;
+}
+
+.local-lines p,
+.twin-reply {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 .local-log .panel-head h3 {

@@ -18,6 +18,9 @@ test("public activity sync is schedule and dispatch only, with contents write", 
   assert.match(sync, /pull requests/);
   assert.match(sync, /views\.md/);
   assert.match(sync, /git push origin HEAD:master/);
+  assert.match(sync, /public\/x-status\.json/);
+  assert.match(sync, /does not call the X API/);
+  assert.doesNotMatch(sync, /X_API|TWITTER_TOKEN|api\.x\.com|api\.twitter\.com/);
 });
 
 test("Pages still deploys only from master and follows a successful sync", () => {

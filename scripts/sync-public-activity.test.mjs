@@ -38,6 +38,7 @@ function fixtureFetch() {
         location: "Shenzhen",
         email: "secret@example.com",
         bio: "AI infra",
+        twitter_username: "gh_twitter_field",
       };
     }
     if (pathname.startsWith("/repos/lukebest/lukebest.github.io/issues")) {
@@ -100,6 +101,7 @@ test("sync writes only activity artifacts and drops profile fields", async () =>
     "public/hud.svg",
     "public/issues.json",
     "public/neural-status.json",
+    "public/x-status.json",
   ]);
   const dumped = [...files.values()].join("\n");
   assert.doesNotMatch(dumped, profileLeak);
@@ -110,8 +112,46 @@ test("sync writes only activity artifacts and drops profile fields", async () =>
     issues.issues.map((issue) => issue.number),
     [4],
   );
-  assert.match(files.get("public/hud.en.svg"), /X NOT CONNECTED/);
+  assert.match(files.get("public/hud.en.svg"), /NOT YET SYNCED/);
+  assert.match(files.get("brain/recent_memory.md"), /handle: not documented in this repository/);
+  assert.doesNotMatch(dumped, /gh_twitter_field/);
+  assert.equal(JSON.parse(files.get("public/x-status.json")).handle, null);
+  assert.equal(JSON.parse(files.get("public/x-status.json")).outbound.publishes, false);
   assert.doesNotMatch(files.get("public/hud.svg"), /<script/i);
+});
+
+test("sync keeps a supplied X snapshot and ignores a GitHub twitter field", async () => {
+  const files = new Map();
+  files.set(
+    "public/x-status.json",
+    JSON.stringify({
+      status: "synced",
+      handle: "snapshot_handle",
+      posts: [
+        {
+          id: "1",
+          url: "https://x.com/snapshot_handle/status/99",
+          created_at: "2026-12-01T00:00:00Z",
+          text: "public snapshot line",
+        },
+      ],
+      outbound: { publishes: true, drafts: [] },
+    }),
+  );
+  await syncPublicActivity({
+    fetchJson: fixtureFetch(),
+    readText: (file) => files.get(file) ?? "",
+    writeText: (file, contents) => files.set(file, contents),
+    now: () => "2026-12-03T03:40:00.000Z",
+  });
+  const status = JSON.parse(files.get("public/x-status.json"));
+  assert.equal(status.handle, "snapshot_handle");
+  assert.equal(status.posts.length, 1);
+  assert.equal(status.posts[0].text, "public snapshot line");
+  assert.equal(status.outbound.publishes, false);
+  assert.match(files.get("public/hud.en.svg"), /public snapshot line/);
+  assert.match(files.get("brain/recent_memory.md"), /public snapshot line/);
+  assert.doesNotMatch([...files.values()].join("\n"), /gh_twitter_field/);
 });
 
 test("an unchanged public snapshot is not rewritten", async () => {

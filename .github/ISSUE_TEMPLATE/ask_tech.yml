@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         Opened from the digital-twin terminal command `ask_tech`.
-        The neural link is not commissioned. Nothing here is a chat reply.
+        This is a GitHub issue, not the neural-link chat. Nothing here is published to X.
   - type: textarea
     id: topic
     attributes:

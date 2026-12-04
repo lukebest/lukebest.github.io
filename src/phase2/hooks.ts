@@ -53,7 +53,7 @@ export function inspectPhase2Hooks(): Phase2Status {
   return {
     speech: speechRecognitionAvailable() ? "available" : "unsupported",
     wireframe: "unmounted",
-    note: "Voice starts only after a button press. The 3D wireframe avatar is not mounted. Chat is offline.",
+    note: "Voice starts only after a button press. The 3D wireframe avatar is not mounted. Chat calls the neural-link Worker and does not invent a reply if that call fails.",
   };
 }
 

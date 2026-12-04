@@ -6,6 +6,7 @@ import path from "node:path";
 import test from "node:test";
 import { hudView, renderHudSvg } from "./generate-hud.mjs";
 import { normalizePublicActivity, unavailableActivity } from "./public-signals.mjs";
+import { normalizeXStatus } from "./x-status.mjs";
 
 const fetchedAt = "2026-12-03T03:40:00.000Z";
 
@@ -94,14 +95,14 @@ test("unavailable cards stay empty instead of inventing sample numbers", () => {
   assert.match(en, /CODE CORE/);
   assert.match(en, /SIGNAL CORE/);
   assert.match(en, /public repo stars: unavailable/);
-  assert.match(en, /X NOT CONNECTED/);
+  assert.match(en, /NOT YET SYNCED/);
   assert.match(en, /NO POSTS/);
   assert.match(en, /events request failed/);
   assert.doesNotMatch(en, /public repo stars \d/);
   assert.match(zh, /数据不可用/);
   assert.match(zh, /代码核/);
   assert.match(zh, /信号核/);
-  assert.match(zh, /未连接 X/);
+  assert.match(zh, /尚未同步/);
   assert.match(zh, /星标合计：不可用/);
   assert.doesNotMatch(zh, /CODE CORE/);
   assert.doesNotMatch(en, /代码核/);
@@ -124,13 +125,13 @@ test("code core renders dated public GitHub facts and leaves X disconnected", ()
   assert.match(en, /not a contribution graph/);
   assert.match(en, /public repo stars 0/);
   assert.match(en, /C\+\+ 80%/);
-  assert.match(en, /X NOT CONNECTED/);
-  assert.match(en, /no signal/);
+  assert.match(en, /NOT YET SYNCED/);
+  assert.match(en, /no handle recorded/);
   assert.doesNotMatch(en, /SAMPLE GRID/);
   assert.match(zh, /2026-12-01/);
   assert.match(zh, /来源 GitHub API · 2026-12-03/);
-  assert.match(zh, /未连接 X/);
-  assert.doesNotMatch(zh, /X NOT CONNECTED/);
+  assert.match(zh, /尚未同步/);
+  assert.doesNotMatch(zh, /NOT YET SYNCED/);
   assert.deepEqual(tagHistogram(en), tagHistogram(zh));
   assertWellFormed(en);
   assertWellFormed(zh);
@@ -138,10 +139,11 @@ test("code core renders dated public GitHub facts and leaves X disconnected", ()
 
 test("committed cards match the generator and the checked-in snapshot", () => {
   const activity = JSON.parse(readFileSync(new URL("../public/neural-status.json", import.meta.url), "utf8"));
+  const signal = normalizeXStatus(JSON.parse(readFileSync(new URL("../public/x-status.json", import.meta.url), "utf8")));
   const zh = readFileSync(new URL("../public/hud.svg", import.meta.url), "utf8");
   const en = readFileSync(new URL("../public/hud.en.svg", import.meta.url), "utf8");
-  assert.equal(zh, renderHudSvg(hudView(activity, "zh")));
-  assert.equal(en, renderHudSvg(hudView(activity, "en")));
+  assert.equal(zh, renderHudSvg(hudView(activity, "zh", signal)));
+  assert.equal(en, renderHudSvg(hudView(activity, "en", signal)));
   assertSafeSvg(zh);
   assertSafeSvg(en);
   if (activity.ok && activity.events?.length) {
@@ -152,6 +154,36 @@ test("committed cards match the generator and the checked-in snapshot", () => {
     assert.match(zh, /数据不可用/);
     assert.match(en, /DATA UNAVAILABLE/);
   }
-  assert.match(en, /X NOT CONNECTED/);
-  assert.match(zh, /未连接 X/);
+  assert.match(en, /NOT YET SYNCED/);
+  assert.match(zh, /尚未同步/);
+  assert.equal(signal.status, "not_synced");
+  assert.equal(signal.handle, null);
+});
+
+test("a supplied X snapshot is drawn and extra posts are not invented", () => {
+  const activity = unavailableActivity(fetchedAt, "events request failed");
+  const signal = normalizeXStatus({
+    status: "synced",
+    handle: "snapshot_handle",
+    posts: [
+      {
+        id: "1",
+        url: "https://x.com/snapshot_handle/status/99",
+        created_at: "2026-12-01T00:00:00Z",
+        text: "public snapshot line",
+      },
+    ],
+  });
+  const en = renderHudSvg(hudView(activity, "en", signal));
+  const zh = renderHudSvg(hudView(activity, "zh", signal));
+  assertSafeSvg(en);
+  assertSafeSvg(zh);
+  assert.match(en, /public snapshot line/);
+  assert.match(en, /snapshot_handle/);
+  assert.match(en, /DRAFT ONLY/);
+  assert.doesNotMatch(en, /NOT YET SYNCED/);
+  assert.match(zh, /public snapshot line/);
+  assert.match(zh, /已同步|snapshot_handle/);
+  assert.doesNotMatch(en, /invented post/);
+  assertWellFormed(en);
 });
