@@ -17,6 +17,6 @@
     "noFallthroughCasesInSwitch": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src", "public/issues.json"],
+  "include": ["src", "public/issues.json", "public/x-status.json"],
   "exclude": ["src/**/*.test.ts", "src/**/*.test.tsx"]
 }

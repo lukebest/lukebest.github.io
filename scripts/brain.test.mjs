@@ -13,6 +13,9 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.doesNotMatch(text, /status:\s*active/);
   assert.match(text, /https:\/\/api\.github\.com\/users\/lukebest\/events\/public/);
   assert.match(text, /views\.md/);
+  assert.match(text, /handle: not documented in this repository/);
+  assert.match(text, /publishes: no/);
+  assert.doesNotMatch(text, /snapshot_handle/);
   assert.match(text, /lukebest/);
   assert.doesNotMatch(text, email);
   assert.doesNotMatch(text, /Shenzhen|深圳/);

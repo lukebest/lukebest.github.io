@@ -2,9 +2,9 @@
 
 GitHub 用户 `lukebest` 的公开 digital twin 站点。全屏机甲终端，不是 Quartz，也不是博客。
 
-第一次打开默认中文，不看浏览器语言。顶栏 **中文 / EN** 把选择记在 `localStorage` 的 `lukebest.locale`。站点标题仍是「数字孪生」。issue 槽里的回复行才署名「数字分身」，表示那不是 Luke 本人。
+第一次打开默认中文，不看浏览器语言。顶栏 **中文 / EN** 把选择记在 `localStorage` 的 `lukebest.locale`。站点标题仍是「数字孪生」。聊天回复和 issue 槽里的回复行署名「数字分身」，表示那不是 Luke 本人。
 
-聊天没有接通。页面不会假装已经连上 Grok。没有前端 xAI key，也没有 Vercel 项目。三维线框头像没有挂载。
+聊天走 Cloudflare Worker `neural-link`。浏览器只请求 `https://neural-link.lukebest.workers.dev/chat`。xAI 密钥不在前端、不在这个仓库、也不在 Actions 里。Worker 还没部署、或密钥还没设上时，终端只显示失败，不会编造一句回复。三维线框头像没有挂载。
 
 ## 本地
 
@@ -21,7 +21,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` 会按已提交的 `public/neural-status.json` 重新生成两张状态卡，再做类型检查和 Vite 构建。`brain/` 在开发和构建时复制到站点的 `/brain/`。
+`npm run build` 会按已提交的 `public/neural-status.json` 和 `public/x-status.json` 重新生成两张状态卡，再做类型检查和 Vite 构建。`brain/` 在开发和构建时复制到站点的 `/brain/`。
 
 手动重拉公开活动（需要能访问 GitHub API；Actions 里用自带的 `GITHUB_TOKEN` 即可）：
 
@@ -29,16 +29,37 @@ npm run preview
 npm run sync:activity
 ```
 
-数据没变时，脚本不改文件。
+数据没变时，脚本不改文件。这个脚本不调用 X，也不发帖。
+
+## 神经链路 Worker
+
+源码在 `worker/neural-link/`。配置是 `worker/neural-link/wrangler.toml`。
+
+- Worker 名称：`neural-link`
+- `workers_dev = true`。账号子域已经是 `lukebest` 时，公开地址是 `https://neural-link.lukebest.workers.dev`
+- 聊天路径：`POST /chat`。预检是同一个路径的 `OPTIONS`
+- 允许的来源只有 `https://lukebest.github.io`，以及 `http://localhost:<port>` 和 `http://127.0.0.1:<port>`。其他 Origin 会被拒绝，响应也不会把那个 Origin 反射回去
+- 模型名是普通变量 `XAI_MODEL`，默认 `grok-4.7`（xAI Chat Completions 文档里的当前模型）。要换模型，改这个变量再部署。它不是密钥
+- 上游是 `POST https://api.x.ai/v1/chat/completions`。地址写死在 Worker 里，不能用配置改到别的主机
+- 密钥绑定名是 `XAI_API_KEY`，类型是 secret_text。`wrangler.toml` 只在 `[secrets] required` 里声明这个名字，没有值
+
+部署和写入密钥由你自己做。这个仓库不会部署 Worker。
+
+```bash
+npx wrangler deploy --config worker/neural-link/wrangler.toml
+npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
+```
+
+第二条命令会提示你输入密钥。不要把密钥写进命令行历史以外的文件，不要提交 `.dev.vars`、`.env` 或 wrangler 配置。本地调试如果需要，把 `XAI_API_KEY` 放在 `worker/neural-link/.dev.vars`（已忽略）。
+
+系统提示把回复限定为公开数字分身：每条回复都要带「数字分身 / digital twin」，不能假装是 Luke。可用的事实只有请求里的 `facts` / `messages`，以及随 Worker 打包的公开 `brain/` 文件。`views.md`、`voice.md`、`projects.md`、`tech_stack.md` 仍是占位；占位就是未知，不能补一篇生平。密钥缺失时 Worker 返回 `missing_key`，不会去调用 xAI。
 
 ## 这一版有什么
 
 - 终端界面。状态区、光学窗里的状态卡、最近 3 条 GitHub issue、`[ > ping_me ]` / `[ > ask_tech ]`（仍是打开本仓库的新 Issue）、底部神经链路。
-- 三个 issue 槽显示本仓库最新的 3 条 issue：标题、状态、日期、短摘录，并链到 GitHub。不足 3 条就留空，不编造。数据来自提交进仓库的 `public/issues.json`，避免页面依赖匿名 API 额度。浏览器可以再试一次公开 API；失败就继续用这份快照。现在仓库里还没有 issue，三个槽是空的。
-- 回复行如果出现，署名是数字分身 / digital twin，不是 Luke。没有自动回复机器人，也不会调用聊天模型。
-- 打出来的、没有送出的行留在浏览器里，单独放在「本地未答行」，不占用 issue 槽。
-- 语音是 Web Speech API。只有按下「语音输入」之后才请求麦克风，把最终识别结果送进同一条本地输入。浏览器没有语音能力时，按钮显示不可用。页面加载不会开始识别。
-- `src/phase2/uplink.ts` 里的聊天端点是 `null`。没有密钥，也不会发请求。
+- 三个 issue 槽显示本仓库最新的 3 条 issue：标题、状态、日期、短摘录，并链到 GitHub。不足 3 条就留空，不编造。数据来自提交进仓库的 `public/issues.json`。浏览器可以再试一次公开 API；失败就继续用这份快照。
+- **接入神经链路 / ENTER NEURAL LINK** 会把这一行 POST 到 Worker。成功时，会话里显示署名数字分身的回复。失败时只显示错误。
+- 语音是 Web Speech API。只有按下「语音输入」之后才请求麦克风。最终识别结果走同一条发送路径。浏览器没有语音能力时，按钮显示不可用。页面加载不会开始识别。
 
 ## 状态卡
 
@@ -46,25 +67,27 @@ npm run sync:activity
 
 代码核用 `public/neural-status.json`。那是 GitHub 官方 API 的公开事件、最近推送的公开仓库、仓库星标，以及能取到的语言字节占比。每条都带日期和来源。接口没给的数字写成不可用，不填样本。热力格是这次抓到的公开事件，不是贡献图。
 
-信号核保持「未连接 X / X NOT CONNECTED」。没有帖子，也不编造。
+信号核读 `public/x-status.json`。现在这份快照是 `not_synced`：`handle` 是 `null`，`posts` 是空的。页面和状态卡写「尚未同步 / NOT YET SYNCED」。没有公开账号记录，就不会编造帖子或账号。GitHub 用户接口上的 `twitter_username` 也不会被抄进来。
+
+以后要显示公开帖，把真实快照写进 `public/x-status.json`（`status: "synced"`，带上已经公开的 `handle` 和 `posts`）。同步脚本只保留文件里已经有的帖，并强制 `outbound.publishes` 为 `false`。草稿数组只留在文件里。这个仓库没有按钮、脚本或 Action 会把草稿发到 X。
 
 ## 公开活动同步
 
 工作流是 `.github/workflows/sync-public-activity.yml`。
 
 - 只在每天一次的 `schedule` 和手动 `workflow_dispatch` 时跑。跑在 `master`。
-- 权限只有 `contents: write`，用来在数据真的变化时提交快照。没有 Pages 的 `pages: write` 或 `id-token: write`。
+- 权限只有 `contents: write`，用来在数据真的变化时提交快照。没有 Pages 的 `pages: write` 或 `id-token: write`。没有 X 令牌。
 - 不要给它加 `push` 触发。它自己会提交到 `master`，`push` 触发会让它跟着自己的输出再跑。
 - 提交用的是 `GITHUB_TOKEN`。GitHub 不会用这个 token 的 push 再去启动别的 `push` 工作流，所以这条链路不会自己打转。
 - Pages 工作流另外监听「Sync public activity」成功结束（`workflow_run`）。成功时部署当前 `master`。Pages 本身不提交，所以同步不会被部署再次唤醒。
-- 一次运行会写的只有 `public/neural-status.json`、`public/issues.json`、`public/hud.svg`、`public/hud.en.svg` 和 `brain/recent_memory.md`。指纹没变就不提交。
+- 一次运行会写的只有 `public/neural-status.json`、`public/issues.json`、`public/x-status.json`、`public/hud.svg`、`public/hud.en.svg` 和 `brain/recent_memory.md`。指纹没变就不提交。
 - 这是数据提交，不是功能开发。功能改动仍然走 pull request。Pages 只在 `master` 上部署；pull request 只构建和测试。
 
-`brain/recent_memory.md` 可以由这个工作流写成 `draft`，`asserted_by` 是 `workflow:sync-public-activity`。里面只有公开 API 事实。它不会把 `views.md`、`voice.md`、`projects.md`、`tech_stack.md` 改成 active，也不写性格、观点、口头禅、邮箱或姓名。
+`brain/recent_memory.md` 可以由这个工作流写成 `draft`，`asserted_by` 是 `workflow:sync-public-activity`。里面只有公开 API 事实，以及 X 快照里已经有的字段。它不会把 `views.md`、`voice.md`、`projects.md`、`tech_stack.md` 改成 active，也不写性格、观点、口头禅、邮箱或姓名。
 
 ## 记忆
 
-规则在 `brain/SCHEMA.md`。除了 `recent_memory.md` 这份公开活动草稿，其余记忆文件仍是占位，等 Luke 自己写。
+规则在 `brain/SCHEMA.md`。除了 `recent_memory.md` 这份公开活动草稿，其余记忆文件仍是占位，等 Luke 自己写。聊天把占位当成未知。
 
 ## 以后如果要做 GitHub profile README
 
@@ -76,4 +99,4 @@ npm run sync:activity
 <img src="https://lukebest.github.io/hud.svg" alt="lukebest status card" />
 ```
 
-那要等这张卡已经随 `master` 发布。信号核在 X 接上之前会一直是未连接。
+那要等这张卡已经随 `master` 发布。在 `public/x-status.json` 写入真实快照之前，信号核会一直是尚未同步。

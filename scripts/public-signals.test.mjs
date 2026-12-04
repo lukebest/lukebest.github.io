@@ -333,6 +333,7 @@ test("the sync plan may only write activity artifacts", () => {
   assert.deepEqual(plannedWritePaths(), [
     "public/neural-status.json",
     "public/issues.json",
+    "public/x-status.json",
     "public/hud.svg",
     "public/hud.en.svg",
     "brain/recent_memory.md",

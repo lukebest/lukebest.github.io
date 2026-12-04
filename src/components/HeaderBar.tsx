@@ -1,7 +1,8 @@
+import type { LinkPhase } from "../phase2/uplink";
 import { useUtcClock } from "../hooks/useUtcClock";
 import { useLocale } from "../i18n/LocaleProvider";
 
-export function HeaderBar() {
+export function HeaderBar({ phase = "standby" }: { phase?: LinkPhase }) {
   const clock = useUtcClock();
   const { locale, setLocale, t } = useLocale();
 
@@ -40,7 +41,7 @@ export function HeaderBar() {
             <i />
             <i />
           </span>
-          {t.header.carrier}
+          {t.header.carrier[phase]}
         </p>
         <a className="top-jump" href="#neural-line">
           {t.header.jump}

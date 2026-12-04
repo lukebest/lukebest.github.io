@@ -26,7 +26,13 @@ const oneIssue: IssueSnapshot = {
 };
 
 describe("issue log", () => {
-  test("keeps empty slots when the snapshot has no issues and holds typed lines locally", async () => {
+  test("keeps empty slots when the snapshot has no issues and does not invent a chat reply", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("offline");
+      }),
+    );
     const user = userEvent.setup();
     render(<App />);
 
@@ -41,8 +47,11 @@ describe("issue log", () => {
     await user.click(screen.getByTestId("neural-submit"));
 
     expect(screen.getByTestId("local-line")).toHaveTextContent("hello local");
-    expect(screen.getByTestId("local-line")).toHaveTextContent("未作答 · 上行离线 · 未发送");
+    expect(await screen.findByTestId("notice")).toHaveTextContent("没有回复，也没有编造");
+    expect(screen.getByTestId("local-line")).toHaveTextContent("没有回复，也没有编造");
+    expect(screen.queryByTestId("twin-reply")).not.toBeInTheDocument();
     expect(screen.getAllByText("空槽")).toHaveLength(3);
+    vi.unstubAllGlobals();
   });
 
   test("renders one real issue, leaves the other slots empty, and labels the reply as the digital twin", () => {

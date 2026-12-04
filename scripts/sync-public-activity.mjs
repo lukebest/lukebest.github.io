@@ -1,6 +1,6 @@
 /**
  * Refresh factual public GitHub snapshots.
- * This script does not post, comment, or call a chat model.
+ * This script does not post, comment, call a chat model, or call the X API.
  * On failure it writes nothing, so a bad response cannot wipe the last good snapshot.
  */
 import { readFileSync, writeFileSync } from "node:fs";
@@ -15,6 +15,7 @@ import {
   plannedWritePaths,
   snapshotFiles,
 } from "./public-signals.mjs";
+import { normalizeXStatus } from "./x-status.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const USER = "lukebest";
@@ -108,20 +109,23 @@ export async function syncPublicActivity({ fetchJson, readText, writeText, now }
     source: `https://api.github.com/repos/${REPO}/issues?state=all&per_page=30&sort=created&direction=desc`,
   });
 
+  const xStatus = normalizeXStatus(parseJson(readText("public/x-status.json")));
   const previousActivity = parseJson(readText("public/neural-status.json"));
   const previousIssues = parseJson(readText("public/issues.json"));
+  const recorded = snapshotFiles(activity, issues, xStatus);
+  const nextActivity = JSON.parse(recorded["public/neural-status.json"]);
   if (
     previousActivity &&
     previousIssues &&
-    fingerprintActivity(previousActivity) === fingerprintActivity(activity) &&
+    fingerprintActivity(previousActivity) === fingerprintActivity(nextActivity) &&
     fingerprintIssues(previousIssues) === fingerprintIssues(issues)
   ) {
     return { wrote: false, reason: "unchanged" };
   }
 
   const files = {
-    ...snapshotFiles(activity, issues),
-    ...renderHudFiles(activity),
+    ...recorded,
+    ...renderHudFiles(activity, xStatus),
   };
   const allowed = new Set(plannedWritePaths());
   for (const file of Object.keys(files)) {

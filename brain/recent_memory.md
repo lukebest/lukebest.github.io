@@ -59,8 +59,19 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-11-02T08:32:12Z · PTO-ISA/pyCircuit · https://github.com/PTO-ISA/pyCircuit
 - 2026-10-29T08:13:09Z · HKUDS/DeepTutor · https://github.com/HKUDS/DeepTutor
 
+## Public X posts
+
+- outbound: draft_only
+- publishes: no
+- This workflow does not call the X API and does not publish.
+- status: not_synced
+- handle: not documented in this repository
+- posts: none
+- reason: handle_not_documented
+
 ## Not written
 
 No personality, opinions, email, legal name, or location.
+No X handle or X post is invented. A missing snapshot stays not_synced.
 `views.md`, `voice.md`, `projects.md`, and `tech_stack.md` are not updated by this workflow.
 Those files stay stubs until Luke edits them. This file stays `draft` when a workflow wrote it. It is not `active`.

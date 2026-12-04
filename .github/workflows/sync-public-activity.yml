@@ -12,9 +12,11 @@ name: Sync public activity
 # this workflow to finish and deploys master once. Pages does not commit,
 # so the chain stops there.
 #
-# The snapshot is factual public GitHub API data only. It must not add
-# personality, views, or private facts, and it must not edit views.md,
-# voice.md, projects.md, or tech_stack.md.
+# The snapshot is factual public GitHub API data, plus the public X
+# snapshot already in public/x-status.json. This job does not call the X API,
+# does not read an X token, and does not publish. A missing handle stays
+# not_synced. It must not add personality, views, or private facts, and it
+# must not edit views.md, voice.md, projects.md, or tech_stack.md.
 
 on:
   schedule:
@@ -55,12 +57,12 @@ jobs:
 
       - name: Commit snapshot when public data changed
         run: |
-          git add -- public/neural-status.json public/issues.json public/hud.svg public/hud.en.svg brain/recent_memory.md
+          git add -- public/neural-status.json public/issues.json public/x-status.json public/hud.svg public/hud.en.svg brain/recent_memory.md
           if git diff --cached --quiet; then
             echo "Public activity snapshot is unchanged."
             exit 0
           fi
-          unexpected="$(git diff --cached --name-only | grep -v -E '^(public/neural-status.json|public/issues.json|public/hud.svg|public/hud.en.svg|brain/recent_memory.md)$' || true)"
+          unexpected="$(git diff --cached --name-only | grep -v -E '^(public/neural-status.json|public/issues.json|public/x-status.json|public/hud.svg|public/hud.en.svg|brain/recent_memory.md)$' || true)"
           if [ -n "$unexpected" ]; then
             echo "Refusing to commit unexpected files:"
             printf '%s\n' "$unexpected"

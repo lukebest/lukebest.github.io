@@ -3,6 +3,8 @@
  * Profile fields, mail, and private repos are dropped. Missing counts stay null.
  */
 
+import { xSummary } from "./x-status.mjs";
+
 export const ACTOR = "lukebest";
 export const WORKFLOW_ASSERTION = "workflow:sync-public-activity";
 
@@ -354,7 +356,46 @@ function eventLine(event) {
   return `- ${bits.join(" · ")}`;
 }
 
-export function renderRecentMemory(activity) {
+function renderXMemory(xStatus) {
+  const lines = [
+    "",
+    "## Public X posts",
+    "",
+    "- outbound: draft_only",
+    "- publishes: no",
+    "- This workflow does not call the X API and does not publish.",
+  ];
+  if (!xStatus || xStatus.status !== "synced" || !xStatus.handle) {
+    lines.push("- status: not_synced");
+    lines.push("- handle: not documented in this repository");
+    lines.push("- posts: none");
+    lines.push(`- reason: ${xStatus?.reason || "handle_not_documented"}`);
+    return lines;
+  }
+  lines.push("- status: synced");
+  lines.push(`- handle: ${xStatus.handle}`);
+  lines.push(`- profile_url: ${xStatus.profile_url ?? "unavailable"}`);
+  lines.push(`- fetched_at: ${xStatus.fetched_at ?? "unavailable"}`);
+  lines.push(`- source: ${xStatus.source ?? "snapshot file"}`);
+  const posts = Array.isArray(xStatus.posts) ? xStatus.posts : [];
+  if (posts.length === 0) lines.push("- posts: none in the snapshot");
+  else {
+    for (const post of posts.slice(0, 8)) {
+      lines.push(`- ${post.created_at ?? "date unavailable"} · ${post.text || "no text"} · ${post.url}`);
+    }
+  }
+  const drafts = xStatus.outbound?.drafts ?? [];
+  if (drafts.length === 0) lines.push("- drafts: none");
+  else {
+    lines.push("- drafts recorded in the snapshot (not published by this repository):");
+    for (const draft of drafts) {
+      lines.push(`- draft · ${draft.created_at ?? "undated"} · ${draft.text}`);
+    }
+  }
+  return lines;
+}
+
+export function renderRecentMemory(activity, xStatus) {
   const starSum =
     typeof activity.public_star_sum === "number" ? String(activity.public_star_sum) : "unavailable";
   const repoCount =
@@ -420,11 +461,13 @@ export function renderRecentMemory(activity) {
       lines.push(`- ${star.at ?? "date unavailable"} · ${star.repo} · ${star.url}`);
     }
   }
+  lines.push(...renderXMemory(xStatus));
   lines.push(
     "",
     "## Not written",
     "",
     "No personality, opinions, email, legal name, or location.",
+    "No X handle or X post is invented. A missing snapshot stays not_synced.",
     "`views.md`, `voice.md`, `projects.md`, and `tech_stack.md` are not updated by this workflow.",
     "Those files stay stubs until Luke edits them. This file stays `draft` when a workflow wrote it. It is not `active`.",
     "",
@@ -459,16 +502,19 @@ export function plannedWritePaths() {
   return [
     "public/neural-status.json",
     "public/issues.json",
+    "public/x-status.json",
     "public/hud.svg",
     "public/hud.en.svg",
     "brain/recent_memory.md",
   ];
 }
 
-export function snapshotFiles(activity, issues) {
+export function snapshotFiles(activity, issues, xStatus) {
+  const recorded = { ...activity, x: xSummary(xStatus) };
   return {
-    "public/neural-status.json": `${stableStringify(activity)}\n`,
+    "public/neural-status.json": `${stableStringify(recorded)}\n`,
     "public/issues.json": `${stableStringify(issues)}\n`,
-    "brain/recent_memory.md": renderRecentMemory(activity),
+    "public/x-status.json": `${stableStringify(xStatus)}\n`,
+    "brain/recent_memory.md": renderRecentMemory(recorded, xStatus),
   };
 }

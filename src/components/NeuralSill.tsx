@@ -2,20 +2,20 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { useLocale } from "../i18n/LocaleProvider";
 import type { NoticeCode } from "../i18n/copy";
 import { createSpeechController, speechRecognitionAvailable, type SpeechStatus } from "../phase2/hooks";
-import { readUplink } from "../phase2/uplink";
+import type { LinkPhase } from "../phase2/uplink";
 
 type NeuralSillProps = {
   notice: string;
+  phase: LinkPhase;
   onHold: (line: string) => void;
   onNotice: (code: NoticeCode) => void;
 };
 
-export function NeuralSill({ notice, onHold, onNotice }: NeuralSillProps) {
+export function NeuralSill({ notice, phase, onHold, onNotice }: NeuralSillProps) {
   const { locale, t } = useLocale();
   const inputRef = useRef<HTMLInputElement>(null);
   const hintId = useId();
   const noticeId = useId();
-  const uplink = readUplink();
   const supported = useMemo(() => speechRecognitionAvailable(), []);
   const [speechStatus, setSpeechStatus] = useState<SpeechStatus>(supported ? "idle" : "unsupported");
   const controller = useRef<ReturnType<typeof createSpeechController> | null>(null);
@@ -60,12 +60,12 @@ export function NeuralSill({ notice, onHold, onNotice }: NeuralSillProps) {
   }
 
   return (
-    <section className="sill" aria-labelledby="sill-title" data-testid="neural-sill" data-uplink={uplink.online ? "online" : "offline"}>
+    <section className="sill" aria-labelledby="sill-title" data-testid="neural-sill" data-uplink={phase}>
       <div className="sill-head">
         <h2 id="sill-title">{t.sill.title}</h2>
         <p className="led">
           <span className="led-lamp" aria-hidden="true" />
-          {t.sill.phase}
+          {t.sill.phase[phase]}
         </p>
       </div>
       <form

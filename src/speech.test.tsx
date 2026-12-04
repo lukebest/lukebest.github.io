@@ -55,6 +55,7 @@ function removeSpeech() {
 describe("voice input", () => {
   afterEach(() => {
     removeSpeech();
+    vi.unstubAllGlobals();
   });
 
   test("does not construct or start recognition on load", () => {
@@ -68,13 +69,22 @@ describe("voice input", () => {
     expect(screen.getByTestId("voice-button")).toBeEnabled();
     expect(screen.getByTestId("voice-button")).toHaveTextContent("语音输入");
     expect(screen.queryByTestId("wireframe")).not.toBeInTheDocument();
-    expect(CHAT_ENDPOINT).toBeNull();
-    expect(readUplink()).toEqual({ online: false, endpoint: null, reason: "not-configured" });
-    expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "offline");
+    expect(CHAT_ENDPOINT).toBe("https://neural-link.lukebest.workers.dev/chat");
+    expect(readUplink()).toEqual({
+      endpoint: "https://neural-link.lukebest.workers.dev/chat",
+      reason: "configured",
+    });
+    expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "standby");
   });
 
-  test("starts only after the voice control is pressed and holds the final line locally", async () => {
+  test("starts only after the voice control is pressed and reports a failed send honestly", async () => {
     installSpeech();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new Error("offline");
+      }),
+    );
     const user = userEvent.setup();
     render(<App />);
 
@@ -98,8 +108,10 @@ describe("voice input", () => {
       });
     });
     expect(screen.getByTestId("local-line")).toHaveTextContent("status please");
-    expect(screen.getByTestId("local-line")).toHaveTextContent("未作答");
+    expect(await screen.findByTestId("notice")).toHaveTextContent("没有回复");
+    expect(screen.getByTestId("local-line")).toHaveTextContent("没有回复");
     expect(screen.getByTestId("neural-input")).toHaveValue("");
+    expect(screen.queryByTestId("twin-reply")).not.toBeInTheDocument();
     expect(FakeRecognition.starts).toBe(1);
   });
 

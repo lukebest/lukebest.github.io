@@ -28,7 +28,7 @@ describe("locale", () => {
     expect(localStorage.getItem(STORAGE_KEY)).toBeNull();
     expect(document.documentElement).toHaveAttribute("lang", "zh-CN");
     expect(document.title).toBe("lukebest // 数字孪生");
-    expect(metaDescription()).toContain("神经链路未上线");
+    expect(metaDescription()).toContain("不会编造回复");
     expect(screen.getByRole("heading", { name: "体征" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "光学" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "最近 3 条问答" })).toBeInTheDocument();
@@ -36,12 +36,13 @@ describe("locale", () => {
     expect(screen.getByRole("heading", { name: "神经链路" })).toBeInTheDocument();
     expect(screen.getAllByText("空槽")).toHaveLength(3);
     expect(screen.getAllByText("此槽没有 GitHub issue")).toHaveLength(3);
-    expect(screen.getByText("浏览器里没有未答行")).toBeInTheDocument();
+    expect(screen.getByText("这次会话还没有发送")).toBeInTheDocument();
     expect(screen.getByTestId("voice-button")).toHaveTextContent("语音不可用");
-    expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "offline");
-    expect(screen.getByText("无载波")).toBeInTheDocument();
+    expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "standby");
+    expect(screen.getByTestId("signal-core")).toHaveAttribute("data-x-status", "not_synced");
+    expect(screen.getByText("链路待命")).toBeInTheDocument();
     expect(screen.getByText("接入神经链路")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("本地一行，不发送")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("发给数字分身的一行")).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "界面语言" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "中文" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.svg");
@@ -69,7 +70,7 @@ describe("locale", () => {
 
     expect(document.documentElement).toHaveAttribute("lang", "en");
     expect(document.title).toBe("lukebest // digital twin");
-    expect(metaDescription()).toContain("The neural link is not online.");
+    expect(metaDescription()).toContain("does not invent a reply");
     expect(localStorage.getItem(STORAGE_KEY)).toBe("en");
     expect(screen.getByRole("heading", { name: "Vitals" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Optic" })).toBeInTheDocument();
@@ -78,12 +79,13 @@ describe("locale", () => {
     expect(screen.getByRole("heading", { name: "Neural link" })).toBeInTheDocument();
     expect(screen.getAllByText("empty")).toHaveLength(3);
     expect(screen.getAllByText("no GitHub issue in this slot")).toHaveLength(3);
-    expect(screen.getByText("nothing held in this browser")).toBeInTheDocument();
+    expect(screen.getByText("nothing sent in this session")).toBeInTheDocument();
     expect(screen.getByTestId("voice-button")).toHaveTextContent("voice unavailable");
-    expect(screen.getByText(/digital twin, not Luke/)).toBeInTheDocument();
-    expect(screen.getByText("NO CARRIER")).toBeInTheDocument();
+    expect(screen.getAllByText(/digital twin, not Luke/).length).toBeGreaterThan(0);
+    expect(screen.getByText("LINK STANDBY")).toBeInTheDocument();
     expect(screen.getByText("ENTER NEURAL LINK")).toBeInTheDocument();
-    expect(screen.getByPlaceholderText("local line, not sent")).toBeInTheDocument();
+    expect(screen.getByPlaceholderText("a line for the digital twin")).toBeInTheDocument();
+    expect(screen.getByTestId("signal-core")).toHaveTextContent("not yet synced");
     expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.en.svg");
     expect(screen.getByTestId("notice")).toHaveTextContent(
@@ -93,7 +95,7 @@ describe("locale", () => {
     expect(document.body).not.toHaveTextContent("接入神经链路");
 
     const href = screen.getByTestId("cmd-ask_tech").getAttribute("href") ?? "";
-    expect(new URL(href).searchParams.get("body")).toContain("The neural link is not commissioned.");
+    expect(new URL(href).searchParams.get("body")).toContain("not the neural-link chat");
 
     await user.click(screen.getByRole("button", { name: "中文" }));
 
