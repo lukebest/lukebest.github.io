@@ -54,6 +54,8 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 
 系统提示把回复限定为公开数字分身：每条回复都要带「数字分身 / digital twin」，不能假装是 Luke。可用的事实只有请求里的 `facts` / `messages`，以及随 Worker 打包的公开 `brain/` 文件。`views.md`、`voice.md`、`projects.md`、`tech_stack.md` 仍是占位；占位就是未知，不能补一篇生平。密钥缺失时 Worker 返回 `missing_key`，不会去调用 xAI。
 
+调用 xAI 时要把运行时的 `fetch` 绑在 Worker 全局对象上。把 `globalThis.fetch` 放进普通对象再当方法调用，会在请求离开 Worker 之前抛出 `TypeError`（Illegal invocation），以前被记成不带类别的 `upstream_unreachable`。密钥会先去掉首尾空白。去掉之后如果还含有 Workers 无法发出的请求头字符（NUL、回车、换行，以及其他除制表符以外的控制字符和 DEL），接口返回 `invalid_key`，不会请求 xAI，也不会把密钥写进响应或日志。合并到 `master` 不会更新已经部署的 Worker，需要再执行一次上面的 `wrangler deploy`。
+
 ## 这一版有什么
 
 - 终端界面。状态区、光学窗里的状态卡、最近 3 条 GitHub issue、`[ > ping_me ]` / `[ > ask_tech ]`（仍是打开本仓库的新 Issue）、底部神经链路。
