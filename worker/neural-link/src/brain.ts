@@ -6,5 +6,5 @@ import tech from "../../../brain/tech_stack.md";
 import views from "../../../brain/views.md";
 import voice from "../../../brain/voice.md";
 
-/** Public brain files shipped with the Worker. Stubs stay stubs. */
+/** Public brain files shipped with the Worker. A filled file ships as written. Stub files stay stubs. */
 export const BRAIN_CONTEXT = [schema, recent, publicX, tech, projects, voice, views].join("\n\n");

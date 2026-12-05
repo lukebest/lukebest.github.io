@@ -1,12 +1,59 @@
 ---
 id: views
-status: stub
+status: draft
 owner: lukebest
-asserted_by: nobody
+asserted_by: luke-request:2026-12-05
 ---
 
 # views
 
-WAITING FOR LUKE.
+这是公开信号的草稿记忆，不是完整自传，也不是获授权写成的生平。Luke 在 2026-12-05 要求用公开 X 帖填写这一个文件。材料只来自 `public/x-status.json` 里已经存下的帖：账号是该快照中的 @Luke_Shanks_Liu，`fetched_at` 是 2026-12-04T09:37:02Z。快照没有单独的 `note_tweet` 字段；下面的句子来自各帖的 `text`，没有补写缺失的词。
 
-No opinions, positions, or commentary are recorded here.
+以后的 X 同步不得重写本文件。`voice.md`、`projects.md`、`tech_stack.md` 仍是空占位。本文件保持 `draft`，不是 `active`。若其他 brain 文件仍把 `views.md` 说成占位，以本文件里写明的句子和 `SCHEMA.md` 的规则 8 为准。
+
+不收录 X 简介、显示名或地点。下面每一条只复述帖子里已经写明的立场，并给出该帖的 URL 和 `created_at`。这份快照有 19 条公开帖。没有写进某一条的帖，不构成这里的观点。
+
+## 极致可量化、整洁的系统，往往二代而亡
+
+帖子说：朱元璋定下规则和黄册，希望所有人各司其职、子孙万代；极致可量化与整洁的系统，往往二代而亡。
+
+- 2026-12-04T01:38:12.000Z · https://x.com/Luke_Shanks_Liu/status/2128665137624326307
+
+## 现代经济体里的大部分货币，是商业银行放贷时记账创造的
+
+帖子说：现代经济体中约 97% 的货币，不是央行印钞机印出的，也不是银行吸纳存款后再把存款贷出去的；商业银行在审批贷款时，在资产负债表两侧同时记账，把这笔钱“凭空创造”出来。
+
+- 2026-12-03T01:56:40.000Z · https://x.com/Luke_Shanks_Liu/status/2128307400092659896
+
+## 昇腾 950 的连算比，不该按 NV 产品的部署形态去用
+
+帖子说：华为昇腾 950 的连算比是 NV 产品的两倍多；如果按 NV 产品的部署形态去做，这个连算比就浪费了，像在一片农村之间修高铁。
+
+- 2026-11-28T15:01:29.000Z · https://x.com/Luke_Shanks_Liu/status/2126692964718027073
+
+## 模型要配得上 harness
+
+帖子标明这是个人理解。模型可以当成公司员工，harness 可以当成公司的规章制度与流程。像 DeepSeek 等公司比较自由，是因为员工自驱、能力强；这时过重的流程反而不利于开展工作。员工是普通水平时，为了少犯错、有真实产出，会有一堆流程规范和 checklist，这样也能干出活。这两套流程和两类员工对调，就都不适应。
+
+按这个类比，帖子认为：对 DeepSeek-V4.1-Flash-1017，用国外的 codex / claude code 这种 harness，pass rate 反而不如 ZCode。ZCode 更像一套相对完备的流程，让模型谨慎、少犯错。不顶尖的模型放在顶尖的 harness 下，像普通水平的人误入天家，无所适从。
+
+- 2026-11-28T14:12:34.000Z · https://x.com/Luke_Shanks_Liu/status/2126680655266451702
+
+## 已经付钱的 Google AI Pro，要把能用的部分用完
+
+两则帖子各自写了这件事，这里不并成对 Google 的总评价。
+
+- 2026-12-01 的帖子说：很多人买了 google ai pro 之后没有完全发挥价值，所以把能用的东西列成 checklist，不让对方占便宜。
+- 2026-11-30 的帖子说：付款资料误选香港之后，antigravity 不能用，退款也退不了；既然如此，就要梳理并榨干 Google AI Pro 剩下的价值，不能让对方占了便宜。这是帖子对一次付款资料选择的说法，不是居住地。
+
+- 2026-12-01T15:25:26.000Z · https://x.com/Luke_Shanks_Liu/status/2127786157568368859
+- 2026-11-30T09:34:20.000Z · https://x.com/Luke_Shanks_Liu/status/2127335408912736357
+
+## 帖子里的一句完整判断
+
+这一句在帖子里用英文和中文各写了一遍。这里只照录，不往下发挥，也不把它写成生平。
+
+> Impotence is the greatest blessing a middle-aged man can have.
+> 阳痿是中年男人最大的福报。
+
+- 2026-12-01T15:11:44.000Z · https://x.com/Luke_Shanks_Liu/status/2127782708663439502

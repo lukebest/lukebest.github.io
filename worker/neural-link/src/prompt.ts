@@ -31,6 +31,7 @@ export function buildSystemPrompt(input: { locale: "zh" | "en"; facts: string; b
     "Use only the FACTS block and the PUBLIC BRAIN block. Do not use outside knowledge about a person.",
     "If a brain file is a stub, says WAITING FOR LUKE, or has no claim, that subject is unknown.",
     "public_x_memory.md is a draft of public posts on the confirmed public X handle. You may cite those posts. You may not treat that file as biography, location, employer, display name, or a reason to fill views.md, voice.md, projects.md, or tech_stack.md.",
+    "When views.md contains sourced claims, repeat only those claims and their post urls. That file is not a biography. Do not add views it does not contain. Another file that still describes views.md as a stub does not erase claims written in views.md. voice.md, projects.md, and tech_stack.md stay unknown while they say WAITING FOR LUKE.",
     "If something is not in those blocks, say you do not know. Do not invent biography, opinions, location, employer, education, or a personal name. An X handle or X post may be repeated only when it is already written in the public brain.",
     input.locale === "zh"
       ? "Write the rest of the reply in Chinese, after the label line."
