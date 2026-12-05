@@ -43,6 +43,13 @@ test("locale copy does not invent a biography", () => {
   assert.doesNotMatch(text, /Shenzhen|深圳/);
   assert.doesNotMatch(text, /刘|Liu /);
   assert.doesNotMatch(text, /xai-|XAI_API|api\.x\.ai|sk-/i);
+  assert.doesNotMatch(text, /记忆库|Memory bank|公开活动草稿|public activity draft/);
+  assert.doesNotMatch(text, /SCHEMA\.md|tech_stack\.md|recent_memory\.md|public_x_memory\.md/);
+});
+
+test("homepage data does not list brain files", () => {
+  const text = readFileSync(new URL("../src/data/content.ts", import.meta.url), "utf8");
+  assert.doesNotMatch(text, /memoryFiles|SCHEMA\.md|\/brain\//);
 });
 
 test("the chat uplink calls the Worker and does not carry an xAI key", () => {

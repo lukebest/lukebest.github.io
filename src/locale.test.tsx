@@ -5,8 +5,31 @@ import { App } from "./App";
 
 const STORAGE_KEY = "lukebest.locale";
 
+const BRAIN_FILES = [
+  "SCHEMA.md",
+  "tech_stack.md",
+  "projects.md",
+  "voice.md",
+  "views.md",
+  "recent_memory.md",
+  "public_x_memory.md",
+];
+
 function metaDescription(): string {
   return document.querySelector('meta[name="description"]')?.getAttribute("content") ?? "";
+}
+
+function expectMemoryBankHidden() {
+  expect(screen.queryByRole("heading", { name: "记忆库" })).not.toBeInTheDocument();
+  expect(screen.queryByRole("heading", { name: "Memory bank" })).not.toBeInTheDocument();
+  expect(document.querySelector('a[href^="/brain/"]')).toBeNull();
+  for (const file of BRAIN_FILES) {
+    expect(document.body).not.toHaveTextContent(file);
+  }
+  expect(document.body).not.toHaveTextContent("公开活动草稿");
+  expect(document.body).not.toHaveTextContent("public activity draft");
+  expect(document.body).not.toHaveTextContent("记忆库");
+  expect(document.body).not.toHaveTextContent("Memory bank");
 }
 
 describe("locale", () => {
@@ -30,6 +53,9 @@ describe("locale", () => {
     expect(document.title).toBe("lukebest // 数字孪生");
     expect(metaDescription()).toContain("不会编造回复");
     expect(screen.getByRole("heading", { name: "体征" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "公开链接" })).toBeInTheDocument();
+    expect(screen.queryByText("记忆")).not.toBeInTheDocument();
+    expectMemoryBankHidden();
     expect(screen.getByRole("heading", { name: "光学" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "最近 3 条问答" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "指令" })).toBeInTheDocument();
@@ -76,6 +102,9 @@ describe("locale", () => {
     expect(metaDescription()).toContain("does not invent a reply");
     expect(localStorage.getItem(STORAGE_KEY)).toBe("en");
     expect(screen.getByRole("heading", { name: "Vitals" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Public links" })).toBeInTheDocument();
+    expect(screen.queryByText("MEMORY")).not.toBeInTheDocument();
+    expectMemoryBankHidden();
     expect(screen.getByRole("heading", { name: "Optic" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Latest 3 exchanges" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Commands" })).toBeInTheDocument();

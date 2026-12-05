@@ -50,8 +50,6 @@ export type Copy = {
     wire: string;
     speech: { available: string; unsupported: string };
     wireframe: { unmounted: string };
-    memoryBank: string;
-    roles: { rules: string; stub: string; draft: string };
     publicLinks: string;
     profile: string;
     separateRepo: string;
@@ -132,7 +130,6 @@ const en: Copy = {
 operator ...... lukebest
 host .......... lukebest.github.io
 construct ..... public digital twin
-memory ........ public activity draft
 uplink ........ worker configured
 chat .......... neural-link.lukebest.workers.dev/chat
 voice ......... local, after you ask
@@ -155,15 +152,12 @@ standby.`,
       { id: "host", label: "HOST", value: "lukebest.github.io" },
       { id: "construct", label: "CONSTRUCT", value: "public digital twin" },
       { id: "state", label: "STATE", value: "rebuild" },
-      { id: "memory", label: "MEMORY", value: "public activity draft" },
       { id: "uplink", label: "UPLINK", value: "worker configured", tone: "standby" },
     ],
     voice: "VOICE",
     wire: "WIREFRAME",
     speech: { available: "press to start", unsupported: "unavailable" },
     wireframe: { unmounted: "unmounted" },
-    memoryBank: "Memory bank",
-    roles: { rules: "rules", stub: "stub", draft: "draft" },
     publicLinks: "Public links",
     profile: "profile",
     separateRepo: "separate repo",
@@ -275,7 +269,6 @@ const zh: Copy = {
 操作员 ...... lukebest
 主机 ........ lukebest.github.io
 构造 ........ 公开数字孪生
-记忆 ........ 公开活动草稿
 上行 ........ 已配置 Worker
 对话 ........ neural-link.lukebest.workers.dev/chat
 语音 ........ 按下后仅在本机
@@ -297,15 +290,12 @@ const zh: Copy = {
       { id: "host", label: "主机", value: "lukebest.github.io" },
       { id: "construct", label: "构造", value: "公开数字孪生" },
       { id: "state", label: "状态", value: "重建中" },
-      { id: "memory", label: "记忆", value: "公开活动草稿" },
       { id: "uplink", label: "上行", value: "已配置 Worker", tone: "standby" },
     ],
     voice: "语音",
     wire: "线框",
     speech: { available: "待按下", unsupported: "不可用" },
     wireframe: { unmounted: "未挂载" },
-    memoryBank: "记忆库",
-    roles: { rules: "规则", stub: "占位", draft: "草稿" },
     publicLinks: "公开链接",
     profile: "主页",
     separateRepo: "独立仓库",
