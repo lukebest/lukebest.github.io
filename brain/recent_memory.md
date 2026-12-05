@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-04T13:42:24.629Z
+- fetched_at: 2026-12-05T10:38:29.043Z
 - ok: yes
 - reason: none
-- events_in_window: 60
+- events_in_window: 61
 - events_recorded_below: 12
 - public_repo_count: 34
 - repo_list_complete: yes
@@ -24,22 +24,22 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-05T07:36:03Z · pull_request · merged · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
+- 2026-12-05T07:33:57Z · pull_request · opened · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
+- 2026-12-05T07:12:03Z · pull_request · merged · lukebest/lukebest.github.io · #8 · https://github.com/lukebest/lukebest.github.io/pull/8
+- 2026-12-05T07:04:54Z · pull_request · opened · lukebest/lukebest.github.io · #8 · https://github.com/lukebest/lukebest.github.io/pull/8
+- 2026-12-05T07:02:57Z · pull_request · merged · lukebest/lukebest.github.io · #7 · https://github.com/lukebest/lukebest.github.io/pull/7
+- 2026-12-05T07:00:44Z · pull_request · opened · lukebest/lukebest.github.io · #7 · https://github.com/lukebest/lukebest.github.io/pull/7
+- 2026-12-05T06:16:20Z · pull_request · merged · lukebest/lukebest.github.io · #6 · https://github.com/lukebest/lukebest.github.io/pull/6
 - 2026-12-04T09:49:07Z · pull_request · opened · lukebest/lukebest.github.io · #6 · https://github.com/lukebest/lukebest.github.io/pull/6
 - 2026-12-04T08:59:16Z · pull_request · merged · lukebest/lukebest.github.io · #5 · https://github.com/lukebest/lukebest.github.io/pull/5
 - 2026-12-04T08:56:25Z · pull_request · opened · lukebest/lukebest.github.io · #5 · https://github.com/lukebest/lukebest.github.io/pull/5
 - 2026-12-04T08:25:00Z · pull_request · merged · lukebest/lukebest.github.io · #4 · https://github.com/lukebest/lukebest.github.io/pull/4
 - 2026-12-04T08:21:28Z · pull_request · opened · lukebest/lukebest.github.io · #4 · https://github.com/lukebest/lukebest.github.io/pull/4
-- 2026-12-03T11:49:30Z · star · started · appshubcc/Bettbox · https://github.com/appshubcc/Bettbox
-- 2026-12-03T06:53:25Z · pull_request · merged · lukebest/lukebest.github.io · #3 · https://github.com/lukebest/lukebest.github.io/pull/3
-- 2026-12-03T04:10:13Z · pull_request · opened · lukebest/lukebest.github.io · #3 · https://github.com/lukebest/lukebest.github.io/pull/3
-- 2026-12-03T03:00:35Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 882a56e · commits 1 · subject: 为数字分身终端增加中文默认语言和英文切换 · https://github.com/lukebest/lukebest.github.io/commit/882a56ea7aae2b5f7ddf1fac84e94b4777cbd49f
-- 2026-12-03T03:00:34Z · pull_request · merged · lukebest/lukebest.github.io · #2 · https://github.com/lukebest/lukebest.github.io/pull/2
-- 2026-12-03T02:59:02Z · pull_request · opened · lukebest/lukebest.github.io · #2 · https://github.com/lukebest/lukebest.github.io/pull/2
-- 2026-12-03T02:10:08Z · pull_request · merged · lukebest/lukebest.github.io · #1 · https://github.com/lukebest/lukebest.github.io/pull/1
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-04T09:49:00Z · stars 0 · language TypeScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-05T07:36:03Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 5 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
 - lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
