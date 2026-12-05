@@ -3,7 +3,44 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { ensurePublicXMemory, plannedWritePaths } from "./public-signals.mjs";
 
-const files = ["SCHEMA.md", "tech_stack.md", "projects.md", "voice.md"];
+const files = ["SCHEMA.md"];
+
+const publicRepos = [
+  "AI_infra_LLM_wiki",
+  "ArchTeam",
+  "LispCircuit",
+  "Vibe-UB",
+  "Vibe-UB-Switch",
+  "agentic_circuit_optimizer",
+  "ai-infra-book",
+  "booksim2",
+  "chia",
+  "codex",
+  "deepseek-harness",
+  "DeepTutor",
+  "dsh-plugin-profile-sync",
+  "dsh-wordlink",
+  "dyn_latency",
+  "easyread",
+  "everyone-can-use-english",
+  "gap-urgenet",
+  "grokbot-field-notes",
+  "guizang-ppt-skill",
+  "hccl",
+  "lukebest.github.io",
+  "normative_language",
+  "omarcs",
+  "omarsync",
+  "omartwins",
+  "openbilibili-go-common",
+  "PaperQuay",
+  "pyCircuit",
+  "rtl-agent-team",
+  "ul-unas",
+  "uvm-python",
+  "wafer3d",
+  "weread.koplugin",
+];
 
 const email = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
@@ -56,14 +93,16 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.equal(ensurePublicXMemory(text, snapshot), text);
 });
 
-test("schema allows one sourced views draft and keeps the other stubs", () => {
+test("schema records the sourced drafts and does not let sync rewrite them", () => {
   const text = readFileSync(new URL("../brain/SCHEMA.md", import.meta.url), "utf8");
   assert.match(text, /status:\s*stub/);
   assert.match(text, /WAITING FOR LUKE/);
   assert.match(text, /luke-request:2026-12-05/);
-  assert.match(text, /A later sync must not rewrite `views\.md`/);
-  assert.match(text, /`voice\.md`, `projects\.md`, and `tech_stack\.md` stay stubs until Luke writes them or asks/);
-  assert.match(text, /The one exception is rule 8/);
+  assert.match(text, /Later syncs must not write or rewrite `tech_stack\.md`, `projects\.md`, `voice\.md`, or `views\.md`/);
+  assert.match(text, /The exceptions are rule 8 and rule 9/);
+  assert.match(text, /are not empty stubs after the 2026-12-05 asks/);
+  assert.doesNotMatch(text, /stay empty on purpose/);
+  assert.doesNotMatch(text, /`voice\.md`, `projects\.md`, and `tech_stack\.md` stay stubs until Luke writes them or asks/);
   assert.doesNotMatch(text, /Liu/);
   assert.doesNotMatch(text, email);
 });
@@ -122,6 +161,102 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
   assert.match(text, /Impotence is the greatest blessing a middle-aged man can have/);
   assert.match(text, /不是居住地/);
   assert.equal(plannedWritePaths().includes("brain/views.md"), false);
+});
+
+function readBrain(name) {
+  return readFileSync(new URL(`../brain/${name}`, import.meta.url), "utf8");
+}
+
+function assertDraftFrontmatter(text) {
+  assert.match(text, /^---\n[\s\S]*?\n---\n/);
+  assert.match(text, /status:\s*draft/);
+  assert.doesNotMatch(text, /status:\s*active/);
+  assert.doesNotMatch(text, /status:\s*stub/);
+  assert.match(text, /asserted_by:\s*luke-request:2026-12-05/);
+  assert.doesNotMatch(text, /workflow:sync-public-activity/);
+  assert.doesNotMatch(text, /WAITING FOR LUKE/);
+  assert.match(text, /以后的 X 同步或 GitHub 同步不得重写本文件/);
+  assert.doesNotMatch(text, email);
+  assert.doesNotMatch(text, /shenzhen|深圳|\bLiu\b|刘/i);
+  assert.doesNotMatch(text, /芯片创业|技术合伙人|前 AI 时代|土耳其|认知扩展/);
+  assert.doesNotMatch(text, /2128312786342355262/);
+  assert.doesNotMatch(text, /omarchy-config/);
+}
+
+function assertOnlyPublicLukebestRepos(text) {
+  const slugs = new Set();
+  for (const match of text.matchAll(/github\.com\/lukebest\/([A-Za-z0-9._-]+)/g)) slugs.add(match[1]);
+  for (const match of text.matchAll(/api\.github\.com\/repos\/lukebest\/([A-Za-z0-9._-]+)/g)) slugs.add(match[1]);
+  for (const slug of slugs) assert.equal(publicRepos.includes(slug), true, slug);
+}
+
+test("tech_stack.md is a one-time sourced draft and not a professional stack", () => {
+  const text = readBrain("tech_stack.md");
+  assertDraftFrontmatter(text);
+  assert.match(text, /2026-12-05T07:24:58Z/);
+  assert.match(text, /https:\/\/api\.github\.com\/users\/lukebest\/repos\?type=public&per_page=100/);
+  assert.match(text, /2026-12-04T09:37:02Z/);
+  assert.match(text, /不是完整技术栈/);
+  assert.match(text, /不是雇主/);
+  assert.match(text, /不是居住地/);
+  assert.match(text, /不把这三种语言写成本人的技术栈/);
+  for (const language of ["TypeScript", "C++", "HTML", "JavaScript", "Racket", "Python", "Shell", "Lua", "Go", "Verilog"]) {
+    assert.equal(text.includes(language), true, language);
+  }
+  assert.match(text, /vite build/);
+  assert.match(text, /数字孪生/);
+  for (const id of ["2126692964718027073", "2126680655266451702", "2126633737131807140", "2127786157568368859", "2128388085352370319", "2127335408912736357", "2126531391886332109", "2126301566806143385"]) {
+    assert.equal(text.includes(`https://x.com/Luke_Shanks_Liu/status/${id}`), true, id);
+  }
+  assertOnlyPublicLukebestRepos(text);
+  assert.equal(plannedWritePaths().includes("brain/tech_stack.md"), false);
+});
+
+test("projects.md lists the public repos from the 2026-12-05 listing", () => {
+  const text = readBrain("projects.md");
+  assertDraftFrontmatter(text);
+  assert.match(text, /2026-12-05T07:24:58Z/);
+  assert.match(text, /https:\/\/api\.github\.com\/users\/lukebest\/repos\?type=public&per_page=100/);
+  assert.match(text, /## A\. 原创公开仓库/);
+  assert.match(text, /## B\. 公开 fork/);
+  assert.match(text, /不把这些 fork 写成 Luke 的原创产品/);
+  assert.equal((text.match(/fork: false/g) || []).length, 14);
+  assert.equal((text.match(/fork: true/g) || []).length, 20);
+  assert.match(text, /a ub controller via vibe coding/);
+  assert.match(text, /没有进一步的公开描述/);
+  assert.match(text, /没有公开描述/);
+  assert.match(text, /HTTP 451/);
+  assert.match(text, /Lightweight coding agent that runs in your terminal/);
+  for (const name of publicRepos) {
+    assert.equal(text.includes(`https://github.com/lukebest/${name}`), true, name);
+  }
+  assertOnlyPublicLukebestRepos(text);
+  for (const path of ["brain/tech_stack.md", "brain/projects.md", "brain/voice.md", "brain/views.md"]) {
+    assert.equal(plannedWritePaths().includes(path), false, path);
+  }
+});
+
+test("voice.md records observable public-post style and not a manifesto", () => {
+  const text = readBrain("voice.md");
+  assertDraftFrontmatter(text);
+  assert.match(text, /2026-12-04T09:37:02Z/);
+  assert.match(text, /不是人格宣言/);
+  assert.match(text, /不把任何一句收成口头禅/);
+  assert.match(text, /终端皮肤上的机器口吻不是本文件/);
+  assert.match(text, /Impotence is the greatest blessing a middle-aged man can have/);
+  assert.match(text, /see you again~~~~~/) ;
+  assert.match(text, /降智的前提是他得有智/);
+  for (const id of ["2127782708663439502", "2126184259492978720", "2127919396756795514", "2127812579951309233", "2126680655266451702", "2126301566806143385", "2128306544253219022", "2126182311456915498", "2126692964718027073", "2127786157568368859"]) {
+    assert.equal(text.includes(`https://x.com/Luke_Shanks_Liu/status/${id}`), true, id);
+  }
+  const snapshot = JSON.parse(readFileSync(new URL("../public/x-status.json", import.meta.url), "utf8"));
+  for (const id of ["2127782708663439502", "2126184259492978720", "2127919396756795514", "2127812579951309233", "2126680655266451702", "2126301566806143385", "2128306544253219022", "2126182311456915498", "2126692964718027073", "2127786157568368859"]) {
+    const post = snapshot.posts.find((item) => item.id === id);
+    assert.equal(text.includes(post.created_at), true, id);
+  }
+  assert.match(text, /一个用 Racket 实现的硬件编译器/);
+  assertOnlyPublicLukebestRepos(text);
+  assert.equal(plannedWritePaths().includes("brain/voice.md"), false);
 });
 
 for (const name of files) {

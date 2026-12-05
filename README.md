@@ -52,7 +52,7 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 
 第二条命令会提示你输入密钥。不要把密钥写进命令行历史以外的文件，不要提交 `.dev.vars`、`.env` 或 wrangler 配置。本地调试如果需要，把 `XAI_API_KEY` 放在 `worker/neural-link/.dev.vars`（已忽略）。
 
-系统提示把回复限定为公开数字分身：每条回复都要带「数字分身 / digital twin」，不能假装是 Luke。可用的事实只有请求里的 `facts` / `messages`，以及随 Worker 打包的公开 `brain/` 文件。其中 `public_x_memory.md` 是公开 X 帖的草稿摘要，不是生平。它不能用来填写 `voice.md`、`projects.md`、`tech_stack.md`，也不能当作以后自动改写 `views.md` 的许可。`views.md` 只在 Luke 明确要求时，用已经存进 `public/x-status.json` 的公开帖做一次草稿；同步不会重写它。另外三个文件仍是占位。占位就是未知，不能补一篇生平。密钥缺失时 Worker 返回 `missing_key`，不会去调用 xAI。合并到 `master` 不会把新的 `brain/` 送进已经部署的 Worker；聊天要用上这份记忆，需要再执行一次上面的 `wrangler deploy`（只更新打包内容，不在这个仓库里部署）。
+系统提示把回复限定为公开数字分身：每条回复都要带「数字分身 / digital twin」，不能假装是 Luke。可用的事实只有请求里的 `facts` / `messages`，以及随 Worker 打包的公开 `brain/` 文件。其中 `public_x_memory.md` 是公开 X 帖的草稿摘要，不是生平。它不能用来填写或重写 `views.md`、`voice.md`、`projects.md`、`tech_stack.md`。这四个文件是 Luke 在 2026-12-05 要求的一次性草稿，`asserted_by` 是 `luke-request:2026-12-05`，状态保持 `draft`，同步不会重写。`views.md` 只用已经存进 `public/x-status.json` 的公开帖。`tech_stack.md`、`projects.md`、`voice.md` 只用那份快照里的公开帖，以及当天公开 GitHub API 列出的 `lukebest` 公开仓库。聊天只能复述文件里已经写明的句子和来源 URL；文件里没有的主题仍是未知。这四份都不是生平。别的文件如果还把它们说成占位，不能抹掉文件里已经写下的句子。密钥缺失时 Worker 返回 `missing_key`，不会去调用 xAI。合并到 `master` 不会把新的 `brain/` 送进已经部署的 Worker；聊天要用上这份记忆，需要再执行一次上面的 `wrangler deploy`（只更新打包内容，不在这个仓库里部署）。
 
 调用 xAI 时要把运行时的 `fetch` 绑在 Worker 全局对象上。把 `globalThis.fetch` 放进普通对象再当方法调用，会在请求离开 Worker 之前抛出 `TypeError`（Illegal invocation），以前被记成不带类别的 `upstream_unreachable`。密钥会先去掉首尾空白。去掉之后如果还含有 Workers 无法发出的请求头字符（NUL、回车、换行，以及其他除制表符以外的控制字符和 DEL），接口返回 `invalid_key`，不会请求 xAI，也不会把密钥写进响应或日志。合并到 `master` 不会更新已经部署的 Worker，需要再执行一次上面的 `wrangler deploy`。
 
@@ -85,11 +85,11 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 - 一次运行会写的只有 `public/neural-status.json`、`public/issues.json`、`public/x-status.json`、`public/hud.svg`、`public/hud.en.svg`、`brain/recent_memory.md` 和 `brain/public_x_memory.md`。指纹没变就不提交。`public_x_memory.md` 只在快照的 `fetched_at` 还没写进该文件时追加一节，不改已有节，也不调用 X API。
 - 这是数据提交，不是功能开发。功能改动仍然走 pull request。Pages 只在 `master` 上部署；pull request 只构建和测试。
 
-`brain/recent_memory.md` 可以由这个工作流写成 `draft`，`asserted_by` 是 `workflow:sync-public-activity`。里面只有公开 API 事实，以及 X 快照里已经有的字段。它不会把 `views.md`、`voice.md`、`projects.md`、`tech_stack.md` 改成 active，也不写性格、观点、口头禅、邮箱或姓名。
+`brain/recent_memory.md` 可以由这个工作流写成 `draft`，`asserted_by` 是 `workflow:sync-public-activity`。里面只有公开 API 事实，以及 X 快照里已经有的字段。它不会把 `views.md`、`voice.md`、`projects.md`、`tech_stack.md` 改成 active，也不会重写这四份已经写下的草稿，也不写性格、观点、口头禅、邮箱或姓名。
 
 ## 记忆
 
-规则在 `brain/SCHEMA.md`。`recent_memory.md` 和 `public_x_memory.md` 是工作流可写的公开信号草稿。`views.md` 可以在 Luke 要求后写成一份带来源的公开帖观点草稿，状态保持 `draft`，同步不会重写它。`voice.md`、`projects.md`、`tech_stack.md` 仍是占位，等 Luke 自己写或另行要求。聊天把占位当成未知。`public_x_memory.md` 里的帖不能当成改那三个占位、或再次改写 `views.md` 的许可。
+规则在 `brain/SCHEMA.md`。`recent_memory.md` 和 `public_x_memory.md` 是工作流可写的公开信号草稿。`views.md`、`tech_stack.md`、`projects.md`、`voice.md` 可以在 Luke 要求后写成带来源的一次性草稿，状态保持 `draft`，同步不会重写。聊天只复述草稿里已经写明的句子和来源；没写的主题仍是未知。`public_x_memory.md` 里的帖不能当成改写这四个文件的许可。
 
 ## 以后如果要做 GitHub profile README
 

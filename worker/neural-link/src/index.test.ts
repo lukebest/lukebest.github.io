@@ -146,8 +146,20 @@ describe("neural-link worker", () => {
     expect(BRAIN_CONTEXT).toContain("WAITING FOR LUKE");
     expect(BRAIN_CONTEXT).toContain("asserted_by: luke-request:2026-12-05");
     expect(BRAIN_CONTEXT).toContain("# views");
+    expect(BRAIN_CONTEXT).toContain("# tech_stack");
+    expect(BRAIN_CONTEXT).toContain("# projects");
+    expect(BRAIN_CONTEXT).toContain("# voice");
+    expect(BRAIN_CONTEXT).toContain("https://github.com/lukebest/Vibe-UB");
+    expect(BRAIN_CONTEXT).toContain("https://api.github.com/users/lukebest/repos?type=public&per_page=100");
+    expect(BRAIN_CONTEXT).toContain("仍是空占位");
+    expect(BRAIN_CONTEXT).toContain("fork: true");
     expect(prompt).toContain("When views.md contains sourced claims");
-    expect(prompt).toContain("voice.md, projects.md, and tech_stack.md stay unknown while they say WAITING FOR LUKE");
+    expect(prompt).toContain("When tech_stack.md, projects.md, or voice.md contain sourced claims");
+    expect(prompt).toContain("repeat only those claims and their source urls");
+    expect(prompt).toContain("If a subject is absent from the filled file, say it is unknown");
+    expect(prompt).toContain("does not erase claims written in those files");
+    expect(prompt).toContain("While one of those files itself says WAITING FOR LUKE, that file's subject stays unknown");
+    expect(prompt).not.toContain("voice.md, projects.md, and tech_stack.md stay unknown while they say WAITING FOR LUKE");
   });
 
   test("calls runtime fetch with the global receiver and still reaches xAI", async () => {
