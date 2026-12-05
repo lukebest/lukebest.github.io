@@ -144,6 +144,10 @@ describe("neural-link worker", () => {
     expect(BRAIN_CONTEXT).toContain("# public_x_memory");
     expect(BRAIN_CONTEXT).toContain("confirmed public X handle @Luke_Shanks_Liu");
     expect(BRAIN_CONTEXT).toContain("WAITING FOR LUKE");
+    expect(BRAIN_CONTEXT).toContain("asserted_by: luke-request:2026-12-05");
+    expect(BRAIN_CONTEXT).toContain("# views");
+    expect(prompt).toContain("When views.md contains sourced claims");
+    expect(prompt).toContain("voice.md, projects.md, and tech_stack.md stay unknown while they say WAITING FOR LUKE");
   });
 
   test("calls runtime fetch with the global receiver and still reaches xAI", async () => {
