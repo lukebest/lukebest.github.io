@@ -1,4 +1,4 @@
-import { memoryFiles, profile, wikiSource } from "../data/content";
+import { profile, wikiSource } from "../data/content";
 import { useLocale } from "../i18n/LocaleProvider";
 import { inspectPhase2Hooks } from "../phase2/hooks";
 
@@ -28,17 +28,6 @@ export function Vitals() {
           <dd>{t.vitals.wireframe[phase2.wireframe]}</dd>
         </div>
       </dl>
-      <h3 className="subhead">{t.vitals.memoryBank}</h3>
-      <ul className="mem">
-        {memoryFiles.map((entry) => (
-          <li key={entry.file}>
-            <a href={`/brain/${entry.file}`}>
-              <span>{entry.file}</span>
-              <em>{t.vitals.roles[entry.role]}</em>
-            </a>
-          </li>
-        ))}
-      </ul>
       <h3 className="subhead">{t.vitals.publicLinks}</h3>
       <ul className="mem">
         <li>
