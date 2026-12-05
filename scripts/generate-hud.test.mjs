@@ -154,10 +154,16 @@ test("committed cards match the generator and the checked-in snapshot", () => {
     assert.match(zh, /数据不可用/);
     assert.match(en, /DATA UNAVAILABLE/);
   }
-  assert.match(en, /NOT YET SYNCED/);
-  assert.match(zh, /尚未同步/);
-  assert.equal(signal.status, "not_synced");
-  assert.equal(signal.handle, null);
+  assert.match(en, /Luke_Shanks_Liu/);
+  assert.match(en, /19 posts/);
+  assert.doesNotMatch(en, /NOT YET SYNCED/);
+  assert.match(zh, /Luke_Shanks_Liu/);
+  assert.match(zh, /帖子 19 条/);
+  assert.doesNotMatch(zh, /尚未同步/);
+  assert.equal(signal.status, "synced");
+  assert.equal(signal.handle, "Luke_Shanks_Liu");
+  assert.equal(signal.posts.length, 19);
+  assert.equal(signal.outbound.publishes, false);
 });
 
 test("a supplied X snapshot is drawn and extra posts are not invented", () => {

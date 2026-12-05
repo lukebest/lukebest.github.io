@@ -380,7 +380,7 @@ function renderXMemory(xStatus) {
   const posts = Array.isArray(xStatus.posts) ? xStatus.posts : [];
   if (posts.length === 0) lines.push("- posts: none in the snapshot");
   else {
-    for (const post of posts.slice(0, 8)) {
+    for (const post of posts) {
       lines.push(`- ${post.created_at ?? "date unavailable"} · ${post.text || "no text"} · ${post.url}`);
     }
   }
@@ -498,6 +498,67 @@ export function buildHeatmap(events, fetchedAt, weeks = 16) {
   return cells;
 }
 
+function publicXMarker(xStatus) {
+  if (typeof xStatus?.fetched_at === "string" && xStatus.fetched_at) return `fetched_at: ${xStatus.fetched_at}`;
+  const ids = (Array.isArray(xStatus?.posts) ? xStatus.posts : []).map((post) => post?.id).join(",");
+  return `snapshot-posts: ${ids}`;
+}
+
+function renderAutoPublicXEntry(xStatus) {
+  const marker = publicXMarker(xStatus);
+  const lines = [
+    `## Snapshot ${xStatus.fetched_at || "undated"}`,
+    "",
+    `- source: public posts on the confirmed public X handle @${xStatus.handle}`,
+    `- ${marker}`,
+    `- profile_url: ${xStatus.profile_url || `https://x.com/${xStatus.handle}`}`,
+    "- This section indexes public posts already stored in public/x-status.json.",
+    "- It is not a biography. It does not confirm a display name, an X bio, or a location.",
+    "- It is not permission to edit views.md, voice.md, projects.md, or tech_stack.md.",
+    "- status stays draft.",
+    "",
+  ];
+  for (const post of Array.isArray(xStatus.posts) ? xStatus.posts : []) {
+    const text = String(post?.text ?? "").replace(/\s+/g, " ").trim() || "no text";
+    lines.push(`- ${post?.created_at || "date unavailable"} · ${text} · ${post?.url}`);
+  }
+  return lines.join("\n");
+}
+
+/**
+ * Append a sourced section when the stored snapshot is new.
+ * An existing section for the same fetched_at is kept verbatim.
+ * This does not call X and does not rewrite earlier entries.
+ */
+export function ensurePublicXMemory(existing, xStatus) {
+  const text = typeof existing === "string" ? existing : "";
+  if (!xStatus || xStatus.status !== "synced" || !xStatus.handle) return text;
+  const marker = publicXMarker(xStatus);
+  if (text.includes(marker)) return text;
+  const entry = renderAutoPublicXEntry(xStatus);
+  if (hasEmail(entry) || hasProfileToken(entry)) return text;
+  if (!text.trim()) {
+    return [
+      "---",
+      "id: public_x_memory",
+      "status: draft",
+      "owner: lukebest",
+      `asserted_by: ${WORKFLOW_ASSERTION}`,
+      "---",
+      "",
+      "# public_x_memory",
+      "",
+      "Sourced public posts from the confirmed public X handle stored in public/x-status.json.",
+      "This file is a draft public-signal memory. It is not an active personal-views file.",
+      "Later syncs may append a snapshot section. They must not edit views.md, voice.md, projects.md, or tech_stack.md.",
+      "",
+      entry,
+      "",
+    ].join("\n");
+  }
+  return `${text.replace(/\s*$/, "")}\n\n${entry}\n`;
+}
+
 export function plannedWritePaths() {
   return [
     "public/neural-status.json",
@@ -506,6 +567,7 @@ export function plannedWritePaths() {
     "public/hud.svg",
     "public/hud.en.svg",
     "brain/recent_memory.md",
+    "brain/public_x_memory.md",
   ];
 }
 

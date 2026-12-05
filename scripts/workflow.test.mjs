@@ -19,6 +19,7 @@ test("public activity sync is schedule and dispatch only, with contents write", 
   assert.match(sync, /views\.md/);
   assert.match(sync, /git push origin HEAD:master/);
   assert.match(sync, /public\/x-status\.json/);
+  assert.match(sync, /brain\/public_x_memory\.md/);
   assert.match(sync, /does not call the X API/);
   assert.doesNotMatch(sync, /X_API|TWITTER_TOKEN|api\.x\.com|api\.twitter\.com/);
 });

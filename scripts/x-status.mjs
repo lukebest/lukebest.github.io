@@ -86,8 +86,14 @@ function normalizeDrafts(raw) {
 /**
  * Keep a supplied public snapshot. Drop anything that is not a public post
  * URL for the documented handle. Force outbound publishing off.
- * If the handle is absent, posts are dropped instead of implying an account.
+ * Post text is copied as stored: note tweets stay whole, and later posts
+ * are not dropped to fit a card. If the handle is absent, posts are dropped
+ * instead of implying an account.
  */
+function postText(value) {
+  return typeof value === "string" ? value : "";
+}
+
 export function normalizeXStatus(raw) {
   const drafts = normalizeDrafts(raw?.outbound?.drafts ?? raw?.drafts);
   const handle = cleanHandle(raw?.handle);
@@ -109,9 +115,8 @@ export function normalizeXStatus(raw) {
       id: typeof item.id === "string" && item.id.trim() ? item.id.trim().slice(0, 64) : url,
       url,
       created_at: typeof item.created_at === "string" ? item.created_at : null,
-      text: clip(item.text, 240),
+      text: postText(item.text),
     });
-    if (posts.length >= 8) break;
   }
 
   return {

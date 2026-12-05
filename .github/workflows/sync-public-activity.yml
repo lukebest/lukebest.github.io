@@ -17,6 +17,8 @@ name: Sync public activity
 # does not read an X token, and does not publish. A missing handle stays
 # not_synced. It must not add personality, views, or private facts, and it
 # must not edit views.md, voice.md, projects.md, or tech_stack.md.
+# A new fetched_at in the stored X snapshot appends brain/public_x_memory.md.
+# An existing section for that fetched_at is left as written.
 
 on:
   schedule:
@@ -57,12 +59,12 @@ jobs:
 
       - name: Commit snapshot when public data changed
         run: |
-          git add -- public/neural-status.json public/issues.json public/x-status.json public/hud.svg public/hud.en.svg brain/recent_memory.md
+          git add -- public/neural-status.json public/issues.json public/x-status.json public/hud.svg public/hud.en.svg brain/recent_memory.md brain/public_x_memory.md
           if git diff --cached --quiet; then
             echo "Public activity snapshot is unchanged."
             exit 0
           fi
-          unexpected="$(git diff --cached --name-only | grep -v -E '^(public/neural-status.json|public/issues.json|public/x-status.json|public/hud.svg|public/hud.en.svg|brain/recent_memory.md)$' || true)"
+          unexpected="$(git diff --cached --name-only | grep -v -E '^(public/neural-status.json|public/issues.json|public/x-status.json|public/hud.svg|public/hud.en.svg|brain/recent_memory.md|brain/public_x_memory.md)$' || true)"
           if [ -n "$unexpected" ]; then
             echo "Refusing to commit unexpected files:"
             printf '%s\n' "$unexpected"

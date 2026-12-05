@@ -5,6 +5,7 @@ import {
   normalizeIssues,
   normalizePublicActivity,
   plannedWritePaths,
+  ensurePublicXMemory,
   renderRecentMemory,
   unavailableActivity,
 } from "./public-signals.mjs";
@@ -337,5 +338,41 @@ test("the sync plan may only write activity artifacts", () => {
     "public/hud.svg",
     "public/hud.en.svg",
     "brain/recent_memory.md",
+    "brain/public_x_memory.md",
   ]);
+});
+
+test("public x memory appends one sourced section and keeps a section already present", () => {
+  const status = {
+    status: "synced",
+    handle: "snapshot_handle",
+    profile_url: "https://x.com/snapshot_handle",
+    fetched_at: "2026-12-04T09:37:02Z",
+    posts: [
+      {
+        id: "9",
+        url: "https://x.com/snapshot_handle/status/9",
+        created_at: "2026-12-04T00:00:00Z",
+        text: "public snapshot line",
+      },
+    ],
+  };
+  const first = ensurePublicXMemory("", status);
+  assert.match(first, /status:\s*draft/);
+  assert.match(first, /asserted_by:\s*workflow:sync-public-activity/);
+  assert.doesNotMatch(first, /status:\s*active/);
+  assert.match(first, /confirmed public X handle @snapshot_handle/);
+  assert.match(first, /fetched_at: 2026-12-04T09:37:02Z/);
+  assert.match(first, /https:\/\/x\.com\/snapshot_handle\/status\/9/);
+  assert.match(first, /views\.md/);
+  assert.equal(ensurePublicXMemory(first, status), first);
+  const seeded = "fetched_at: 2026-12-04T09:37:02Z\nkeep this essay\n";
+  assert.equal(ensurePublicXMemory(seeded, status), seeded);
+  const blocked = ensurePublicXMemory("", {
+    ...status,
+    fetched_at: "2026-12-05T00:00:00Z",
+    posts: [{ ...status.posts[0], text: "lives in Shenzhen" }],
+  });
+  assert.equal(blocked, "");
+  assert.equal(ensurePublicXMemory("keep\n", { status: "not_synced", handle: null, posts: [] }), "keep\n");
 });

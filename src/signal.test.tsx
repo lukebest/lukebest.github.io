@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, test, vi } from "vitest";
 import { App } from "./App";
 import { SignalCore } from "./components/SignalCore";
-import type { XStatus } from "./data/x-status";
+import { xStatus, type XStatus } from "./data/x-status";
 import { LocaleProvider } from "./i18n/LocaleProvider";
 
 const synced: XStatus = {
@@ -30,7 +30,7 @@ const synced: XStatus = {
 };
 
 describe("signal core", () => {
-  test("the committed snapshot is not yet synced and has no posts", () => {
+  test("the committed snapshot is synced and does not publish", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => {
@@ -39,11 +39,23 @@ describe("signal core", () => {
     );
     render(<App />);
     const core = screen.getByTestId("signal-core");
-    expect(core).toHaveAttribute("data-x-status", "not_synced");
-    expect(core).toHaveTextContent("尚未同步");
-    expect(core).toHaveTextContent("没有帖子");
-    expect(screen.queryByTestId("x-post")).not.toBeInTheDocument();
+    expect(core).toHaveAttribute("data-x-status", "synced");
+    expect(core).toHaveTextContent("@Luke_Shanks_Liu");
+    expect(core).toHaveTextContent("19");
+    expect(core).toHaveTextContent("仅草稿，不会发布");
+    expect(screen.getAllByTestId("x-post")).toHaveLength(19);
+    expect(core).toHaveTextContent("无所适从");
+    expect(core).toHaveTextContent("大概等了多久");
+    expect(screen.queryByTestId("x-draft")).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /publish|发布/i })).not.toBeInTheDocument();
+    expect(xStatus.handle).toBe("Luke_Shanks_Liu");
+    expect(xStatus.profile_url).toBe("https://x.com/Luke_Shanks_Liu");
+    expect(xStatus.status).toBe("synced");
+    expect(xStatus.reason).toBeNull();
+    expect(xStatus.outbound).toEqual({ mode: "draft_only", publishes: false, drafts: [] });
+    const note = xStatus.posts.find((post) => post.id === "2126680655266451702");
+    expect(note?.text.length).toBeGreaterThan(280);
+    expect(note?.text).toContain("无所适从");
     vi.unstubAllGlobals();
   });
 

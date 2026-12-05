@@ -52,7 +52,7 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 
 第二条命令会提示你输入密钥。不要把密钥写进命令行历史以外的文件，不要提交 `.dev.vars`、`.env` 或 wrangler 配置。本地调试如果需要，把 `XAI_API_KEY` 放在 `worker/neural-link/.dev.vars`（已忽略）。
 
-系统提示把回复限定为公开数字分身：每条回复都要带「数字分身 / digital twin」，不能假装是 Luke。可用的事实只有请求里的 `facts` / `messages`，以及随 Worker 打包的公开 `brain/` 文件。`views.md`、`voice.md`、`projects.md`、`tech_stack.md` 仍是占位；占位就是未知，不能补一篇生平。密钥缺失时 Worker 返回 `missing_key`，不会去调用 xAI。
+系统提示把回复限定为公开数字分身：每条回复都要带「数字分身 / digital twin」，不能假装是 Luke。可用的事实只有请求里的 `facts` / `messages`，以及随 Worker 打包的公开 `brain/` 文件。其中 `public_x_memory.md` 是公开 X 帖的草稿摘要，不是生平，也不能用来填 `views.md`、`voice.md`、`projects.md`、`tech_stack.md`。这四个文件仍是占位；占位就是未知，不能补一篇生平。密钥缺失时 Worker 返回 `missing_key`，不会去调用 xAI。合并到 `master` 不会把新的 `brain/` 送进已经部署的 Worker；聊天要用上这份记忆，需要再执行一次上面的 `wrangler deploy`（只更新打包内容，不在这个仓库里部署）。
 
 调用 xAI 时要把运行时的 `fetch` 绑在 Worker 全局对象上。把 `globalThis.fetch` 放进普通对象再当方法调用，会在请求离开 Worker 之前抛出 `TypeError`（Illegal invocation），以前被记成不带类别的 `upstream_unreachable`。密钥会先去掉首尾空白。去掉之后如果还含有 Workers 无法发出的请求头字符（NUL、回车、换行，以及其他除制表符以外的控制字符和 DEL），接口返回 `invalid_key`，不会请求 xAI，也不会把密钥写进响应或日志。合并到 `master` 不会更新已经部署的 Worker，需要再执行一次上面的 `wrangler deploy`。
 
@@ -69,9 +69,9 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 
 代码核用 `public/neural-status.json`。那是 GitHub 官方 API 的公开事件、最近推送的公开仓库、仓库星标，以及能取到的语言字节占比。每条都带日期和来源。接口没给的数字写成不可用，不填样本。热力格是这次抓到的公开事件，不是贡献图。
 
-信号核读 `public/x-status.json`。现在这份快照是 `not_synced`：`handle` 是 `null`，`posts` 是空的。页面和状态卡写「尚未同步 / NOT YET SYNCED」。没有公开账号记录，就不会编造帖子或账号。GitHub 用户接口上的 `twitter_username` 也不会被抄进来。
+信号核读 `public/x-status.json`。已提交的快照是 `synced`：公开账号是 `@Luke_Shanks_Liu`（`https://x.com/Luke_Shanks_Liu`），`posts` 是这份快照里的公开帖原文。页面和状态卡显示这个账号和这些帖。`handle` 为空时仍写「尚未同步 / NOT YET SYNCED」，不会编造帖子或账号。GitHub 用户接口上的 `twitter_username` 也不会被抄进来。
 
-以后要显示公开帖，把真实快照写进 `public/x-status.json`（`status: "synced"`，带上已经公开的 `handle` 和 `posts`）。同步脚本只保留文件里已经有的帖，并强制 `outbound.publishes` 为 `false`。草稿数组只留在文件里。这个仓库没有按钮、脚本或 Action 会把草稿发到 X。
+同步脚本只保留文件里已经有的帖，不改帖子正文，并强制 `outbound.mode` 为 `draft_only`、`outbound.publishes` 为 `false`。草稿数组只留在文件里。这个仓库没有按钮、脚本或 Action 会把草稿发到 X。Actions 不调用 X API，也不读取 X 令牌。
 
 ## 公开活动同步
 
@@ -82,14 +82,14 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 - 不要给它加 `push` 触发。它自己会提交到 `master`，`push` 触发会让它跟着自己的输出再跑。
 - 提交用的是 `GITHUB_TOKEN`。GitHub 不会用这个 token 的 push 再去启动别的 `push` 工作流，所以这条链路不会自己打转。
 - Pages 工作流另外监听「Sync public activity」成功结束（`workflow_run`）。成功时部署当前 `master`。Pages 本身不提交，所以同步不会被部署再次唤醒。
-- 一次运行会写的只有 `public/neural-status.json`、`public/issues.json`、`public/x-status.json`、`public/hud.svg`、`public/hud.en.svg` 和 `brain/recent_memory.md`。指纹没变就不提交。
+- 一次运行会写的只有 `public/neural-status.json`、`public/issues.json`、`public/x-status.json`、`public/hud.svg`、`public/hud.en.svg`、`brain/recent_memory.md` 和 `brain/public_x_memory.md`。指纹没变就不提交。`public_x_memory.md` 只在快照的 `fetched_at` 还没写进该文件时追加一节，不改已有节，也不调用 X API。
 - 这是数据提交，不是功能开发。功能改动仍然走 pull request。Pages 只在 `master` 上部署；pull request 只构建和测试。
 
 `brain/recent_memory.md` 可以由这个工作流写成 `draft`，`asserted_by` 是 `workflow:sync-public-activity`。里面只有公开 API 事实，以及 X 快照里已经有的字段。它不会把 `views.md`、`voice.md`、`projects.md`、`tech_stack.md` 改成 active，也不写性格、观点、口头禅、邮箱或姓名。
 
 ## 记忆
 
-规则在 `brain/SCHEMA.md`。除了 `recent_memory.md` 这份公开活动草稿，其余记忆文件仍是占位，等 Luke 自己写。聊天把占位当成未知。
+规则在 `brain/SCHEMA.md`。`recent_memory.md` 和 `public_x_memory.md` 是工作流可写的公开信号草稿。`views.md`、`voice.md`、`projects.md`、`tech_stack.md` 仍是占位，等 Luke 自己写。聊天把占位当成未知。`public_x_memory.md` 里的帖不能当成改那四个占位的许可。
 
 ## 以后如果要做 GitHub profile README
 
@@ -101,4 +101,4 @@ npx wrangler secret put XAI_API_KEY --config worker/neural-link/wrangler.toml
 <img src="https://lukebest.github.io/hud.svg" alt="lukebest status card" />
 ```
 
-那要等这张卡已经随 `master` 发布。在 `public/x-status.json` 写入真实快照之前，信号核会一直是尚未同步。
+那要等这张卡已经随 `master` 发布。卡上的信号核使用 `public/x-status.json` 里已经写好的公开帖快照。

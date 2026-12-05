@@ -30,6 +30,7 @@ Required keys:
 | `voice.md` | speaking style, written by Luke | stub |
 | `views.md` | public views, written by Luke | stub |
 | `recent_memory.md` | factual public GitHub activity, plus the public X snapshot when one is stored | draft, workflow-owned until Luke edits it |
+| `public_x_memory.md` | sourced summary of public X posts already stored in `public/x-status.json` | draft, workflow-owned public-signal memory; later syncs may append |
 
 ## Rules
 
@@ -39,6 +40,7 @@ Required keys:
 4. `recent_memory.md` may also hold factual public GitHub activity copied from the official API by `.github/workflows/sync-public-activity.yml`, and a public X section copied from `public/x-status.json`. That is not a biography. `asserted_by` must be `workflow:sync-public-activity`. `status` stays `draft`. The workflow must not set it to `active`.
 5. Move a file to `active` only when Luke replaces the body himself.
 6. The workflow must not edit `views.md`, `voice.md`, `projects.md`, or `tech_stack.md`.
+7. `public_x_memory.md` is routine public-signal memory for chat. `asserted_by` must be `workflow:sync-public-activity`. `status` stays `draft`. It is not an active personal-views file. Later syncs may append a dated section when `public/x-status.json` has a new `fetched_at`. They must not rewrite earlier sections. Each claim in an appended section must cite a post `url` and `created_at` already stored in that snapshot. The confirmed public X handle is only the handle already stored there. The file must not copy an X bio, location, or display name in as a confirmed identity fact. Nothing in this file is permission to edit `views.md`, `voice.md`, `projects.md`, or `tech_stack.md`.
 
 ## Machine writes
 
@@ -54,6 +56,8 @@ The same workflow may copy `public/x-status.json` into that memory file and into
 - `outbound.drafts`: text kept in the file, not sent anywhere
 
 If `handle` is null, the workflow leaves `not_synced` and writes no posts. It does not read an X token, call the X API, or publish. It does not copy `twitter_username` from the GitHub user API. A draft is not a post.
+
+The same workflow may append to `public_x_memory.md` from that stored snapshot. Appending does not call the X API. A section whose `fetched_at` is already in the file is left as written. The four stub files stay untouched.
 
 ## WAITING FOR LUKE
 
