@@ -60,6 +60,38 @@ Each claim below is only what the linked post says.
    - 2026-11-27T05:20:04.000Z · The post says "see you again~~~~~" plus a link. · https://x.com/Luke_Shanks_Liu/status/2126184259492978720
    - 2026-11-27T05:12:20.000Z · The post says "hail 之欲出" plus a link. · https://x.com/Luke_Shanks_Liu/status/2126182311456915498
 
+
+## 2026-12-05
+
+- fetched_at: 2026-12-05T13:42:52Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 25
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the six original public posts that were not in the previous snapshot.
+
+1. AI, usefulness, and meritocracy. The post first presents, in quotation marks, a passage about people who love their work feeling bewilderment, anxiety, and emptiness when a model finishes in minutes work that took them weeks, and about an existential crisis of whether they are already useless. It then states that freedom in a post-AI era is not only freedom from working for daily meals, but also everyone's freedom not to have to prove they are useful; that meritocracy and elitism will be swept into the dustbin of history, as human sacrifice and slavery were; and that later readers of history, seeing grade rankings, performance rankings, and last-place elimination, ought to be as shocked as we are when we see Shang human sacrifice.
+   - 2026-12-05T11:54:48.000Z · https://x.com/Luke_Shanks_Liu/status/2129182700540223978
+
+2. A timing comment on a quoted video post. The post says "时间差不多了哦" while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
+   - 2026-12-05T06:52:28.000Z · https://x.com/Luke_Shanks_Liu/status/2129106612690497671
+
+3. A comment on a quoted post about Jensen Huang and company approach. The post addresses "国内各大厂" and says "人家这思路才是正确的," while quoting a public post that asked whether Huang's approach was ahead of most companies. This file records this account's line, not the quoted author's views, and does not treat the line as a confirmed private view.
+   - 2026-12-05T06:39:14.000Z · https://x.com/Luke_Shanks_Liu/status/2129103282966827028
+
+4. An X article on evolutionary energy limits and system decoupling, plus a follow-up quote of that article. The account published an X article titled 进化的“能源墙”：为什么地球花了 20 亿年，才偶然打破单细胞细菌的天花板？ The article, citing Lane & Martin 2010 and related sources named in the article itself, states that complex multicellular life was blocked for the first two billion years by a physical scaling barrier of energy-membrane surface area and genome power cost; that a once-only endosymbiosis raised the energy available per eukaryotic gene by up to 200,000 times; that complexity jumps are limited by energy and control topology rather than by time; and that "集中存储 + 极简本地控制" is the ultimate decoupling paradigm for scalable systems, analogized to a nucleus holding a low-frequency global blueprint and mitochondria keeping minimal local feedback. A follow-up post restates that same quoted phrase while quoting the article.
+   - 2026-12-05T06:36:14.000Z · https://x.com/Luke_Shanks_Liu/status/2129102531527876777
+   - 2026-12-05T06:36:40.000Z · https://x.com/Luke_Shanks_Liu/status/2129102638772109631
+
+5. A reaction to a quoted GIF post. The post says "内心OS：这都一帮什么傻逼啊" while quoting another account's public post about a 2026 GIF. This file records that public line only. It is not a biography or a confirmed private view.
+   - 2026-12-04T14:12:57.000Z · https://x.com/Luke_Shanks_Liu/status/2128855078241280271
+
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
