@@ -13,17 +13,22 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-05T10:38:29.043Z
+- fetched_at: 2026-12-06T10:17:31.526Z
 - ok: yes
 - reason: none
-- events_in_window: 61
+- events_in_window: 67
 - events_recorded_below: 12
-- public_repo_count: 34
+- public_repo_count: 35
 - repo_list_complete: yes
 - public_star_sum: 13
 
 ## Public events
 
+- 2026-12-06T08:12:38Z · pull_request · merged · lukebest/lukebest.github.io · #10 · https://github.com/lukebest/lukebest.github.io/pull/10
+- 2026-12-06T06:04:56Z · fork · chipweaver/veripower · lukebest/veripower · https://github.com/lukebest/veripower
+- 2026-12-06T06:04:53Z · star · started · chipweaver/veripower · https://github.com/chipweaver/veripower
+- 2026-12-06T03:04:29Z · pull_request · closed · lukebest/Vibe-UB-Switch · #368 · https://github.com/lukebest/Vibe-UB-Switch/pull/368
+- 2026-12-05T13:56:03Z · pull_request · opened · lukebest/lukebest.github.io · #10 · https://github.com/lukebest/lukebest.github.io/pull/10
 - 2026-12-05T07:36:03Z · pull_request · merged · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
 - 2026-12-05T07:33:57Z · pull_request · opened · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
 - 2026-12-05T07:12:03Z · pull_request · merged · lukebest/lukebest.github.io · #8 · https://github.com/lukebest/lukebest.github.io/pull/8
@@ -31,25 +36,21 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-05T07:02:57Z · pull_request · merged · lukebest/lukebest.github.io · #7 · https://github.com/lukebest/lukebest.github.io/pull/7
 - 2026-12-05T07:00:44Z · pull_request · opened · lukebest/lukebest.github.io · #7 · https://github.com/lukebest/lukebest.github.io/pull/7
 - 2026-12-05T06:16:20Z · pull_request · merged · lukebest/lukebest.github.io · #6 · https://github.com/lukebest/lukebest.github.io/pull/6
-- 2026-12-04T09:49:07Z · pull_request · opened · lukebest/lukebest.github.io · #6 · https://github.com/lukebest/lukebest.github.io/pull/6
-- 2026-12-04T08:59:16Z · pull_request · merged · lukebest/lukebest.github.io · #5 · https://github.com/lukebest/lukebest.github.io/pull/5
-- 2026-12-04T08:56:25Z · pull_request · opened · lukebest/lukebest.github.io · #5 · https://github.com/lukebest/lukebest.github.io/pull/5
-- 2026-12-04T08:25:00Z · pull_request · merged · lukebest/lukebest.github.io · #4 · https://github.com/lukebest/lukebest.github.io/pull/4
-- 2026-12-04T08:21:28Z · pull_request · opened · lukebest/lukebest.github.io · #4 · https://github.com/lukebest/lukebest.github.io/pull/4
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-05T07:36:03Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-06T08:12:38Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 5 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
 - lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
 - lukebest/codex · pushed 2026-11-11T10:22:35Z · stars 0 · language unset · https://github.com/lukebest/codex
 - lukebest/dsh-wordlink · pushed 2026-11-04T14:20:58Z · stars 0 · language JavaScript · https://github.com/lukebest/dsh-wordlink
 - lukebest/dsh-plugin-profile-sync · pushed 2026-11-04T08:59:38Z · stars 0 · language JavaScript · https://github.com/lukebest/dsh-plugin-profile-sync
-- lukebest/deepseek-harness · pushed 2026-11-03T07:58:43Z · stars 0 · language unset · https://github.com/lukebest/deepseek-harness
 
 ## Stars given
 
+- 2026-12-06T06:04:53Z · chipweaver/veripower · https://github.com/chipweaver/veripower
 - 2026-12-03T11:49:30Z · appshubcc/Bettbox · https://github.com/appshubcc/Bettbox
 - 2026-11-30T10:06:19Z · NVIDIA/nccl · https://github.com/NVIDIA/nccl
 - 2026-11-11T10:31:39Z · openai/codex · https://github.com/openai/codex
@@ -57,7 +58,6 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-11-04T14:48:07Z · handsomestWei/patent-disclosure-skill · https://github.com/handsomestWei/patent-disclosure-skill
 - 2026-11-04T10:21:08Z · anthropics/FlashProve · https://github.com/anthropics/FlashProve
 - 2026-11-03T08:08:12Z · deepseek-ai/deepseek-harness · https://github.com/deepseek-ai/deepseek-harness
-- 2026-11-02T08:32:12Z · PTO-ISA/pyCircuit · https://github.com/PTO-ISA/pyCircuit
 
 ## Public X posts
 
