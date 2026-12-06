@@ -67,8 +67,29 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-05T13:42:52Z
+- fetched_at: 2026-12-06T13:40:14Z
 - source: x_api:get_users_posts
+- 2026-12-06T12:31:43.000Z · #Anthropic #Claude #AI
+Quick Chinese internet lore: devs in China call Anthropic "A畜" (A-chù) — literally "Anthropic the Scum / Beast."
+
+Dario Amodei loves preaching "AI safety" from his moral high ground—right up until it's time to weaponize fake encryption panic, short crypto, and liquidate retail. Peak hypocrisy. They've truly earned the name.
+
+1 like = +1 to how much of a beast Anthropic is. Let's see the score. 👇 · https://x.com/Luke_Shanks_Liu/status/2129554378520666526
+- 2026-12-06T02:58:42.000Z · “布鲁塞尔效应”：没有全球警察的欧盟，如何靠“无弹性市场”悄悄替全世界立法？
+
+一句话认知冲击：在无需签署国际条约、也无需动用军事或外交施压的情况下，欧盟仅凭内部立法就能让全球跨国公司主动在全球范围内执行欧洲标准，甚至驱动这些公司反过来游说各自母国政府把欧盟规则写进本国法律——哥伦比亚大学法学教授 Anu Bradford 将这种“单边监管全球化”命名为布鲁塞尔效应（The Brussels Effect）（Northwestern University Law Review, Bradford 2012）。
+核心机制拆解：为什么是“最严者通吃”，而不是“逐底竞争”？
+在传统经济学和国际法直觉中，跨国资本流动往往会引发“特拉华效应（Delaware Effect）”式的“逐底竞争（Race to the Bottom）”：哪个司法管辖区的税率更低、公司法更宽松，企业就把注册地搬去哪里（TRENDS Group）。但为什么在化学品安全（REACH 法规）、数据隐私（GDPR）、反垄断乃至电子设备接口（iPhone 全球改用 USB-C）等领域，现实却走向了完全相反的“逐顶竞争”？
+Anu Bradford 在其 2012 年奠基论文及 2020 年同名专著《The Brussels Effect: How the European Union Rules the World》中，拆解出了触发这一效应的五个必要条件与两级传导链条（Kluwer Law Online Review）：
+锁定“无弹性标的（Inelastic Targets）”：这是反直觉的核心。企业注册地和金融资本是“高弹性标的”，可以瞬间逃离严格监管区；但欧盟的约 4.5 亿高消费力人群是搬不走的“无弹性标的”（TRENDS Group）。跨国公司可以把总部设在任何避税天堂，但只要还想把商品或服务卖给欧洲消费者，就必须接受布鲁塞尔的准入规则（Bradford 2012）。
+“庞大市场 + 强监管能力 + 最严标准”的组合拳：在多国并存的监管博弈里，只要大市场具备执法能力，胜出的必然是标准最严苛的一方——因为满足欧盟高标准的产品通常自动满足较宽松市场的合规要求，反过来则会被拒之门外；其他国家若试图通过制定比欧盟更严的标准来反制，只会让自己背上更不想要的合规负担（Bradford 2012）。
+生产的“不可分割性（Non-divisibility）”触发第一级——事实全球化（De Facto）：从技术、法律或经济成本来看，跨国公司很难为全球不同地区维护两套化学配方、两套数据隐私底层架构或两条独立硬件产线。于是，在市场力量的倒逼下，企业会“自愿”将欧盟的严苛标准直接部署为自己的全球统一标准（例如化工巨头遵循欧盟 REACH、全球互联网平台调整隐私架构、苹果在全系列 iPhone 统一切换 USB-C），这被称为事实上的布鲁塞尔效应（Bradford 2012；Wikipedia）。
+利益反转触发第二级——法律全球化（De Jure）：最隐秘也最精彩的一步发生在企业完成合规改造之后。那些为了出口欧洲而付出高昂改造成本的跨国巨头，会突然发现一个痛点：自己在本土市场上正面临那些“不出口欧洲、因此无需遵守高标准”的本土竞争对手的低价冲击。为了拉平竞争门槛，这些本国出口巨头反而会主动游说自己国家的政府，推动本国把欧盟的法规直接抄进国内法（如多国效仿欧盟 REACH 与 GDPR 立法，韩国、巴西、加州均在其列），从而在没有任何国际条约的情况下完成法律上的布鲁塞尔效应（Bradford 2012；PIIE Transcript 2025）。
+认知启发与现实意义
+识别权力博弈中的“不可分割瓶颈”与“锚定效应”：在多边协作陷入僵局的复杂系统里，谁掌握了不可绕过的需求节点，且对手的供给端难以做差异化切分，谁就拥有“单边定义全局接口规范”的隐性霸权。看懂了“无弹性标的 + 不可分割性”这一公式，你就能预判哪些规则会成为全球事实标准，哪些则会被轻易绕开——比如近年来围绕欧盟《数字服务法》（DSA）与《人工智能法案》（AI Act）的博弈，本质上就是科技巨头在精算“为欧洲单独切分软件/模型版本（可分割化）”与“全球统一妥协”之间的成本临界点（TRENDS Group）。
+警惕商业世界里的“合规护城河”：当你在新闻里看到某行业的龙头企业突然高调呼吁“政府加强行业安全或环保监管”时，不要只从道德立场理解它——在“法律上的布鲁塞尔效应”逻辑下，已经跨过合规门槛的巨头往往把严苛法规当成抬高入场门槛、清洗中小竞争对手的战略武器。
+
+https://t.co/ptldl9gYoL · https://x.com/Luke_Shanks_Liu/status/2129410171545985443
 - 2026-12-05T11:54:48.000Z · “最近一年，我见过不少极其热爱自己工作的朋友，在亲眼看到最新模型几分钟跑完自己熬了数周的活儿后，第一反应不是轻松，而是惶惑、焦虑与虚无。苦练多年、引以为傲的看家手艺，仿佛一夜之间变得可有可无。AI的加速进化，正在掀起一场“我是不是已经没用了”的存在主义危机。”
 后AI时代人的自由不仅是不用奔波一日三餐的自由，也是每个人都有不需要证明自己有用的自由。所有的绩优主义和精英主义都会被扫入历史的垃圾堆。就如同人祭和奴隶制被扫入历史的垃圾堆一样。后AI时代的人类翻阅史书，看到成绩排名，绩效排名和末位淘汰应该就和我们看到商朝用人祭祀一样震惊。 · https://x.com/Luke_Shanks_Liu/status/2129182700540223978
 - 2026-12-05T06:52:28.000Z · 时间差不多了哦 https://t.co/KoOxAbQhAK · https://x.com/Luke_Shanks_Liu/status/2129106612690497671
