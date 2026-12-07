@@ -44,8 +44,17 @@ const publicRepos = [
 
 const email = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
+function withoutCopiedPostText(text, snapshot) {
+  let rest = text;
+  for (const post of snapshot.posts ?? []) {
+    if (typeof post.text === "string" && post.text.length > 0) rest = rest.split(post.text).join("");
+  }
+  return rest;
+}
+
 test("recent_memory is a workflow draft of public activity, not a personality file", () => {
   const text = readFileSync(new URL("../brain/recent_memory.md", import.meta.url), "utf8");
+  const snapshot = JSON.parse(readFileSync(new URL("../public/x-status.json", import.meta.url), "utf8"));
   assert.match(text, /status:\s*draft/);
   assert.match(text, /asserted_by:\s*workflow:sync-public-activity/);
   assert.doesNotMatch(text, /status:\s*active/);
@@ -58,14 +67,16 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /publishes: no/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 27);
+  assert.match(text, /^- drafts: none$/m);
+  assert.match(text, /^## Not written$/m);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 35);
   assert.doesNotMatch(text, /handle: not documented in this repository/);
   assert.doesNotMatch(text, /snapshot_handle/);
   assert.match(text, /lukebest/);
   assert.doesNotMatch(text, email);
   assert.doesNotMatch(text, /Shenzhen|深圳/);
   assert.doesNotMatch(text, /\bLiu\b|刘/);
-  assert.doesNotMatch(text, /I think|in my opinion|catchphrase|my favorite/i);
+  assert.doesNotMatch(withoutCopiedPostText(text, snapshot), /I think|in my opinion|catchphrase|my favorite/i);
 });
 
 test("public_x_memory is a sourced draft and not a personality file", () => {
@@ -79,19 +90,21 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /fetched_at: 2026-12-04T09:37:02Z/);
   assert.match(text, /## 2026-12-06/);
   assert.match(text, /fetched_at: 2026-12-06T13:40:14Z/);
+  assert.match(text, /## 2026-12-07/);
+  assert.match(text, /fetched_at: 2026-12-07T13:43:23Z/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
   assert.match(text, /does not record that line as a nationality/);
   assert.match(text, /not a confirmed identity/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 27);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 35);
   for (const post of posts) {
     assert.equal(text.includes(post.url), true, post.id);
     assert.equal(text.includes(post.created_at), true, post.id);
   }
   assert.doesNotMatch(text, /shenzhen|深圳|\bLiu\b|刘/i);
   assert.doesNotMatch(text, email);
-  assert.doesNotMatch(text, /I think|in my opinion|catchphrase|my favorite/i);
+  assert.doesNotMatch(withoutCopiedPostText(text, snapshot), /I think|in my opinion|catchphrase|my favorite/i);
   assert.equal(ensurePublicXMemory(text, snapshot), text);
 });
 
@@ -155,6 +168,14 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2128855078241280271",
     "2129554378520666526",
     "2129410171545985443",
+    "2129904028561903768",
+    "2129891897367798187",
+    "2129887293427376171",
+    "2129886641389256823",
+    "2129845167662522680",
+    "2129771216143831191",
+    "2129754495253184652",
+    "2129754337450889659",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

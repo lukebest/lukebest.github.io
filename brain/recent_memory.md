@@ -192,3 +192,11 @@ https://t.co/cF3gZmMvFT · https://x.com/Luke_Shanks_Liu/status/2129102531527876
 - 2026-11-27T09:39:24.000Z · 我土耳其人说什么了吗🤣 https://t.co/CmMDnzbFBg · https://x.com/Luke_Shanks_Liu/status/2126249521374200140
 - 2026-11-27T05:20:04.000Z · see you again~~~~~ https://t.co/5jRDIWPhk0 · https://x.com/Luke_Shanks_Liu/status/2126184259492978720
 - 2026-11-27T05:12:20.000Z · hail 之欲出 https://t.co/LkDQWF1s5Z · https://x.com/Luke_Shanks_Liu/status/2126182311456915498
+- drafts: none
+
+## Not written
+
+No personality, opinions, email, legal name, or location.
+No X handle or X post is invented. A missing snapshot stays not_synced.
+`views.md`, `voice.md`, `projects.md`, and `tech_stack.md` are not updated by this workflow.
+Those files stay stubs until Luke edits them. This file stays `draft` when a workflow wrote it. It is not `active`.
