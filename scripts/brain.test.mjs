@@ -58,7 +58,7 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /publishes: no/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 25);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 27);
   assert.doesNotMatch(text, /handle: not documented in this repository/);
   assert.doesNotMatch(text, /snapshot_handle/);
   assert.match(text, /lukebest/);
@@ -77,12 +77,14 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.doesNotMatch(text, /status:\s*active/);
   assert.match(text, /confirmed public X handle @Luke_Shanks_Liu/);
   assert.match(text, /fetched_at: 2026-12-04T09:37:02Z/);
+  assert.match(text, /## 2026-12-06/);
+  assert.match(text, /fetched_at: 2026-12-06T13:40:14Z/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
   assert.match(text, /does not record that line as a nationality/);
   assert.match(text, /not a confirmed identity/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 25);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 27);
   for (const post of posts) {
     assert.equal(text.includes(post.url), true, post.id);
     assert.equal(text.includes(post.created_at), true, post.id);
@@ -151,6 +153,8 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2129102638772109631",
     "2129102531527876777",
     "2128855078241280271",
+    "2129554378520666526",
+    "2129410171545985443",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

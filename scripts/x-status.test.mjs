@@ -102,7 +102,7 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(status.posts.length, 25);
+  assert.equal(status.posts.length, 27);
   assert.deepEqual(
     status.posts.map((post) => post.text),
     raw.posts.map((post) => post.text),
@@ -114,9 +114,16 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const harness = status.posts.find((post) => post.id === "2126680655266451702");
   const neon = status.posts.find((post) => post.id === "2126301566806143385");
   const article = status.posts.find((post) => post.id === "2129102531527876777");
+  const anthropic = status.posts.find((post) => post.id === "2129554378520666526");
+  const brussels = status.posts.find((post) => post.id === "2129410171545985443");
   assert.equal(article.text.includes("进化的“能源墙”"), true);
   assert.equal(article.text.includes("https://t.co/cF3gZmMvFT"), true);
   assert.equal(article.text.length > 280, true);
+  assert.equal(anthropic.text.includes("Peak hypocrisy"), true);
+  assert.equal(anthropic.text.length > 280, true);
+  assert.equal(brussels.text.includes("布鲁塞尔效应"), true);
+  assert.equal(brussels.text.includes("https://t.co/ptldl9gYoL"), true);
+  assert.equal(brussels.text.length > 280, true);
   assert.equal(harness.text.includes("无所适从"), true);
   assert.equal(harness.text.length > 280, true);
   assert.equal(neon.text.includes("大概等了多久"), true);

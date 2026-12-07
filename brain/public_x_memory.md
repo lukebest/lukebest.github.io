@@ -92,6 +92,27 @@ Each claim below is only what the linked post says. This section covers only the
    - 2026-12-04T14:12:57.000Z · https://x.com/Luke_Shanks_Liu/status/2128855078241280271
 
 
+## 2026-12-06
+
+- fetched_at: 2026-12-06T13:40:14Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 27
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the two original public posts that were not in the previous snapshot.
+
+1. Anthropic, a Chinese internet nickname, and a criticism of Dario Amodei. The post is tagged #Anthropic #Claude #AI. It states, as "quick Chinese internet lore," that developers in China call Anthropic "A畜" (A-chù), literally "Anthropic the Scum / Beast." It then says Dario Amodei loves preaching "AI safety" from a moral high ground until it is time to weaponize fake encryption panic, short crypto, and liquidate retail; calls that "peak hypocrisy"; and says they have "truly earned the name." It closes by saying "1 like = +1 to how much of a beast Anthropic is" and "Let's see the score." This file records those public lines only. It does not treat them as a confirmed private view or as a biography.
+   - 2026-12-06T12:31:43.000Z · https://x.com/Luke_Shanks_Liu/status/2129554378520666526
+
+2. An X article on the Brussels Effect. The account published an X article titled “布鲁塞尔效应”：没有全球警察的欧盟，如何靠“无弹性市场”悄悄替全世界立法？ The article, citing Anu Bradford (2012 and the 2020 book *The Brussels Effect: How the European Union Rules the World*) and other sources named in the article itself, states that the EU can make global firms follow European standards worldwide without an international treaty or military or diplomatic pressure, a pattern Bradford named the Brussels Effect; that this is a "race to the top" rather than a Delaware-style race to the bottom, because the EU's large, inelastic consumer market cannot be moved, and the strictest capable standard wins; that production non-divisibility leads firms to adopt EU rules as a global standard (de facto), with examples the article names including REACH, GDPR, and Apple's worldwide switch to USB-C; and that after compliance costs are sunk, exporters may lobby their home governments to copy EU rules into domestic law (de jure), with the article naming South Korea, Brazil, and California among such cases. It also states that, in complex systems, whoever holds an unavoidable demand node whose supply is hard to split can unilaterally define a global interface, and that recent fights over the EU Digital Services Act and AI Act are about whether firms can maintain a Europe-only version or must compromise globally. It warns that when an industry leader publicly calls for tighter safety or environmental rules, that may also be a "compliance moat" that raises barriers and squeezes smaller rivals. This file records the article's public statements only. It does not treat them as confirmed private views or as a biography.
+   - 2026-12-06T02:58:42.000Z · https://x.com/Luke_Shanks_Liu/status/2129410171545985443
+
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
