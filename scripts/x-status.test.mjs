@@ -102,9 +102,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-07T13:43:23Z");
-  assert.equal(status.posts.length, 35);
-  assert.equal(status.posts[0].id, "2129904028561903768");
+  assert.equal(raw.fetched_at, "2026-12-08T13:44:23Z");
+  assert.equal(status.posts.length, 41);
+  assert.equal(status.posts[0].id, "2130277097461686629");
   assert.deepEqual(
     status.posts.map((post) => post.text),
     raw.posts.map((post) => post.text),

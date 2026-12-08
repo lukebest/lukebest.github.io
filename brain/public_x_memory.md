@@ -147,6 +147,37 @@ Each claim below is only what the linked post says. This section covers only the
 6. A feed-tuning and connection post. The post says the author is trying to tune the X feed for higher signal, and is looking to connect with people thinking seriously about AI systems, compute bottlenecks, and hardware-software co-design; agent harnesses, context hygiene, and production reliability; and cross-disciplinary mental models (economics, history, biology, systems theory). It asks for less hype, fewer tool lists, and more first principles, and invites people who write or build in those corners to say hi or drop what they are working on. This file records the public lines only. It does not treat them as a confirmed private view or biography.
    - 2026-12-07T11:41:06.000Z · https://x.com/Luke_Shanks_Liu/status/2129904028561903768
 
+
+## 2026-12-08
+
+- fetched_at: 2026-12-08T13:44:23Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 41
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the six original public posts that were not in the previous snapshot.
+
+1. Agent-native computer architecture. Post A says today's AI silicon is still designed for stateless matrix math, and that AI agents break that assumption completely. It says that once an LLM stops being a one-shot text generator and starts acting like a CPU—running long-horizon loops, firing tool calls like syscalls, and constantly swapping context—the bottleneck shifts from raw FLOPS to state management, memory hierarchy, and interrupt latency. It says we don't just need faster GEMM engines, and that computer architecture needs an agent-native paradigm: hardware-assisted KV-cache paging, ultra-low-latency context switching, and heterogeneous compute built for control flow, not just brute-force tensor ops.
+   - 2026-12-08T12:23:33.000Z · https://x.com/Luke_Shanks_Liu/status/2130277097461686629
+
+2. A reaction to a quoted post. Post B says "Singularity achieved." while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
+   - 2026-12-08T08:34:59.000Z · https://x.com/Luke_Shanks_Liu/status/2130219575782633891
+
+3. Other public posts. Post C's text is "A sus frame😂 #showmespeed @ishowspeedsui" plus a link. Post D says "The cute kid and dog" plus a link, while quoting another account's public post. This file records only this account's line, not the quoted author's views.
+   - 2026-12-08T06:14:46.000Z · https://x.com/Luke_Shanks_Liu/status/2130184290214531408
+   - 2026-12-08T02:45:16.000Z · https://x.com/Luke_Shanks_Liu/status/2130131569247654079
+
+4. Antigravity branding. Post E, tagged #Antigravity and mentioning @antigravity, gives a "hot branding take" that "Antigravity" has too many syllables to win developer mindshare, that five syllables creates friction in word-of-mouth, and that iconic dev tools almost always roll off the tongue in 2–3. It says Google should seriously rebrand it to "Google Code", "Gemini Code", or just "Cursor", adding that the name is pretty sure to be up for grabs now that it's Grok Build. This file records those public lines only; it does not treat them as a confirmed private view.
+   - 2026-12-08T01:37:39.000Z · https://x.com/Luke_Shanks_Liu/status/2130114552088199511
+
+5. Multi-agent swarm adjudication. Post F says that in a multi-agent swarm, detection is the easy part, and the scarce design is who adjudicates and whether bad work can be retracted. It says agents can run the ops layer, while humans keep the constitutional layer: rules, and a jury that isn't drawn from the judged.
+   - 2026-12-08T01:24:36.000Z · https://x.com/Luke_Shanks_Liu/status/2130111268555981187
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

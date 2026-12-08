@@ -67,8 +67,33 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-07T13:43:23Z
+- fetched_at: 2026-12-08T13:44:23Z
 - source: x_api:get_users_posts
+- 2026-12-08T12:23:33.000Z · Today’s AI silicon is still designed for stateless matrix math. AI agents break that assumption completely.
+
+Once an LLM stops being a one-shot text generator and starts acting like a CPU—running long-horizon loops, firing tool calls like syscalls, and constantly swapping context—the bottleneck shifts from raw FLOPS to state management, memory hierarchy, and interrupt latency.
+
+We don’t just need faster GEMM engines. Computer architecture needs an agent-native paradigm: hardware-assisted KV-cache paging, ultra-low-latency context switching, and heterogeneous compute built for control flow—not just brute-force tensor ops. · https://x.com/Luke_Shanks_Liu/status/2130277097461686629
+- 2026-12-08T08:34:59.000Z · Singularity achieved. https://t.co/YifBcTvIPR · https://x.com/Luke_Shanks_Liu/status/2130219575782633891
+- 2026-12-08T06:14:46.000Z · A sus frame😂 #showmespeed @ishowspeedsui https://t.co/iUqFBGITBb · https://x.com/Luke_Shanks_Liu/status/2130184290214531408
+- 2026-12-08T02:45:16.000Z · The cute kid and dog https://t.co/UXUFWjlhGI · https://x.com/Luke_Shanks_Liu/status/2130131569247654079
+- 2026-12-08T01:37:39.000Z · #Antigravity  @antigravity 
+Hot branding take: "Antigravity" has way too many syllables to win developer mindshare.
+
+Five syllables creates real friction in word-of-mouth. Iconic dev tools almost always roll off the tongue in 2–3.
+
+Google should seriously rebrand it to:
+
+Google Code
+
+Gemini Code
+
+Or just "Cursor"—pretty sure that name is up for grabs now that it's Grok Build. 👀 · https://x.com/Luke_Shanks_Liu/status/2130114552088199511
+- 2026-12-08T01:24:36.000Z · In a multi-agent swarm, detection is the easy part.
+
+The scarce design is who adjudicates, and whether bad work can be retracted.
+
+Agents can run the ops layer. Humans keep the constitutional layer: rules, and a jury that isn't drawn from the judged. · https://x.com/Luke_Shanks_Liu/status/2130111268555981187
 - 2026-12-07T11:41:06.000Z · Trying to tune my X feed for higher signal. 
 Looking to connect with people thinking seriously about: 
 - AI systems, compute bottlenecks, and hardware-software co-design 
