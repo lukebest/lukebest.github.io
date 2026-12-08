@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-07T11:29:11.934Z
+- fetched_at: 2026-12-08T13:09:35.846Z
 - ok: yes
 - reason: none
-- events_in_window: 72
+- events_in_window: 75
 - events_recorded_below: 12
 - public_repo_count: 35
 - repo_list_complete: yes
@@ -24,8 +24,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-07T13:47:38Z · pull_request · opened · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
+- 2026-12-07T11:32:39Z · pull_request · merged · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
 - 2026-12-07T10:52:59Z · pull_request · opened · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
 - 2026-12-07T02:11:44Z · pull_request · opened · lukebest/lukebest.github.io · #12 · https://github.com/lukebest/lukebest.github.io/pull/12
+- 2026-12-07T02:04:53Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head e0532cb · commits 1 · subject: 同步 2 条公开 X 原发帖到 Signal Core 与公开记忆 (#11) · https://github.com/lukebest/lukebest.github.io/commit/e0532cb4768deb4117a95c3cb72dfe890c5996cf
 - 2026-12-07T02:04:52Z · pull_request · merged · lukebest/lukebest.github.io · #11 · https://github.com/lukebest/lukebest.github.io/pull/11
 - 2026-12-06T13:45:15Z · pull_request · opened · lukebest/lukebest.github.io · #11 · https://github.com/lukebest/lukebest.github.io/pull/11
 - 2026-12-06T08:12:39Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 000e62f · commits 1 · subject: 同步 6 条公开 X 原发帖到 Signal Core 与公开记忆 (#10) · https://github.com/lukebest/lukebest.github.io/commit/000e62f272c30c4b2422041a7ed2baaacaee234f
@@ -33,14 +36,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-06T06:04:56Z · fork · chipweaver/veripower · lukebest/veripower · https://github.com/lukebest/veripower
 - 2026-12-06T06:04:53Z · star · started · chipweaver/veripower · https://github.com/chipweaver/veripower
 - 2026-12-06T03:04:29Z · pull_request · closed · lukebest/Vibe-UB-Switch · #368 · https://github.com/lukebest/Vibe-UB-Switch/pull/368
-- 2026-12-05T13:56:03Z · pull_request · opened · lukebest/lukebest.github.io · #10 · https://github.com/lukebest/lukebest.github.io/pull/10
-- 2026-12-05T07:36:04Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 98cfc54 · commits 1 · subject: 根据公开 X 和 GitHub 填写 tech_stack、projects、voice (#9) · https://github.com/lukebest/lukebest.github.io/commit/98cfc54676926eaa3256718b5b9c686c996038a2
-- 2026-12-05T07:36:03Z · pull_request · merged · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
 
 ## Public repos by recent push
 
-- lukebest/Vibe-UB-Switch · pushed 2026-12-07T10:52:48Z · stars 2 · language Python · https://github.com/lukebest/Vibe-UB-Switch
-- lukebest/lukebest.github.io · pushed 2026-12-07T02:11:38Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-07T13:52:01Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 5 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
