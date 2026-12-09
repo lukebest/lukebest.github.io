@@ -178,6 +178,47 @@ Each claim below is only what the linked post says. This section covers only the
 5. Multi-agent swarm adjudication. Post F says that in a multi-agent swarm, detection is the easy part, and the scarce design is who adjudicates and whether bad work can be retracted. It says agents can run the ops layer, while humans keep the constitutional layer: rules, and a jury that isn't drawn from the judged.
    - 2026-12-08T01:24:36.000Z · https://x.com/Luke_Shanks_Liu/status/2130111268555981187
 
+## 2026-12-09
+
+- fetched_at: 2026-12-09T13:33:30Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 50
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the nine original public posts that were not in the previous snapshot.
+
+1. Memory hierarchy for LLM inference. The post says that after five years of assuming every byte of an LLM has to live inside expensive HBM, model teams just rediscovered virtual memory. It points to Qwen4-35B-A3B (3B active, 1M context), which it says hides a 20.5B-parameter N-gram table that runs off SSD via mmap so the 4-bit model still fits on a single 24GB GPU, and to MiniMax M4 (2.74T total / 66B active, 1M context), which it says cuts KV cache 4x and streams older context straight from SSDs. It says classic computer architecture always wins in the end: separate hot compute state from cold lookup and history state, then build a real memory hierarchy. It says that given another year, AI labs will reinvent L2 caches and branch predictors from first principles.
+   - 2026-12-09T13:22:53.000Z · https://x.com/Luke_Shanks_Liu/status/2130654418999849113
+
+2. Agent pricing and list price per token. The post says Meta just dropped Muse Ember 1.1: $0.07/$0.35 per million tokens, $0.002 cached input, and no more 3x surcharge past 200k tokens thanks to sparse attention. It says killing the long-context pricing cliff matters more than another +2% on a benchmark, because agent bills rarely blow up on turn one and blow up on turn 40 when context accumulates across tool calls and file reads. It says list price per token is still a vanity metric, and that in Plotly's independent DataAnalyticsBench run that day, Muse Ember 1.1 scored 38/43 at $0.80 a run while GPT-6 Luna hit the exact same 38/43 for $0.13. It says token verbosity and loop count eat cheap per-token pricing alive. It also says it is wild to watch the 2026 timeline invert: Amazon is shipping 1.1T open-weight models while Meta is fighting closed-API margin wars.
+   - 2026-12-09T07:19:17.000Z · https://x.com/Luke_Shanks_Liu/status/2130562916227355078
+
+3. Structured intermediate representation in generative media. The post says Google just shipped Nano Banana 3 with raster layer decomposition, native RGBA transparency, and layered SVGs with live editable text. It says to ignore the 8K upscaling headline, and that the real breakthrough is architectural: generative media is finally moving from "reroll the slot machine" to outputting a structured intermediate representation. It says that for three years, image models worked like a compiler that only gave you a stripped binary, and that asking to move a button ten pixels left or swap a font made the model recompile the entire scene, drifting the lighting, breaking the layout, and quietly mutating the background. It says separating a flat image into an inpainted background plate, transparent foreground layers, and live SVG text turns a probabilistic model into something deterministic pipelines can actually compose with.
+   - 2026-12-09T06:16:07.000Z · https://x.com/Luke_Shanks_Liu/status/2130547017634152681
+
+4. A public line on "politically correct." The post says that if something has to be called 'politically correct,' it's usually because it isn't factually correct, and that what is inherently right doesn't need politics to enforce it.
+   - 2026-12-09T03:36:48.000Z · https://x.com/Luke_Shanks_Liu/status/2130506923401486550
+
+5. Encryption policy and gated compute. The post says quantum computing startups spent a decade and billions of dollars promising to break modern encryption, and that classical silicon doing matrix multiplication got to the NSA advisory first. It says Anthropic just updated its Usage Policy to ban using Claude to develop new ways to break widely used encryption, or even to solve the underlying mathematical problems its security relies on, including vetted researchers in Anthropic's Cyber Verification Program, and that Anthropic openly warns the filters may trigger false positives on legitimate number theory and complexity theory. It says that in the 1990s Crypto Wars, the US government tried to classify encryption code as munitions, and cryptographers defeated it by printing PGP source code in a paperback book so it counted as protected speech. It says that in 2026, pure mathematics is becoming a gated compute capability: you don't outlaw the theorem; you put a classifier in front of the GPU cluster that can search the proof space faster than a human. It gives two takeaways: the threat model for PQC migration just moved from "future cryogenic hardware" to "current inference scaling," so treating post-quantum migration as a 2030s roadmap item is no longer a conservative engineering bet; and when frontier math becomes dual-use and clearance-gated, open-weight models stop being just a cost-and-privacy story and become the dividing line between public science and permissioned research.
+   - 2026-12-09T03:20:44.000Z · https://x.com/Luke_Shanks_Liu/status/2130502882319602077
+
+6. Braess's paradox. This is an X article. The stored post text is the article title, "Braess's Paradox: Why Building a Free, Zero-Delay Shortcut Can Make Everyone's Commute Slower," followed by the article body and the article link. The article says that in a congested network of independent, rational decision-makers, adding a free, instantaneous shortcut does not necessarily relieve gridlock and can make every traveler's commute longer, and that demolishing a heavily used six-lane highway can speed up traffic. It attributes the paradox to German mathematician Dietrich Braess in 1968. It gives a 4,000-commuter example in which a free zero-minute shortcut moves everyone from 65 minutes to 80 minutes, an inferior Nash equilibrium. It cites Stuttgart in 1969, the temporary closure of Manhattan's 42nd Street on Earth Day 1990, and Seoul's Cheonggyecheon restoration (2003–2005). It says escaping a Braess equilibrium uses strategic subtraction or congestion pricing.
+   - 2026-12-09T01:54:38.000Z · https://x.com/Luke_Shanks_Liu/status/2130481213085548849
+
+7. A public post about the murder of Jiecai Liang. The post says the murder of Jiecai Liang is a tragedy, but using it to justify racism against Black people is equally wrong. It says crime is crime and should be judged strictly on the facts, that crime rates are driven by socioeconomic status and education, not race, and that generalizing an isolated case to an entire group is completely unscientific. It is tagged #JiecaiLiang.
+   - 2026-12-08T17:00:14.000Z · https://x.com/Luke_Shanks_Liu/status/2130346726892646517
+
+8. A public post tagged #ChineseLivesMatter and #JackyJieCaiLiang. The post says "Heartbreaking." It says the author thought of grandmother, grandfather, mother and father, and that Chinese elders dedicate so much to their families, work hard, and rarely look after themselves.
+   - 2026-12-08T15:53:07.000Z · https://x.com/Luke_Shanks_Liu/status/2130329837126746463
+
+9. A reaction to a quoted post. The post says "Absolutely right" while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
+   - 2026-12-08T15:11:56.000Z · https://x.com/Luke_Shanks_Liu/status/2130319474767376441
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
