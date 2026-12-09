@@ -42,7 +42,7 @@ describe("signal core", () => {
     expect(core).toHaveAttribute("data-x-status", "synced");
     expect(core).toHaveTextContent("@Luke_Shanks_Liu");
     expect(core).toHaveTextContent("27");
-    expect(core).toHaveTextContent("仅草稿，不会发布");
+    expect(core).toHaveTextContent("draft only, nothing publishes");
     expect(screen.getAllByTestId("x-post")).toHaveLength(27);
     expect(core).toHaveTextContent("无所适从");
     expect(core).toHaveTextContent("大概等了多久");
@@ -68,12 +68,12 @@ describe("signal core", () => {
     const core = screen.getByTestId("signal-core");
     expect(core).toHaveAttribute("data-x-status", "synced");
     expect(screen.getByTestId("x-post")).toHaveTextContent("public snapshot line");
-    expect(screen.getByRole("link", { name: "公开帖" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "public post" })).toHaveAttribute(
       "href",
       "https://x.com/snapshot_handle/status/99",
     );
     expect(screen.getAllByTestId("x-post")).toHaveLength(1);
-    expect(screen.getByTestId("x-draft")).toHaveTextContent("草稿 · 未发布");
+    expect(screen.getByTestId("x-draft")).toHaveTextContent("draft · not published");
     expect(screen.getByTestId("x-draft")).toHaveTextContent("local draft only");
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
   });

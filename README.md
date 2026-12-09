@@ -2,7 +2,7 @@
 
 GitHub 用户 `lukebest` 的公开 digital twin 站点。全屏机甲终端，不是 Quartz，也不是博客。
 
-第一次打开默认中文，不看浏览器语言。顶栏 **中文 / EN** 把选择记在 `localStorage` 的 `lukebest.locale`。站点标题仍是「数字孪生」。聊天回复和 issue 槽里的回复行署名「数字分身」，表示那不是 Luke 本人。
+第一次打开、且 `localStorage` 里没有 `lukebest.locale` 时默认英文，不看浏览器语言。顶栏 **中文 / EN** 把选择记在这个键上。已经保存的 `zh` 或 `en` 保持不变。站点标题仍是「数字孪生」。聊天回复和 issue 槽里的回复行署名「数字分身」，表示那不是 Luke 本人。
 
 聊天走 Cloudflare Worker `neural-link`。浏览器只请求 `https://neural-link.lukebest.workers.dev/chat`。xAI 密钥不在前端、不在这个仓库、也不在 Actions 里。Worker 还没部署、或密钥还没设上时，终端只显示失败，不会编造一句回复。三维线框头像没有挂载。
 

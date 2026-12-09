@@ -10,7 +10,7 @@ function readLocale(): Locale {
   } catch {
     /* private mode, or storage blocked */
   }
-  return "zh";
+  return "en";
 }
 
 type LocaleContextValue = {

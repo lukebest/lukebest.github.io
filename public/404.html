@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>404 // 此主机无此路径</title>
+    <title>404 // not on this host</title>
     <meta name="theme-color" content="#070806" />
     <style>
       :root { color-scheme: dark; }
@@ -34,6 +34,22 @@
       a { color: #f4ffc2; }
       [hidden] { display: none !important; }
     </style>
+  </head>
+  <body>
+    <div class="tape"></div>
+    <main>
+      <h1 data-lang="zh" hidden>404 // 此主机无此路径</h1>
+      <h1 data-lang="en">404 // NOT ON THIS HOST</h1>
+      <p data-lang="zh" hidden>此路径不在 lukebest 的 digital twin 终端上。原先挂在这个域名上的 Quartz wiki 页面不会再由本站提供。</p>
+      <p data-lang="en">This path is not part of the digital-twin terminal for GitHub user lukebest.</p>
+      <p data-lang="zh" hidden>wiki 源仓库未被改动：</p>
+      <p data-lang="en">The wiki source repository was not modified:</p>
+      <p><a href="https://github.com/lukebest/AI_infra_LLM_wiki">github.com/lukebest/AI_infra_LLM_wiki</a></p>
+      <p>
+        <a data-lang="zh" href="/" hidden>返回终端</a>
+        <a data-lang="en" href="/">return to the terminal</a>
+      </p>
+    </main>
     <script>
       (function () {
         var saved = null;
@@ -42,29 +58,13 @@
         } catch (e) {
           return;
         }
-        if (saved !== "en") return;
-        document.documentElement.lang = "en";
-        document.title = "404 // not on this host";
+        if (saved !== "zh") return;
+        document.documentElement.lang = "zh-CN";
+        document.title = "404 // 此主机无此路径";
         document.querySelectorAll("[data-lang]").forEach(function (el) {
-          el.hidden = el.getAttribute("data-lang") !== "en";
+          el.hidden = el.getAttribute("data-lang") !== "zh";
         });
       })();
     </script>
-  </head>
-  <body>
-    <div class="tape"></div>
-    <main>
-      <h1 data-lang="zh">404 // 此主机无此路径</h1>
-      <h1 data-lang="en" hidden>404 // NOT ON THIS HOST</h1>
-      <p data-lang="zh">此路径不在 lukebest 的 digital twin 终端上。原先挂在这个域名上的 Quartz wiki 页面不会再由本站提供。</p>
-      <p data-lang="en" hidden>This path is not part of the digital-twin terminal for GitHub user lukebest.</p>
-      <p data-lang="zh">wiki 源仓库未被改动：</p>
-      <p data-lang="en" hidden>The wiki source repository was not modified:</p>
-      <p><a href="https://github.com/lukebest/AI_infra_LLM_wiki">github.com/lukebest/AI_infra_LLM_wiki</a></p>
-      <p>
-        <a data-lang="zh" href="/">返回终端</a>
-        <a data-lang="en" href="/" hidden>return to the terminal</a>
-      </p>
-    </main>
   </body>
 </html>
