@@ -41,9 +41,9 @@ describe("signal core", () => {
     const core = screen.getByTestId("signal-core");
     expect(core).toHaveAttribute("data-x-status", "synced");
     expect(core).toHaveTextContent("@Luke_Shanks_Liu");
-    expect(core).toHaveTextContent("27");
+    expect(core).toHaveTextContent("41");
     expect(core).toHaveTextContent("仅草稿，不会发布");
-    expect(screen.getAllByTestId("x-post")).toHaveLength(27);
+    expect(screen.getAllByTestId("x-post")).toHaveLength(41);
     expect(core).toHaveTextContent("无所适从");
     expect(core).toHaveTextContent("大概等了多久");
     expect(screen.queryByTestId("x-draft")).not.toBeInTheDocument();

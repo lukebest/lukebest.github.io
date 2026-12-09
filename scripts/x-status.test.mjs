@@ -102,7 +102,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(status.posts.length, 27);
+  assert.equal(raw.fetched_at, "2026-12-08T13:44:23Z");
+  assert.equal(status.posts.length, 41);
+  assert.equal(status.posts[0].id, "2130277097461686629");
   assert.deepEqual(
     status.posts.map((post) => post.text),
     raw.posts.map((post) => post.text),
@@ -116,6 +118,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const article = status.posts.find((post) => post.id === "2129102531527876777");
   const anthropic = status.posts.find((post) => post.id === "2129554378520666526");
   const brussels = status.posts.find((post) => post.id === "2129410171545985443");
+  const brainArticle = status.posts.find((post) => post.id === "2129754337450889659");
+  const shortNvidia = status.posts.find((post) => post.id === "2129887293427376171");
   assert.equal(article.text.includes("进化的“能源墙”"), true);
   assert.equal(article.text.includes("https://t.co/cF3gZmMvFT"), true);
   assert.equal(article.text.length > 280, true);
@@ -124,6 +128,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(brussels.text.includes("布鲁塞尔效应"), true);
   assert.equal(brussels.text.includes("https://t.co/ptldl9gYoL"), true);
   assert.equal(brussels.text.length > 280, true);
+  assert.equal(brainArticle.text.includes("Your Brain’s PR Department: Why Reason Follows Action"), true);
+  assert.equal(brainArticle.text.length > 280, true);
+  assert.equal(shortNvidia.text, "I think everyone should seriously consider shorting Nvidia in 2027–2028.");
   assert.equal(harness.text.includes("无所适从"), true);
   assert.equal(harness.text.length > 280, true);
   assert.equal(neon.text.includes("大概等了多久"), true);

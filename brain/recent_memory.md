@@ -67,8 +67,82 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-06T13:40:14Z
+- fetched_at: 2026-12-08T13:44:23Z
 - source: x_api:get_users_posts
+- 2026-12-08T12:23:33.000Z · Today’s AI silicon is still designed for stateless matrix math. AI agents break that assumption completely.
+
+Once an LLM stops being a one-shot text generator and starts acting like a CPU—running long-horizon loops, firing tool calls like syscalls, and constantly swapping context—the bottleneck shifts from raw FLOPS to state management, memory hierarchy, and interrupt latency.
+
+We don’t just need faster GEMM engines. Computer architecture needs an agent-native paradigm: hardware-assisted KV-cache paging, ultra-low-latency context switching, and heterogeneous compute built for control flow—not just brute-force tensor ops. · https://x.com/Luke_Shanks_Liu/status/2130277097461686629
+- 2026-12-08T08:34:59.000Z · Singularity achieved. https://t.co/YifBcTvIPR · https://x.com/Luke_Shanks_Liu/status/2130219575782633891
+- 2026-12-08T06:14:46.000Z · A sus frame😂 #showmespeed @ishowspeedsui https://t.co/iUqFBGITBb · https://x.com/Luke_Shanks_Liu/status/2130184290214531408
+- 2026-12-08T02:45:16.000Z · The cute kid and dog https://t.co/UXUFWjlhGI · https://x.com/Luke_Shanks_Liu/status/2130131569247654079
+- 2026-12-08T01:37:39.000Z · #Antigravity  @antigravity 
+Hot branding take: "Antigravity" has way too many syllables to win developer mindshare.
+
+Five syllables creates real friction in word-of-mouth. Iconic dev tools almost always roll off the tongue in 2–3.
+
+Google should seriously rebrand it to:
+
+Google Code
+
+Gemini Code
+
+Or just "Cursor"—pretty sure that name is up for grabs now that it's Grok Build. 👀 · https://x.com/Luke_Shanks_Liu/status/2130114552088199511
+- 2026-12-08T01:24:36.000Z · In a multi-agent swarm, detection is the easy part.
+
+The scarce design is who adjudicates, and whether bad work can be retracted.
+
+Agents can run the ops layer. Humans keep the constitutional layer: rules, and a jury that isn't drawn from the judged. · https://x.com/Luke_Shanks_Liu/status/2130111268555981187
+- 2026-12-07T11:41:06.000Z · Trying to tune my X feed for higher signal. 
+Looking to connect with people thinking seriously about: 
+- AI systems, compute bottlenecks, and hardware-software co-design 
+- Agent harnesses, context hygiene, and production reliability 
+- Cross-disciplinary mental models (economics, history, biology, systems theory)  
+
+Less hype, fewer tool lists, more first principles. 
+If you write or build in any of these corners, say hi or drop what you're working on. · https://x.com/Luke_Shanks_Liu/status/2129904028561903768
+- 2026-12-07T10:52:54.000Z · Huawei and Nvidia are not on the same roadmap.
+
+Nvidia still scales from a leading-edge GPU and a tight scale-up domain.
+Huawei, under process constraints, went the other way: supernodes, many chips standing in for one, tied together with UnifiedBus.
+
+The protocol is the obvious move. The actual problem is linearity. As you add nodes, does delivered compute still rise in a straight line? · https://x.com/Luke_Shanks_Liu/status/2129891897367798187
+- 2026-12-07T10:34:36.000Z · I think everyone should seriously consider shorting Nvidia in 2027–2028. · https://x.com/Luke_Shanks_Liu/status/2129887293427376171
+- 2026-12-07T10:32:01.000Z · WTF, that's too sci-fi. https://t.co/xssTKy5WXs · https://x.com/Luke_Shanks_Liu/status/2129886641389256823
+- 2026-12-07T07:47:13.000Z · Most people know P vs NP. Fewer talk about P vs BQP—the real battleground of quantum computing.
+
+• P: Efficiently solvable by classical computers. • BQP: Efficiently solvable by quantum computers.
+If P = BQP, the laws of quantum physics don't give us a fundamentally faster universe for computation. Classical silicon could simulate it all. · https://x.com/Luke_Shanks_Liu/status/2129845167662522680
+- 2026-12-07T02:53:21.000Z · 99% of AI news is noise that expires in 48 hours.
+
+I use this account to do one thing: turn complex AI shifts into durable mental models.
+
+Here is what you'll get by following: 
+• Cross-disciplinary frameworks for better thinking 
+• Contrarian takes backed by first principles
+• Deep dives into AI systems & agents (beyond the hype)
+
+Start here with my best threads: 
+1/ [The Ledger Truth Behind How Modern Money Is Created 'Out of Thin Air' + https://t.co/pU0sfrnEfU] 
+2/ [Life’s 2-Billion-Year Power Wall—And the Architecture That Broke It + https://t.co/n3h17bpaa2] 
+3/ [Your Brain’s PR Department: Why Reason Follows Action + https://t.co/AfR5i5Odxv]
+Follow along if you value signal over noise. · https://x.com/Luke_Shanks_Liu/status/2129771216143831191
+- 2026-12-07T01:46:55.000Z · 很多时候大脑的决策是没有理由的，理由其实都是后面拟合的。 https://t.co/idtHTbVRbs · https://x.com/Luke_Shanks_Liu/status/2129754495253184652
+- 2026-12-07T01:46:17.000Z · Your Brain’s PR Department: Why Reason Follows Action
+
+一句话认知冲击：我们潜意识里都认为“先有理性思考，再有决策行动”，但神经科学与认知心理学的一系列实验证明，人类意识更像是一个滞后的“事后公关部门”——哪怕你的最终选择在几秒内被魔术般暗中掉包成截然相反的选项，大脑依然会面不改色地瞬间编造出一套连贯、自信、连你自己都深信不疑的“理性理由”（Science, Johansson et al. 2005；Brain, Gazzaniga 2017）。
+核心机制拆解：从裂脑人的“鸡舍铲子”到健康人的“选择盲视”
+这种反直觉现象并非偶尔的记忆错乱，而是人类大脑叙事架构的底层出厂设置，由两条独立的科学证据链共同锁定：
+第一条证据：左脑解释器（The Left-Hemisphere Interpreter）。神经科学家 Michael Gazzaniga 与 Joseph LeDoux 在对裂脑患者（因治疗癫痫切断了连接左右脑的胼胝体）的经典实验中，向患者 P.S. 的右视野（信息仅进入掌管语言的左脑）闪现一张“鸡爪”图片，同时向左视野（信息仅进入无语言能力的右脑）闪现一张“雪景”图片（Oxford Academic, Brain 2017）。随后让他在 8 张图里用双手各自选出相关联的图片：右手（左脑控制）指向了“鸡”，左手（右脑控制）指向了“雪铲”。当研究者追问他为何如此选择时，根本没见过雪景的左脑没有丝毫停顿，立刻给出了一个天衣无缝的解释：“很简单，鸡爪配鸡，而你需要一把铲子来清理鸡舍。”（Brain, Gazzaniga 2017）Gazzaniga 由此发现，人类左脑存在一个永不停歇的“解释器”模块，它的核心任务不是还原客观因果，而是把已经发生的动作强行缝合成一个自我一致的连贯故事（Brain, Gazzaniga 2000）。
+第二条证据：健康大脑的“选择盲视（Choice Blindness）”。有人曾质疑这只是脑部手术患者的特例，直到 2005 年瑞典隆德大学 Petter Johansson 等人在《科学》发表了震动学界的魔术掉包实验：他们让 120 名健康受试者在成对的女性面孔照片中选出更有吸引力的一张，随后用双层卡片魔术暗中掉包，把刚刚被受试者淘汰的那张递回去并追问“为什么选她”（Lund University PDF, Science 2005）。结果令人瞠目：所有实验条件下，识破掉包的比例不超过 26%；绝大多数健康人不仅毫无察觉，还当场自信地编造出极其具体的内省细节来夸赞自己原本拒绝的面孔（PubMed, Science 2005）。
+从感官到道德立场的全面失守：这一效应迅速在更贴近现实的场景中被复现。2010 年的超市盲测中，研究者在顾客刚选完果酱和茶叶后暗中调包样品，总识破率不超过三分之一——哪怕把甜香的“肉桂苹果酱”换成发苦的“西柚酱”，依然有超过一半的测试未被识破（PubMed, Cognition 2010）。2012 年的问卷实验更进一步：当研究者用魔术贴纸把受试者几秒前填好的道德原则与社会议题立场完全反转后，高达 69% 的人至少漏掉了一次反转，甚至当场为与自己真实立场截然相反的观点构建出逻辑严密、态度坚定的辩护词（PLOS ONE, Hall et al. 2012）。
+元认知盲区：“选择盲视盲视”：在 2005 年实验结束后，研究者向那些完全没发现被掉包的受试者描述了这个魔术设计，问他们“如果你遇到这种情况，觉得自己能发现吗？”高达 84% 的人坚信自己绝对能当场识破（Lund University Thesis, Johansson）。
+认知启发与现实意义
+把“内省感”与“真实因果”彻底解耦：我们在复盘自己的重大决策（为什么买这只股票、为什么否定某个技术方案、为什么喜欢某个人）或听取他人解释动机时，大脑给出的“极其流畅、合情合理”的理由，往往只是左脑解释器在事后生成的叙事拟合（Confabulation），流畅度与真实性之间毫无必然联系。真正可靠的决策审计，必须依赖事前写下的决策日志（Decision Journal）——在结果揭晓前锁死你的核心假设与否决条件，切断左脑在事后篡改记忆和合理化偏见的通道。
+重新理解“说服”与“立场固化”的底层机制：传统辩论假设“只要摆出更优的证据就能改变对方立场”，但道德选择盲视揭示了一个残酷真相：一旦一个人被迫在公开场合为某个立场（哪怕最初只是偶然或半推半就站队）完成了一次“口头辩护”，左脑解释器就会把这个现编的论点吸纳为“我的真实信念”，从而让立场自我强化。与其正面逼迫对方为旧观点辩护（这只会激活他的解释器），不如先给出一个不伤及自我一致性的“新情境入口”。
+
+https://t.co/BhYhF1Ye9g · https://x.com/Luke_Shanks_Liu/status/2129754337450889659
 - 2026-12-06T12:31:43.000Z · #Anthropic #Claude #AI
 Quick Chinese internet lore: devs in China call Anthropic "A畜" (A-chù) — literally "Anthropic the Scum / Beast."
 

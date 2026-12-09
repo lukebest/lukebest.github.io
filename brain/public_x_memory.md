@@ -113,6 +113,71 @@ Each claim below is only what the linked post says. This section covers only the
    - 2026-12-06T02:58:42.000Z · https://x.com/Luke_Shanks_Liu/status/2129410171545985443
 
 
+## 2026-12-07
+
+- fetched_at: 2026-12-07T13:43:23Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 35
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the eight original public posts that were not in the previous snapshot.
+
+1. An X article on confabulation and choice blindness, plus a follow-up quote of that article. The account published an X article titled Your Brain’s PR Department: Why Reason Follows Action. The article, citing Johansson et al. 2005, Gazzaniga 2017, and other sources named in the article itself, states that consciousness is more like a delayed "after-the-fact PR department" than a process of reason-then-action; that the left-hemisphere interpreter stitches already-made actions into a coherent story (Gazzaniga's split-brain "chicken/shovel" case); that choice-blindness experiments found most healthy subjects failed to notice a swapped choice and then invented reasons for the choice they had rejected; that similar effects appeared in supermarket taste tests and in moral-position reversals; and that fluent introspective reasons are often confabulation, so reliable decision audits should use a decision journal written before outcomes are known. It also states that once someone has publicly defended a position, the interpreter may absorb that defense as belief, and that changing minds works better by offering a new situational entry that does not threaten self-consistency than by forcing a defense of the old view. A follow-up post, quoting the article, says "很多时候大脑的决策是没有理由的，理由其实都是后面拟合的。"
+   - 2026-12-07T01:46:17.000Z · https://x.com/Luke_Shanks_Liu/status/2129754337450889659
+   - 2026-12-07T01:46:55.000Z · https://x.com/Luke_Shanks_Liu/status/2129754495253184652
+
+2. A follow / "best threads" post. The post says 99% of AI news is noise that expires in 48 hours, and that the account is used to turn complex AI shifts into durable mental models. It lists what following the account will get: cross-disciplinary frameworks, contrarian takes backed by first principles, and deep dives into AI systems and agents beyond the hype. It points to three of the account's own posts as "best threads": the money-creation article, the energy-wall article, and the brain PR article. It closes with "Follow along if you value signal over noise." This is the post's public positioning of the account, not a confirmed biography.
+   - 2026-12-07T02:53:21.000Z · https://x.com/Luke_Shanks_Liu/status/2129771216143831191
+
+3. P vs BQP. The post says most people know P vs NP, and fewer talk about P vs BQP, which it calls the real battleground of quantum computing. It defines P as efficiently solvable by classical computers and BQP as efficiently solvable by quantum computers. It states that if P = BQP, the laws of quantum physics don't give a fundamentally faster universe for computation, and classical silicon could simulate it all.
+   - 2026-12-07T07:47:13.000Z · https://x.com/Luke_Shanks_Liu/status/2129845167662522680
+
+4. Huawei, Nvidia, and a shorting comment. One post states that Huawei and Nvidia are not on the same roadmap: Nvidia still scales from a leading-edge GPU and a tight scale-up domain, while Huawei, under process constraints, went the other way—supernodes, many chips standing in for one, tied together with UnifiedBus. It says the protocol is the obvious move, and the actual problem is linearity: as nodes are added, does delivered compute still rise in a straight line? A separate post says "I think everyone should seriously consider shorting Nvidia in 2027–2028." This file records those public lines only. It does not treat them as confirmed private views, financial advice, or a biography.
+   - 2026-12-07T10:52:54.000Z · https://x.com/Luke_Shanks_Liu/status/2129891897367798187
+   - 2026-12-07T10:34:36.000Z · https://x.com/Luke_Shanks_Liu/status/2129887293427376171
+
+5. A reaction to a quoted post. The post says "WTF, that's too sci-fi." while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
+   - 2026-12-07T10:32:01.000Z · https://x.com/Luke_Shanks_Liu/status/2129886641389256823
+
+6. A feed-tuning and connection post. The post says the author is trying to tune the X feed for higher signal, and is looking to connect with people thinking seriously about AI systems, compute bottlenecks, and hardware-software co-design; agent harnesses, context hygiene, and production reliability; and cross-disciplinary mental models (economics, history, biology, systems theory). It asks for less hype, fewer tool lists, and more first principles, and invites people who write or build in those corners to say hi or drop what they are working on. This file records the public lines only. It does not treat them as a confirmed private view or biography.
+   - 2026-12-07T11:41:06.000Z · https://x.com/Luke_Shanks_Liu/status/2129904028561903768
+
+
+## 2026-12-08
+
+- fetched_at: 2026-12-08T13:44:23Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 41
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the six original public posts that were not in the previous snapshot.
+
+1. Agent-native computer architecture. Post A says today's AI silicon is still designed for stateless matrix math, and that AI agents break that assumption completely. It says that once an LLM stops being a one-shot text generator and starts acting like a CPU—running long-horizon loops, firing tool calls like syscalls, and constantly swapping context—the bottleneck shifts from raw FLOPS to state management, memory hierarchy, and interrupt latency. It says we don't just need faster GEMM engines, and that computer architecture needs an agent-native paradigm: hardware-assisted KV-cache paging, ultra-low-latency context switching, and heterogeneous compute built for control flow, not just brute-force tensor ops.
+   - 2026-12-08T12:23:33.000Z · https://x.com/Luke_Shanks_Liu/status/2130277097461686629
+
+2. A reaction to a quoted post. Post B says "Singularity achieved." while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
+   - 2026-12-08T08:34:59.000Z · https://x.com/Luke_Shanks_Liu/status/2130219575782633891
+
+3. Other public posts. Post C's text is "A sus frame😂 #showmespeed @ishowspeedsui" plus a link. Post D says "The cute kid and dog" plus a link, while quoting another account's public post. This file records only this account's line, not the quoted author's views.
+   - 2026-12-08T06:14:46.000Z · https://x.com/Luke_Shanks_Liu/status/2130184290214531408
+   - 2026-12-08T02:45:16.000Z · https://x.com/Luke_Shanks_Liu/status/2130131569247654079
+
+4. Antigravity branding. Post E, tagged #Antigravity and mentioning @antigravity, gives a "hot branding take" that "Antigravity" has too many syllables to win developer mindshare, that five syllables creates friction in word-of-mouth, and that iconic dev tools almost always roll off the tongue in 2–3. It says Google should seriously rebrand it to "Google Code", "Gemini Code", or just "Cursor", adding that the name is pretty sure to be up for grabs now that it's Grok Build. This file records those public lines only; it does not treat them as a confirmed private view.
+   - 2026-12-08T01:37:39.000Z · https://x.com/Luke_Shanks_Liu/status/2130114552088199511
+
+5. Multi-agent swarm adjudication. Post F says that in a multi-agent swarm, detection is the easy part, and the scarce design is who adjudicates and whether bad work can be retracted. It says agents can run the ops layer, while humans keep the constitutional layer: rules, and a jury that isn't drawn from the judged.
+   - 2026-12-08T01:24:36.000Z · https://x.com/Luke_Shanks_Liu/status/2130111268555981187
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
