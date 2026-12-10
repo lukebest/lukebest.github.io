@@ -13,7 +13,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-08T13:09:35.846Z
+- fetched_at: 2026-12-09T14:46:09.026Z
 - ok: yes
 - reason: none
 - events_in_window: 75
@@ -24,6 +24,8 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-09T13:52:12Z · pull_request · opened · lukebest/lukebest.github.io · #14 · https://github.com/lukebest/lukebest.github.io/pull/14
+- 2026-12-09T09:00:32Z · pull_request · merged · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
 - 2026-12-07T13:47:38Z · pull_request · opened · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
 - 2026-12-07T11:32:39Z · pull_request · merged · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
 - 2026-12-07T10:52:59Z · pull_request · opened · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
@@ -34,12 +36,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-06T08:12:39Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 000e62f · commits 1 · subject: 同步 6 条公开 X 原发帖到 Signal Core 与公开记忆 (#10) · https://github.com/lukebest/lukebest.github.io/commit/000e62f272c30c4b2422041a7ed2baaacaee234f
 - 2026-12-06T08:12:38Z · pull_request · merged · lukebest/lukebest.github.io · #10 · https://github.com/lukebest/lukebest.github.io/pull/10
 - 2026-12-06T06:04:56Z · fork · chipweaver/veripower · lukebest/veripower · https://github.com/lukebest/veripower
-- 2026-12-06T06:04:53Z · star · started · chipweaver/veripower · https://github.com/chipweaver/veripower
-- 2026-12-06T03:04:29Z · pull_request · closed · lukebest/Vibe-UB-Switch · #368 · https://github.com/lukebest/Vibe-UB-Switch/pull/368
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-07T13:52:01Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-09T13:52:06Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 5 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
