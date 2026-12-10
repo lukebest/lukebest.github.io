@@ -67,8 +67,8 @@ describe("locale", () => {
     expect(screen.getByTestId("neural-sill")).toHaveAttribute("data-uplink", "standby");
     expect(screen.getByTestId("signal-core")).toHaveAttribute("data-x-status", "synced");
     expect(screen.getByTestId("signal-core")).toHaveTextContent("@Luke_Shanks_Liu");
-    expect(screen.getByTestId("signal-core")).toHaveTextContent("41");
-    expect(screen.getByText("代码核为公开 GitHub 快照 · 信号核 X @Luke_Shanks_Liu · 41 条快照帖")).toBeInTheDocument();
+    expect(screen.getByTestId("signal-core")).toHaveTextContent("50");
+    expect(screen.getByText("代码核为公开 GitHub 快照 · 信号核 X @Luke_Shanks_Liu · 50 条快照帖")).toBeInTheDocument();
     expect(screen.getByText("链路待命")).toBeInTheDocument();
     expect(screen.getByText("接入神经链路")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("发给数字分身的一行")).toBeInTheDocument();
@@ -118,9 +118,9 @@ describe("locale", () => {
     expect(screen.getByText("ENTER NEURAL LINK")).toBeInTheDocument();
     expect(screen.getByPlaceholderText("a line for the digital twin")).toBeInTheDocument();
     expect(screen.getByTestId("signal-core")).toHaveTextContent(
-      "@Luke_Shanks_Liu · 41 public posts in the snapshot · draft only, nothing publishes",
+      "@Luke_Shanks_Liu · 50 public posts in the snapshot · draft only, nothing publishes",
     );
-    expect(screen.getByText("Code Core is a public GitHub snapshot · Signal Core X @Luke_Shanks_Liu · 41 snapshot posts")).toBeInTheDocument();
+    expect(screen.getByText("Code Core is a public GitHub snapshot · Signal Core X @Luke_Shanks_Liu · 50 snapshot posts")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /publish|发布/i })).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "EN" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("img")).toHaveAttribute("src", "/hud.en.svg");

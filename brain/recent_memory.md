@@ -67,8 +67,75 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-08T13:44:23Z
+- fetched_at: 2026-12-09T13:33:30Z
 - source: x_api:get_users_posts
+- 2026-12-09T13:22:53.000Z · After five years of assuming every byte of an LLM has to live inside expensive HBM, model teams just rediscovered virtual memory.
+
+Look at two of this week's biggest releases:
+
+Qwen4-35B-A3B (3B active, 1M context) hides a 20.5B-parameter N-gram table that runs off SSD via mmap so the 4-bit model still fits on a single 24GB GPU.
+
+MiniMax M4 (2.74T total / 66B active, 1M context) cuts KV cache 4x and streams older context straight from SSDs.
+
+Classic computer architecture always wins in the end: separate hot compute state from cold lookup and history state, then build a real memory hierarchy.
+
+Give it another year and AI labs will reinvent L2 caches and branch predictors from first principles. · https://x.com/Luke_Shanks_Liu/status/2130654418999849113
+- 2026-12-09T07:19:17.000Z · Meta just dropped Muse Ember 1.1: $0.07/$0.35 per million tokens, $0.002 cached input, and no more 3x surcharge past 200k tokens thanks to sparse attention.
+
+Two things stand out if you actually run agents in production:
+
+Killing the long-context pricing cliff matters more than another +2% on a benchmark. Agent bills rarely blow up on turn one—they blow up on turn 40 when context accumulates across tool calls and file reads.
+
+List price per token is still a vanity metric. In Plotly's independent DataAnalyticsBench run today, Muse Ember 1.1 scored 38/43 at $0.80 a run—while GPT-6 Luna hit the exact same 38/43 for $0.13. Token verbosity and loop count eat cheap per-token pricing alive.
+
+Also wild to watch the 2026 timeline invert: Amazon is shipping 1.1T open-weight models while Meta is fighting closed-API margin wars. · https://x.com/Luke_Shanks_Liu/status/2130562916227355078
+- 2026-12-09T06:16:07.000Z · Google just shipped Nano Banana 3 with raster layer decomposition, native RGBA transparency, and layered SVGs with live editable text.
+
+Ignore the 8K upscaling headline. The real breakthrough is architectural: generative media is finally moving from "reroll the slot machine" to outputting a structured intermediate representation.
+
+For three years, image models worked like a compiler that only gave you a stripped binary. Ask to move a button ten pixels left or swap a font, and the model recompiled the entire scene—drifting the lighting, breaking the layout, and quietly mutating the background.
+
+Separating a flat image into an inpainted background plate, transparent foreground layers, and live SVG text turns a probabilistic model into something deterministic pipelines can actually compose with.
+
+Wild that a model literally named "Nano Banana 3" is what finally lets a designer nudge a headline four pixels to the left without praying to the diffusion gods. · https://x.com/Luke_Shanks_Liu/status/2130547017634152681
+- 2026-12-09T03:36:48.000Z · If something has to be called 'politically correct,' it's usually because it isn't factually correct. What is inherently right doesn't need politics to enforce it. · https://x.com/Luke_Shanks_Liu/status/2130506923401486550
+- 2026-12-09T03:20:44.000Z · Quantum computing startups spent a decade and billions of dollars promising to break modern encryption.
+
+Turns out classical silicon doing matrix multiplication got to the NSA advisory first.
+
+Anthropic just updated its Usage Policy to ban using Claude to develop new ways to break widely used encryption—or even to solve the underlying mathematical problems its security relies on. The ban applies across the board, including vetted researchers in their own Cyber Verification Program, and Anthropic openly warns the filters may trigger false positives on legitimate number theory and complexity theory.
+
+Forget the crypto-market panic for a second. The structural shift here is bigger than any single elliptic-curve weakness.
+
+In the 1990s Crypto Wars, the US government tried to classify encryption code as munitions, and cryptographers defeated it by printing PGP source code in a paperback book so it counted as protected speech.
+
+In 2026, we just crossed a weirder threshold: pure mathematics is becoming a gated compute capability. You don't outlaw the theorem; you put a classifier in front of the GPU cluster that can search the proof space faster than a human.
+
+Two takeaways if you build systems or follow AI infrastructure:
+
+The threat model for PQC migration just moved from "future cryogenic hardware" to "current inference scaling." Treating post-quantum migration as a 2030s roadmap item is no longer a conservative engineering bet.
+
+When frontier math becomes dual-use and clearance-gated, open-weight models stop being just a cost-and-privacy story. They become the dividing line between public science and permissioned research.
+
+Somewhere out there, a grad student is about to get a safety refusal on a number theory problem set. · https://x.com/Luke_Shanks_Liu/status/2130502882319602077
+- 2026-12-09T01:54:38.000Z · Braess's Paradox: Why Building a Free, Zero-Delay Shortcut Can Make Everyone's Commute Slower
+
+The Cognitive Shock: In a congested network of independent, rational decision-makers, adding a free, instantaneous shortcut does not necessarily relieve gridlock—it can actually make every single traveler's commute longer. Conversely, demolishing a heavily used six-lane highway can speed up traffic across the city. Nor is this a quirk of human folly: in a purely physical network of springs and strings, cutting a taut supporting string can cause a suspended weight to rise (Transportation Science, Braess et al. 2005; American Scientist).
+Core Mechanism: When Rational Self-Interest Breaks the System
+First formulated by German mathematician Dietrich Braess in 1968 (translated into English in Transportation Science 2005), the paradox exposes a sharp mathematical wedge between user-optimized equilibrium and system-optimized efficiency.
+The 30-Second Proof: Imagine 4,000 commuters driving from Start to End across two symmetric routes. Each route combines one wide, uncongested road (always taking 45 minutes) and one narrow, congestion-sensitive road (taking $T/100$ minutes, where $T$ is the number of cars on it) (Effortless Math). Initially, drivers split evenly—2,000 on each route—and everyone arrives in $2000/100 + 45 = 65$ minutes. Now suppose the city builds a free, one-way, zero-minute shortcut connecting the two narrow roads. From any single driver's perspective, a narrow road takes at most $4000/100 = 40$ minutes even if every car in town uses it—strictly better than the 45-minute wide road. Acting completely rationally, all 4,000 drivers switch to the new "narrow → shortcut → narrow" route. Every single commute jumps from 65 minutes to $40 + 0 + 40 = 80$ minutes. Worse, no individual driver can improve by switching back (an old route would now take $40 + 45 = 85$ minutes). Everyone is trapped in an inferior Nash equilibrium.
+Real-World "Road Removal" Evidence: This is not just a chalkboard curiosity. In 1969, Stuttgart, Germany invested in a new downtown road segment, only to watch congestion worsen until authorities closed the newly built road again. On Earth Day 1990, temporarily closing Manhattan's busy 42nd Street improved surrounding traffic flow. Most dramatically, during Seoul's Cheonggyecheon restoration project (2003–2005), the city tore down a perpetually jammed six-lane elevated expressway carrying roughly 160,000 cars per day—and traffic speeds across the surrounding road network improved (UMass Amherst Lecture Notes; Wikipedia).
+Neither Navigation Apps Nor Physics Are Immune: You might assume real-time smartphone navigation would solve the problem, yet a 2020 simulation study showed that predictive routing apps simply help drivers converge more reliably to the user-optimal Nash equilibrium—meaning Braess states still robustly emerge (arXiv 2011.09456). Even more strikingly, Joel E. Cohen and Paul Horowitz demonstrated in Nature (1991) that inanimate systems obey the exact same math: in a specific arrangement of springs and strings holding up a heavy weight, snipping a tight supporting string causes the weight to move upward, and removing a branch from certain electrical circuits can increase current flow (American Scientist).
+Mental Models & Practical Takeaways
+Adding Capacity Can Trigger an Equilibrium Shift: Braess's paradox occurs strictly under decentralized, user-optimized behavior—never under centralized system optimization (UMass Amherst Encyclopedia Chapter). Whenever you add a "free fast track" inside a competitive, uncoordinated system—whether an urban road grid, an organizational approval workflow, or a shared market channel—you risk pulling every rational agent off slower parallel paths and overloading the shared bottlenecks.
+Subtraction and Marginal Pricing Beat Brute-Force Expansion: Escaping a Braess equilibrium requires one of two counterintuitive levers: strategic subtraction (removing the link that induces destructive crowding) or congestion pricing (charging tolls on bottleneck links so each agent internalizes the delay they impose on everyone else, realigning individual incentives with the global optimum) (UMass Amherst Encyclopedia Chapter).
+
+https://t.co/aCOsGepbVN · https://x.com/Luke_Shanks_Liu/status/2130481213085548849
+- 2026-12-08T17:00:14.000Z · The murder of Jiecai Liang is a tragedy, but using it to justify racism against Black people is equally wrong. Crime is crime—it should be judged strictly on the facts. Crime rates are driven by socioeconomic status and education, not race. Generalizing an isolated case to an entire group is completely unscientific. #JiecaiLiang · https://x.com/Luke_Shanks_Liu/status/2130346726892646517
+- 2026-12-08T15:53:07.000Z · #ChineseLivesMatter
+#JackyJieCaiLiang
+Heartbreaking. I thought of my grandmother, grandfather, mother and father. Chinese elders dedicate so much to their families. They work hard and rarely look after themselves.😢😢😢 https://t.co/ZOM1CnImCo · https://x.com/Luke_Shanks_Liu/status/2130329837126746463
+- 2026-12-08T15:11:56.000Z · Absolutely right https://t.co/QjAUCEgyTB · https://x.com/Luke_Shanks_Liu/status/2130319474767376441
 - 2026-12-08T12:23:33.000Z · Today’s AI silicon is still designed for stateless matrix math. AI agents break that assumption completely.
 
 Once an LLM stops being a one-shot text generator and starts acting like a CPU—running long-horizon loops, firing tool calls like syscalls, and constantly swapping context—the bottleneck shifts from raw FLOPS to state management, memory hierarchy, and interrupt latency.

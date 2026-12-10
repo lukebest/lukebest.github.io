@@ -102,9 +102,25 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-08T13:44:23Z");
-  assert.equal(status.posts.length, 41);
-  assert.equal(status.posts[0].id, "2130277097461686629");
+  assert.equal(raw.fetched_at, "2026-12-09T13:33:30Z");
+  assert.equal(status.posts.length, 50);
+  assert.equal(status.posts[0].id, "2130654418999849113");
+  assert.deepEqual(
+    status.posts.slice(0, 9).map((post) => post.id),
+    [
+      "2130654418999849113",
+      "2130562916227355078",
+      "2130547017634152681",
+      "2130506923401486550",
+      "2130502882319602077",
+      "2130481213085548849",
+      "2130346726892646517",
+      "2130329837126746463",
+      "2130319474767376441",
+    ],
+  );
+  assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
+  assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
     raw.posts.map((post) => post.text),
@@ -120,6 +136,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const brussels = status.posts.find((post) => post.id === "2129410171545985443");
   const brainArticle = status.posts.find((post) => post.id === "2129754337450889659");
   const shortNvidia = status.posts.find((post) => post.id === "2129887293427376171");
+  const quote = status.posts.find((post) => post.id === "2130319474767376441");
+  const braess = status.posts.find((post) => post.id === "2130481213085548849");
+  const correct = status.posts.find((post) => post.id === "2130506923401486550");
   assert.equal(article.text.includes("进化的“能源墙”"), true);
   assert.equal(article.text.includes("https://t.co/cF3gZmMvFT"), true);
   assert.equal(article.text.length > 280, true);
@@ -131,6 +150,11 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(brainArticle.text.includes("Your Brain’s PR Department: Why Reason Follows Action"), true);
   assert.equal(brainArticle.text.length > 280, true);
   assert.equal(shortNvidia.text, "I think everyone should seriously consider shorting Nvidia in 2027–2028.");
+  assert.equal(quote.text, "Absolutely right https://t.co/QjAUCEgyTB");
+  assert.equal(correct.text, "If something has to be called 'politically correct,' it's usually because it isn't factually correct. What is inherently right doesn't need politics to enforce it.");
+  assert.equal(braess.text.startsWith("Braess's Paradox: Why Building a Free, Zero-Delay Shortcut Can Make Everyone's Commute Slower\n\n"), true);
+  assert.equal(braess.text.endsWith("\n\nhttps://t.co/aCOsGepbVN"), true);
+  assert.equal(braess.text.length > 280, true);
   assert.equal(harness.text.includes("无所适从"), true);
   assert.equal(harness.text.length > 280, true);
   assert.equal(neon.text.includes("大概等了多久"), true);
