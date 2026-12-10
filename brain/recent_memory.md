@@ -67,8 +67,49 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-09T13:33:30Z
+- fetched_at: 2026-12-10T13:42:20Z
 - source: x_api:get_users_posts
+- 2026-12-10T13:25:39.000Z · nice angle！ https://t.co/J38QCojwKt · https://x.com/Luke_Shanks_Liu/status/2131017499949023260
+- 2026-12-10T13:19:15.000Z · The best line in any GitHub README this week belongs to tela, a bare-metal C++20/CUDA engine for MiniMax-H3 video that drops Python entirely and streams down to 3 GB VRAM:
+
+"Agents do not connect nodes with wires. They run code."
+
+That single sentence explains a bigger shift happening across the whole AI stack.
+
+For three years, open-source media generation lived inside Python node graphs built for humans dragging wires by hand. Visual node graphs are great for tinkering, and terrible for automation: slow Python cold starts, fragile virtualenvs, and giant JSON graphs no agent can cleanly diff or compose.
+
+When the primary caller switches from a human with a mouse to an agent with a shell, the winning interface flips right back to 1970s Unix: a single fast binary, predictable flags, and a clean HTTP endpoint.
+
+Watching a coding agent try to debug a 40-node ComfyUI workflow inside a broken conda environment should count as cruel and unusual punishment. · https://x.com/Luke_Shanks_Liu/status/2131015892624617963
+- 2026-12-10T07:00:31.000Z · Congress just introduced the bipartisan TRACE Act, which would require Hugging Face and GitHub to KYC-register anyone who uploads or downloads covered AI models or agents built in China.
+
+This is a textbook case of the streetlight effect in tech policy: regulators police the most legible surface, not the actual threat vector.
+
+Open weights are static files. The second a checkpoint drops, it exists on ModelScope, torrents, and a hundred private mirrors. Putting an ID check in front of git clone doesn't stop state-backed hackers—it just adds compliance friction to US startups, grad students, and CI pipelines while driving everyone else off visible platforms.
+
+Truly inspiring to imagine an APT operator staring at a "Please scan your passport to download this safetensors file" screen and deciding to take the afternoon off. · https://x.com/Luke_Shanks_Liu/status/2130920581017255944
+- 2026-12-10T01:58:20.000Z · Why Almost Every Ancient Language Invented "Blue" Last
+
+The Cognitive Shock: Nowhere in the Iliad or the Odyssey does Homer ever call anything "blue"—instead, he repeatedly describes the Aegean as the "wine-dark sea." Cross-cultural linguistics reveals that the ancient Greeks were not colorblind; rather, human languages worldwide evolve basic color terms in a remarkably uniform sequence—dark/light first, then red, then green and yellow, and blue almost always last—driven not by eye anatomy, but by information-theoretic communication efficiency and the rise of artificial dyes (Wikipedia: Wine-dark sea; PNAS, Gibson et al. 2017).
+Core Mechanism: From Homer's Puzzle to Real-Time Linguistic Perception
+In 1858, British statesman and classicist William Gladstone—later a four-time Prime Minister—systematically catalogued color references in Homer and noticed something eerie: the phrase "wine-dark sea" (oînops póntos, literally "wine-faced sea") appears 17 times across the two epics, while kyanós (which means blue in modern Greek) was used by Homer merely to mean "dark," as in the eyebrows of Zeus (Psychology Today; Wikipedia). Over the next century and a half, anthropology, information theory, and cognitive science uncovered three interlocking mechanisms behind this pattern:
+A Universal Lexical Hierarchy: In their landmark 1969 book Basic Color Terms, anthropologist Brent Berlin and linguist Paul Kay surveyed 98 languages worldwide and uncovered a rigid evolutionary order. Languages with only two basic color terms always divide the world into black/dark and white/light. A third term is invariably red; fourth and fifth are green and yellow (in either order); sixth is blue; seventh is brown, followed by purple, pink, orange, and gray (University of New Brunswick PDF; KUJHSS). Ancient Greeks had the exact same retinal cones we do; their language simply had not yet carved out a dedicated basic lexical slot for blue.
+The Information-Theoretic Driver (Foreground vs. Background): Why do warm hues always outrun blue? In 2017, MIT cognitive scientist Edward Gibson, neuroscientist Bevil Conway, and colleagues analyzed the 110 languages of the World Color Survey alongside original fieldwork with the remote Amazonian Tsimane' hunter-gatherers (PubMed, PNAS 2017). Measuring communicative efficiency via information-theoretic surprisal, they found that across all 110 languages, warm colors (reds and yellows) are consistently communicated more efficiently than cool colors (blues and greens) (MIT TedLab PDF). The reason is strikingly practical: statistical analysis of natural image databases shows that salient foreground objects humans actually need to identify and talk about—ripe fruit, blood, fire, skin, animals—are overwhelmingly warm-colored, whereas cool colors like blue belong mostly to unchanging backgrounds (sky, ocean). Tellingly, Tsimane' color-naming consistency jumped when participants described artificially colored items rather than natural ones, demonstrating that industrialization and synthetic dyes created the communicative pressure for finer color terms (PubMed, PNAS 2017).
+Language Actively Shapes Real-Time Perception: Once a language adds a boundary, does it alter how you see? In a 2007 PNAS study, MIT researchers Jonathan Winawer, Lera Boroditsky, and colleagues compared English speakers with Russian speakers—because Russian enforces an obligatory basic distinction between light blue (goluboy) and dark blue (siniy) (PNAS 2007). On a speeded color-discrimination task, Russian speakers were measurably faster at distinguishing two shades of blue when they fell across the goluboy/siniy boundary than within the same category—especially on hard, near-color pairs—while English speakers showed zero boundary advantage on the identical stimuli. Crucially, this Russian advantage vanished under a verbal dual task, yet survived a spatial dual task, proving that linguistic categories intervene online during everyday perceptual decisions (PubMed, PNAS 2007).
+Mental Models & Practical Takeaways
+Vocabulary Is Task-Driven Lossy Compression: Words are not passive labels mirroring raw reality; they are adaptive compression schemes shaped by what a culture repeatedly needs to distinguish in the foreground. Once a conceptual boundary is encoded into language, it feeds back into perception, sharpening real-time sensitivity along that exact cut.
+Conceptual Gaps Create Perceptual Blind Spots: When an unfamiliar domain—whether financial structuring, contract law, organizational dynamics, or aesthetics—looks like an undifferentiated blur, the bottleneck is rarely raw data; it is the absence of a crisp basic vocabulary. Learning the precise distinctions of a new field literally installs new perceptual boundaries in your working cognition.
+
+https://t.co/PavT9YwT79 · https://x.com/Luke_Shanks_Liu/status/2130844533739205049
+- 2026-12-10T01:07:31.000Z · Exa just raised $500M at a $7B valuation—more than tripling from $2.2B seven months ago—on a simple bet: AI agents will soon run more web queries than humans.
+
+Passing $100M ARR and 2 billion monthly requests makes one architectural shift hard to ignore: human search and agent search optimize completely different objective functions.
+
+Traditional search ranks ten blue links for human eyeballs and ad auctions. Agents don't click ads, don't care about page layout, and choke on SEO bloat. They need an index built for token density, low latency, and structured retrieval straight into a context window.
+
+At ~70x ARR, the real moat test isn't retrieval models—it's crawl economics. Once publishers lock down bot access and meter content, running an independent web index stops being an ML problem and becomes a licensing war.
+
+Still hilarious that after 25 years of SEO-optimizing the web for humans, Silicon Valley is paying $7B so AI agents don't have to scroll past a 1,500-word life story to read a single table. · https://x.com/Luke_Shanks_Liu/status/2130831743204851903
 - 2026-12-09T13:22:53.000Z · After five years of assuming every byte of an LLM has to live inside expensive HBM, model teams just rediscovered virtual memory.
 
 Look at two of this week's biggest releases:
