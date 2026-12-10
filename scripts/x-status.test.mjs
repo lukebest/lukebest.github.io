@@ -102,24 +102,26 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-09T13:33:30Z");
-  assert.equal(status.posts.length, 50);
-  assert.equal(status.posts[0].id, "2130654418999849113");
+  assert.equal(raw.fetched_at, "2026-12-10T13:42:20Z");
+  assert.equal(status.posts.length, 55);
+  assert.equal(status.posts[0].id, "2131017499949023260");
   assert.deepEqual(
     status.posts.slice(0, 9).map((post) => post.id),
     [
+      "2131017499949023260",
+      "2131015892624617963",
+      "2130920581017255944",
+      "2130844533739205049",
+      "2130831743204851903",
       "2130654418999849113",
       "2130562916227355078",
       "2130547017634152681",
       "2130506923401486550",
-      "2130502882319602077",
-      "2130481213085548849",
-      "2130346726892646517",
-      "2130329837126746463",
-      "2130319474767376441",
     ],
   );
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
+  assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
+  assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -137,6 +139,11 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const brainArticle = status.posts.find((post) => post.id === "2129754337450889659");
   const shortNvidia = status.posts.find((post) => post.id === "2129887293427376171");
   const quote = status.posts.find((post) => post.id === "2130319474767376441");
+  const nice = status.posts.find((post) => post.id === "2131017499949023260");
+  const tela = status.posts.find((post) => post.id === "2131015892624617963");
+  const trace = status.posts.find((post) => post.id === "2130920581017255944");
+  const blue = status.posts.find((post) => post.id === "2130844533739205049");
+  const exa = status.posts.find((post) => post.id === "2130831743204851903");
   const braess = status.posts.find((post) => post.id === "2130481213085548849");
   const correct = status.posts.find((post) => post.id === "2130506923401486550");
   assert.equal(article.text.includes("进化的“能源墙”"), true);
@@ -151,6 +158,18 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(brainArticle.text.length > 280, true);
   assert.equal(shortNvidia.text, "I think everyone should seriously consider shorting Nvidia in 2027–2028.");
   assert.equal(quote.text, "Absolutely right https://t.co/QjAUCEgyTB");
+  assert.equal(nice.text, "nice angle！ https://t.co/J38QCojwKt");
+  assert.equal(nice.url, "https://x.com/Luke_Shanks_Liu/status/2131017499949023260");
+  assert.equal(nice.created_at, "2026-12-10T13:25:39.000Z");
+  assert.equal(tela.text.includes("Agents do not connect nodes with wires. They run code."), true);
+  assert.equal(tela.text.length > 280, true);
+  assert.equal(trace.text.includes("TRACE Act"), true);
+  assert.equal(trace.text.length > 280, true);
+  assert.equal(blue.text.startsWith('Why Almost Every Ancient Language Invented "Blue" Last\n\n'), true);
+  assert.equal(blue.text.endsWith("\n\nhttps://t.co/PavT9YwT79"), true);
+  assert.equal(blue.text.length > 280, true);
+  assert.equal(exa.text.startsWith("Exa just raised $500M at a $7B valuation"), true);
+  assert.equal(exa.text.length > 280, true);
   assert.equal(correct.text, "If something has to be called 'politically correct,' it's usually because it isn't factually correct. What is inherently right doesn't need politics to enforce it.");
   assert.equal(braess.text.startsWith("Braess's Paradox: Why Building a Free, Zero-Delay Shortcut Can Make Everyone's Commute Slower\n\n"), true);
   assert.equal(braess.text.endsWith("\n\nhttps://t.co/aCOsGepbVN"), true);

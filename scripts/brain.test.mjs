@@ -69,9 +69,13 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /大概等了多久/);
   assert.match(text, /^- drafts: none$/m);
   assert.match(text, /^## Not written$/m);
-  assert.match(text, /fetched_at: 2026-12-09T13:33:30Z/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 50);
+  assert.match(text, /fetched_at: 2026-12-09T14:46:09\.026Z/);
+  assert.match(text, /fetched_at: 2026-12-10T13:42:20Z/);
+  assert.match(text, /nice angle！/);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 55);
   assert.doesNotMatch(text, /2130347946784981024/);
+  assert.doesNotMatch(text, /2130921102885146694/);
+  assert.doesNotMatch(text, /2130844622012522718/);
   assert.doesNotMatch(text, /handle: not documented in this repository/);
   assert.doesNotMatch(text, /snapshot_handle/);
   assert.match(text, /lukebest/);
@@ -98,13 +102,19 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /fetched_at: 2026-12-08T13:44:23Z/);
   assert.match(text, /## 2026-12-09/);
   assert.match(text, /fetched_at: 2026-12-09T13:33:30Z/);
+  assert.match(text, /## 2026-12-10/);
+  assert.match(text, /fetched_at: 2026-12-10T13:42:20Z/);
+  assert.match(text, /posts in this snapshot: 55/);
+  assert.match(text, /nice angle！/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
   assert.match(text, /does not record that line as a nationality/);
   assert.match(text, /not a confirmed identity/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 50);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 55);
   assert.doesNotMatch(text, /2130347946784981024/);
+  assert.doesNotMatch(text, /2130921102885146694/);
+  assert.doesNotMatch(text, /2130844622012522718/);
   for (const post of posts) {
     assert.equal(text.includes(post.url), true, post.id);
     assert.equal(text.includes(post.created_at), true, post.id);
@@ -198,6 +208,11 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2130346726892646517",
     "2130329837126746463",
     "2130319474767376441",
+    "2131017499949023260",
+    "2131015892624617963",
+    "2130920581017255944",
+    "2130844533739205049",
+    "2130831743204851903",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

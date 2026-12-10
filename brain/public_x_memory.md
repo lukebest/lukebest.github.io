@@ -219,6 +219,35 @@ Each claim below is only what the linked post says. This section covers only the
 9. A reaction to a quoted post. The post says "Absolutely right" while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
    - 2026-12-08T15:11:56.000Z · https://x.com/Luke_Shanks_Liu/status/2130319474767376441
 
+## 2026-12-10
+
+- fetched_at: 2026-12-10T13:42:20Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 55
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the five public posts that were not in the previous snapshot.
+
+1. A reaction to a quoted post. The post says "nice angle！" while quoting another account's public post. This file records only that line from this account, not the quoted author's views.
+   - 2026-12-10T13:25:39.000Z · https://x.com/Luke_Shanks_Liu/status/2131017499949023260
+
+2. Agents, node graphs, and a code interface. The post says the best line in any GitHub README this week belongs to tela, a bare-metal C++20/CUDA engine for MiniMax-H3 video that drops Python entirely and streams down to 3 GB VRAM: "Agents do not connect nodes with wires. They run code." It says that sentence explains a bigger shift across the AI stack. It says that for three years, open-source media generation lived inside Python node graphs built for humans dragging wires by hand; that visual node graphs are great for tinkering and terrible for automation because of slow Python cold starts, fragile virtualenvs, and giant JSON graphs no agent can cleanly diff or compose. It says that when the primary caller switches from a human with a mouse to an agent with a shell, the winning interface flips back to 1970s Unix: a single fast binary, predictable flags, and a clean HTTP endpoint. It says watching a coding agent try to debug a 40-node ComfyUI workflow inside a broken conda environment should count as cruel and unusual punishment. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-10T13:19:15.000Z · https://x.com/Luke_Shanks_Liu/status/2131015892624617963
+
+3. The TRACE Act and open-weight distribution. The post says Congress just introduced the bipartisan TRACE Act, which would require Hugging Face and GitHub to KYC-register anyone who uploads or downloads covered AI models or agents built in China. It calls this a textbook case of the streetlight effect in tech policy: regulators police the most legible surface, not the actual threat vector. It says open weights are static files, and that the second a checkpoint drops, it exists on ModelScope, torrents, and a hundred private mirrors. It says putting an ID check in front of git clone does not stop state-backed hackers; it adds compliance friction to US startups, grad students, and CI pipelines while driving everyone else off visible platforms. It closes by calling it "Truly inspiring" to imagine an APT operator staring at a "Please scan your passport to download this safetensors file" screen and deciding to take the afternoon off. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-10T07:00:31.000Z · https://x.com/Luke_Shanks_Liu/status/2130920581017255944
+
+4. Why basic color terms for blue arrive late. This is an X article. The stored post text is the article title, "Why Almost Every Ancient Language Invented "Blue" Last," followed by the article body and the article link. The article says that nowhere in the Iliad or the Odyssey does Homer call anything "blue," and that he repeatedly describes the Aegean as the "wine-dark sea." It says the ancient Greeks were not colorblind, and that human languages evolve basic color terms in a uniform sequence—dark/light, then red, then green and yellow, and blue almost always last—driven by information-theoretic communication efficiency and artificial dyes, not by eye anatomy. It cites Gladstone's 1858 catalogue (the phrase "wine-dark sea" appears 17 times; Homer's kyanós meaning "dark"), Berlin and Kay's 1969 survey of 98 languages in Basic Color Terms, Gibson, Conway, and colleagues' 2017 analysis of the World Color Survey and Tsimane' speakers (warm foreground colors communicated more efficiently than cool background colors; synthetic dyes created pressure for finer terms), and Winawer, Boroditsky, and colleagues' 2007 comparison of English and Russian speakers (a Russian goluboy/siniy boundary advantage on a speeded discrimination task, removed by a verbal dual task). It states that vocabulary is task-driven lossy compression, that a lexical boundary can feed back into real-time perception, and that an unfamiliar domain looks blurry when a crisp basic vocabulary is missing. This file records the article's public statements only. It does not treat them as a confirmed private view or as a biography.
+   - 2026-12-10T01:58:20.000Z · https://x.com/Luke_Shanks_Liu/status/2130844533739205049
+
+5. Exa, agent search, and crawl economics. The post says Exa just raised $500M at a $7B valuation, more than tripling from $2.2B seven months ago, on the bet that AI agents will soon run more web queries than humans. It says passing $100M ARR and 2 billion monthly requests makes one architectural shift hard to ignore: human search and agent search optimize different objective functions. It says traditional search ranks ten blue links for human eyeballs and ad auctions, while agents do not click ads, do not care about page layout, and choke on SEO bloat; they need an index built for token density, low latency, and structured retrieval straight into a context window. It says that at about 70x ARR the real moat test is crawl economics rather than retrieval models: once publishers lock down bot access and meter content, running an independent web index becomes a licensing war. It says it is still hilarious that after 25 years of SEO-optimizing the web for humans, Silicon Valley is paying $7B so AI agents do not have to scroll past a 1,500-word life story to read a single table. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-10T01:07:31.000Z · https://x.com/Luke_Shanks_Liu/status/2130831743204851903
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
