@@ -67,8 +67,30 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-10T13:42:20Z
+- fetched_at: 2026-12-11T13:35:00Z
 - source: x_api:get_users_posts
+- 2026-12-11T07:31:02.000Z · More agents in an autoresearch loop mostly buy wall-clock time.
+
+In a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea.
+
+If a team wins at equal compute, the solo agent probably got stuck. · https://x.com/Luke_Shanks_Liu/status/2131290646665200054
+- 2026-12-11T06:50:38.000Z · Anthropic just raised its catastrophic-risk rating for automated AI research—models helping train their own successors—from "low" to "uncertain," and delayed its next training run until January.
+
+In a new 60 Minutes excerpt, Dario Amodei took a pointed swipe at leaders from chip and traditional software backgrounds (agreeing when asked if that includes Jensen Huang and Mark Zuckerberg): "I don't think they understand the nature of these systems, that there's no one specific bug. The issue is that this is a more complex and unpredictable technology."
+
+On the engineering epistemology, he has a real point. Silicon and classical software are designed and decomposable: when something breaks, there is a root cause—a timing violation, a race condition, a bad pointer. Frontier models are grown, not written, and self-referential research loops turn emergent behavior into a feedback system you cannot unit-test away.
+
+That said, upgrading catastrophic risk to "uncertain" and responding by delaying the next training run until January is peak Silicon Valley: we're no longer sure it's safe, so let's circle back after the holidays. · https://x.com/Luke_Shanks_Liu/status/2131280480595304648
+- 2026-12-11T06:38:42.000Z · Microsoft's in-house MAI Code 2.1 just scored 53 on Artificial Analysis's Coding Agent Index (running in GitHub Copilot CLI)—tying OpenAI's GPT-6.2 Astra in Codex at around 52 cents a task on Microsoft's published promo pricing.
+
+The real signal isn't the tie. It's the delta: +14 points over MAI Code 2, which shipped at Ignite only three weeks ago.
+
+Nobody pretrains a new frontier base model in 21 days. A +14 point jump across FrontierCode, Terminal-Bench, and SWE-Atlas in three weeks is what happens when you own the entire vertical loop—GitHub, VS Code, Copilot CLI—and run tight RL post-training directly against your own agent harness.
+
+The leaderboard is quietly shifting from "who has the biggest base model" to "who controls the cleanest execution environment and trajectory data."
+
+Also, nothing strengthens your hand in an OpenAI partnership like matching their flagship coding model inside your own CLI for half a dollar a task. · https://x.com/Luke_Shanks_Liu/status/2131277477951762720
+- 2026-12-11T02:08:48.000Z · Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan—compared against an "initial" GB300 NVL72 baseline. · https://x.com/Luke_Shanks_Liu/status/2131209552934969393
 - 2026-12-10T13:25:39.000Z · nice angle！ https://t.co/J38QCojwKt · https://x.com/Luke_Shanks_Liu/status/2131017499949023260
 - 2026-12-10T13:19:15.000Z · The best line in any GitHub README this week belongs to tela, a bare-metal C++20/CUDA engine for MiniMax-H3 video that drops Python entirely and streams down to 3 GB VRAM:
 

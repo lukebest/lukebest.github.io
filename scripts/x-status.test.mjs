@@ -102,26 +102,28 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-10T13:42:20Z");
-  assert.equal(status.posts.length, 55);
-  assert.equal(status.posts[0].id, "2131017499949023260");
+  assert.equal(raw.fetched_at, "2026-12-11T13:35:00Z");
+  assert.equal(status.posts.length, 59);
+  assert.equal(status.posts[0].id, "2131290646665200054");
   assert.deepEqual(
     status.posts.slice(0, 9).map((post) => post.id),
     [
+      "2131290646665200054",
+      "2131280480595304648",
+      "2131277477951762720",
+      "2131209552934969393",
       "2131017499949023260",
       "2131015892624617963",
       "2130920581017255944",
       "2130844533739205049",
       "2130831743204851903",
-      "2130654418999849113",
-      "2130562916227355078",
-      "2130547017634152681",
-      "2130506923401486550",
     ],
   );
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
+  assert.equal(status.posts.some((post) => post.id === "2131210399651696647"), false);
+  assert.equal(status.posts.some((post) => post.id === "2131209762855682188"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -139,6 +141,10 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const brainArticle = status.posts.find((post) => post.id === "2129754337450889659");
   const shortNvidia = status.posts.find((post) => post.id === "2129887293427376171");
   const quote = status.posts.find((post) => post.id === "2130319474767376441");
+  const autoresearch = status.posts.find((post) => post.id === "2131290646665200054");
+  const catastrophic = status.posts.find((post) => post.id === "2131280480595304648");
+  const mai = status.posts.find((post) => post.id === "2131277477951762720");
+  const rubin = status.posts.find((post) => post.id === "2131209552934969393");
   const nice = status.posts.find((post) => post.id === "2131017499949023260");
   const tela = status.posts.find((post) => post.id === "2131015892624617963");
   const trace = status.posts.find((post) => post.id === "2130920581017255944");
@@ -158,6 +164,30 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(brainArticle.text.length > 280, true);
   assert.equal(shortNvidia.text, "I think everyone should seriously consider shorting Nvidia in 2027–2028.");
   assert.equal(quote.text, "Absolutely right https://t.co/QjAUCEgyTB");
+  assert.equal(
+    autoresearch.text,
+    "More agents in an autoresearch loop mostly buy wall-clock time.\n\nIn a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea.\n\nIf a team wins at equal compute, the solo agent probably got stuck.",
+  );
+  assert.equal(autoresearch.url, "https://x.com/Luke_Shanks_Liu/status/2131290646665200054");
+  assert.equal(autoresearch.created_at, "2026-12-11T07:31:02.000Z");
+  assert.equal(
+    catastrophic.text,
+    "Anthropic just raised its catastrophic-risk rating for automated AI research—models helping train their own successors—from \"low\" to \"uncertain,\" and delayed its next training run until January.\n\nIn a new 60 Minutes excerpt, Dario Amodei took a pointed swipe at leaders from chip and traditional software backgrounds (agreeing when asked if that includes Jensen Huang and Mark Zuckerberg): \"I don't think they understand the nature of these systems, that there's no one specific bug. The issue is that this is a more complex and unpredictable technology.\"\n\nOn the engineering epistemology, he has a real point. Silicon and classical software are designed and decomposable: when something breaks, there is a root cause—a timing violation, a race condition, a bad pointer. Frontier models are grown, not written, and self-referential research loops turn emergent behavior into a feedback system you cannot unit-test away.\n\nThat said, upgrading catastrophic risk to \"uncertain\" and responding by delaying the next training run until January is peak Silicon Valley: we're no longer sure it's safe, so let's circle back after the holidays.",
+  );
+  assert.equal(catastrophic.url, "https://x.com/Luke_Shanks_Liu/status/2131280480595304648");
+  assert.equal(catastrophic.created_at, "2026-12-11T06:50:38.000Z");
+  assert.equal(
+    mai.text,
+    "Microsoft's in-house MAI Code 2.1 just scored 53 on Artificial Analysis's Coding Agent Index (running in GitHub Copilot CLI)—tying OpenAI's GPT-6.2 Astra in Codex at around 52 cents a task on Microsoft's published promo pricing.\n\nThe real signal isn't the tie. It's the delta: +14 points over MAI Code 2, which shipped at Ignite only three weeks ago.\n\nNobody pretrains a new frontier base model in 21 days. A +14 point jump across FrontierCode, Terminal-Bench, and SWE-Atlas in three weeks is what happens when you own the entire vertical loop—GitHub, VS Code, Copilot CLI—and run tight RL post-training directly against your own agent harness.\n\nThe leaderboard is quietly shifting from \"who has the biggest base model\" to \"who controls the cleanest execution environment and trajectory data.\"\n\nAlso, nothing strengthens your hand in an OpenAI partnership like matching their flagship coding model inside your own CLI for half a dollar a task.",
+  );
+  assert.equal(mai.url, "https://x.com/Luke_Shanks_Liu/status/2131277477951762720");
+  assert.equal(mai.created_at, "2026-12-11T06:38:42.000Z");
+  assert.equal(
+    rubin.text,
+    "Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan—compared against an \"initial\" GB300 NVL72 baseline.",
+  );
+  assert.equal(rubin.url, "https://x.com/Luke_Shanks_Liu/status/2131209552934969393");
+  assert.equal(rubin.created_at, "2026-12-11T02:08:48.000Z");
   assert.equal(nice.text, "nice angle！ https://t.co/J38QCojwKt");
   assert.equal(nice.url, "https://x.com/Luke_Shanks_Liu/status/2131017499949023260");
   assert.equal(nice.created_at, "2026-12-10T13:25:39.000Z");
