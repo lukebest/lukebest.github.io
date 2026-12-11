@@ -248,6 +248,32 @@ Each claim below is only what the linked post says. This section covers only the
 5. Exa, agent search, and crawl economics. The post says Exa just raised $500M at a $7B valuation, more than tripling from $2.2B seven months ago, on the bet that AI agents will soon run more web queries than humans. It says passing $100M ARR and 2 billion monthly requests makes one architectural shift hard to ignore: human search and agent search optimize different objective functions. It says traditional search ranks ten blue links for human eyeballs and ad auctions, while agents do not click ads, do not care about page layout, and choke on SEO bloat; they need an index built for token density, low latency, and structured retrieval straight into a context window. It says that at about 70x ARR the real moat test is crawl economics rather than retrieval models: once publishers lock down bot access and meter content, running an independent web index becomes a licensing war. It says it is still hilarious that after 25 years of SEO-optimizing the web for humans, Silicon Valley is paying $7B so AI agents do not have to scroll past a 1,500-word life story to read a single table. This file records those public lines only. It does not treat them as a confirmed private view.
    - 2026-12-10T01:07:31.000Z · https://x.com/Luke_Shanks_Liu/status/2130831743204851903
 
+## 2026-12-11
+
+- fetched_at: 2026-12-11T13:35:00Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 59
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the four original public posts that were not in the previous snapshot.
+
+1. Autoresearch agents and compute. The post says more agents in an autoresearch loop mostly buy wall-clock time. It says that in a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea. It says that if a team wins at equal compute, the solo agent probably got stuck. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-11T07:31:02.000Z · https://x.com/Luke_Shanks_Liu/status/2131290646665200054
+
+2. Anthropic's catastrophic-risk rating for automated AI research. The post says Anthropic just raised its catastrophic-risk rating for automated AI research—models helping train their own successors—from "low" to "uncertain," and delayed its next training run until January. It says that in a new 60 Minutes excerpt, Dario Amodei took a pointed swipe at leaders from chip and traditional software backgrounds, agreeing when asked if that includes Jensen Huang and Mark Zuckerberg, and it quotes him: "I don't think they understand the nature of these systems, that there's no one specific bug. The issue is that this is a more complex and unpredictable technology." It says that on the engineering epistemology, he has a real point. Silicon and classical software are designed and decomposable: when something breaks, there is a root cause—a timing violation, a race condition, a bad pointer. Frontier models are grown, not written, and self-referential research loops turn emergent behavior into a feedback system you cannot unit-test away. It says that upgrading catastrophic risk to "uncertain" and responding by delaying the next training run until January is peak Silicon Valley: "we're no longer sure it's safe, so let's circle back after the holidays." This file records those public lines only. It does not treat them as a confirmed private view or as a biography.
+   - 2026-12-11T06:50:38.000Z · https://x.com/Luke_Shanks_Liu/status/2131280480595304648
+
+3. MAI Code 2.1 and the coding-agent index. The post says Microsoft's in-house MAI Code 2.1 just scored 53 on Artificial Analysis's Coding Agent Index, running in GitHub Copilot CLI, tying OpenAI's GPT-6.2 Astra in Codex at around 52 cents a task on Microsoft's published promo pricing. It says the real signal is not the tie; it is the delta: +14 points over MAI Code 2, which shipped at Ignite only three weeks ago. It says nobody pretrains a new frontier base model in 21 days, and that a +14 point jump across FrontierCode, Terminal-Bench, and SWE-Atlas in three weeks is what happens when you own the entire vertical loop—GitHub, VS Code, Copilot CLI—and run tight RL post-training directly against your own agent harness. It says the leaderboard is quietly shifting from "who has the biggest base model" to "who controls the cleanest execution environment and trajectory data." It also says that nothing strengthens your hand in an OpenAI partnership like matching their flagship coding model inside your own CLI for half a dollar a task. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-11T06:38:42.000Z · https://x.com/Luke_Shanks_Liu/status/2131277477951762720
+
+4. A Vera Rubin NVL72 pretraining speedup. The post says Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan, compared against an "initial" GB300 NVL72 baseline. This file records that public statement only. It does not treat it as a confirmed private view.
+   - 2026-12-11T02:08:48.000Z · https://x.com/Luke_Shanks_Liu/status/2131209552934969393
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
