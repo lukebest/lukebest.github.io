@@ -13,37 +13,37 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-10T16:48:47.156Z
+- fetched_at: 2026-12-11T18:05:09.289Z
 - ok: yes
 - reason: none
-- events_in_window: 78
+- events_in_window: 79
 - events_recorded_below: 12
 - public_repo_count: 36
 - repo_list_complete: yes
-- public_star_sum: 13
+- public_star_sum: 14
 
 ## Public events
 
+- 2026-12-11T13:44:11Z · pull_request · merged · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
+- 2026-12-11T13:42:21Z · pull_request · opened · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
+- 2026-12-11T07:27:26Z · pull_request · opened · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
 - 2026-12-10T13:50:14Z · pull_request · merged · lukebest/lukebest.github.io · #15 · https://github.com/lukebest/lukebest.github.io/pull/15
 - 2026-12-10T13:48:17Z · pull_request · opened · lukebest/lukebest.github.io · #15 · https://github.com/lukebest/lukebest.github.io/pull/15
 - 2026-12-10T02:23:53Z · pull_request · merged · lukebest/lukebest.github.io · #14 · https://github.com/lukebest/lukebest.github.io/pull/14
 - 2026-12-09T13:52:12Z · pull_request · opened · lukebest/lukebest.github.io · #14 · https://github.com/lukebest/lukebest.github.io/pull/14
+- 2026-12-09T09:00:34Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head af9bd37 · commits 1 · subject: 同步 14 条公开 X 原发帖到 Signal Core 与公开记忆 (#13) · https://github.com/lukebest/lukebest.github.io/commit/af9bd371a16e9246076798af98b647776c299345
 - 2026-12-09T09:00:32Z · pull_request · merged · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
 - 2026-12-07T13:47:38Z · pull_request · opened · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
 - 2026-12-07T11:32:39Z · pull_request · merged · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
 - 2026-12-07T10:52:59Z · pull_request · opened · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
-- 2026-12-07T02:11:44Z · pull_request · opened · lukebest/lukebest.github.io · #12 · https://github.com/lukebest/lukebest.github.io/pull/12
-- 2026-12-07T02:04:53Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head e0532cb · commits 1 · subject: 同步 2 条公开 X 原发帖到 Signal Core 与公开记忆 (#11) · https://github.com/lukebest/lukebest.github.io/commit/e0532cb4768deb4117a95c3cb72dfe890c5996cf
-- 2026-12-07T02:04:52Z · pull_request · merged · lukebest/lukebest.github.io · #11 · https://github.com/lukebest/lukebest.github.io/pull/11
-- 2026-12-06T13:45:15Z · pull_request · opened · lukebest/lukebest.github.io · #11 · https://github.com/lukebest/lukebest.github.io/pull/11
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-10T13:50:14Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-11T13:44:11Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
-- lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 5 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
+- lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
 - lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
 - lukebest/codex · pushed 2026-11-11T10:22:35Z · stars 0 · language unset · https://github.com/lukebest/codex
@@ -67,8 +67,30 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-10T13:42:20Z
+- fetched_at: 2026-12-11T13:35:00Z
 - source: x_api:get_users_posts
+- 2026-12-11T07:31:02.000Z · More agents in an autoresearch loop mostly buy wall-clock time.
+
+In a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea.
+
+If a team wins at equal compute, the solo agent probably got stuck. · https://x.com/Luke_Shanks_Liu/status/2131290646665200054
+- 2026-12-11T06:50:38.000Z · Anthropic just raised its catastrophic-risk rating for automated AI research—models helping train their own successors—from "low" to "uncertain," and delayed its next training run until January.
+
+In a new 60 Minutes excerpt, Dario Amodei took a pointed swipe at leaders from chip and traditional software backgrounds (agreeing when asked if that includes Jensen Huang and Mark Zuckerberg): "I don't think they understand the nature of these systems, that there's no one specific bug. The issue is that this is a more complex and unpredictable technology."
+
+On the engineering epistemology, he has a real point. Silicon and classical software are designed and decomposable: when something breaks, there is a root cause—a timing violation, a race condition, a bad pointer. Frontier models are grown, not written, and self-referential research loops turn emergent behavior into a feedback system you cannot unit-test away.
+
+That said, upgrading catastrophic risk to "uncertain" and responding by delaying the next training run until January is peak Silicon Valley: we're no longer sure it's safe, so let's circle back after the holidays. · https://x.com/Luke_Shanks_Liu/status/2131280480595304648
+- 2026-12-11T06:38:42.000Z · Microsoft's in-house MAI Code 2.1 just scored 53 on Artificial Analysis's Coding Agent Index (running in GitHub Copilot CLI)—tying OpenAI's GPT-6.2 Astra in Codex at around 52 cents a task on Microsoft's published promo pricing.
+
+The real signal isn't the tie. It's the delta: +14 points over MAI Code 2, which shipped at Ignite only three weeks ago.
+
+Nobody pretrains a new frontier base model in 21 days. A +14 point jump across FrontierCode, Terminal-Bench, and SWE-Atlas in three weeks is what happens when you own the entire vertical loop—GitHub, VS Code, Copilot CLI—and run tight RL post-training directly against your own agent harness.
+
+The leaderboard is quietly shifting from "who has the biggest base model" to "who controls the cleanest execution environment and trajectory data."
+
+Also, nothing strengthens your hand in an OpenAI partnership like matching their flagship coding model inside your own CLI for half a dollar a task. · https://x.com/Luke_Shanks_Liu/status/2131277477951762720
+- 2026-12-11T02:08:48.000Z · Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan—compared against an "initial" GB300 NVL72 baseline. · https://x.com/Luke_Shanks_Liu/status/2131209552934969393
 - 2026-12-10T13:25:39.000Z · nice angle！ https://t.co/J38QCojwKt · https://x.com/Luke_Shanks_Liu/status/2131017499949023260
 - 2026-12-10T13:19:15.000Z · The best line in any GitHub README this week belongs to tela, a bare-metal C++20/CUDA engine for MiniMax-H3 video that drops Python entirely and streams down to 3 GB VRAM:
 

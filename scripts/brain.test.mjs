@@ -58,6 +58,10 @@ function fetchedAtValues(section) {
   return [...section.matchAll(/^- fetched_at: (.+)$/gm)].map((match) => match[1]);
 }
 
+function statusUrls(text) {
+  return [...text.matchAll(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\/\d+/g)].map((match) => match[0]);
+}
+
 test("recent_memory is a workflow draft of public activity, not a personality file", () => {
   const text = readFileSync(new URL("../brain/recent_memory.md", import.meta.url), "utf8");
   const activity = JSON.parse(readFileSync(new URL("../public/neural-status.json", import.meta.url), "utf8"));
@@ -83,10 +87,13 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.deepEqual(fetchedAtValues(text.slice(0, xHeading)), [activity.fetched_at]);
   assert.deepEqual(fetchedAtValues(text.slice(xHeading)), [snapshot.fetched_at]);
   assert.match(text, /nice angle！/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 55);
+  assert.match(text, /More agents in an autoresearch loop mostly buy wall-clock time\./);
+  assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
+  assert.doesNotMatch(text, /2131210399651696647/);
+  assert.doesNotMatch(text, /2131209762855682188/);
   assert.doesNotMatch(text, /handle: not documented in this repository/);
   assert.doesNotMatch(text, /snapshot_handle/);
   assert.match(text, /lukebest/);
@@ -115,17 +122,24 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /fetched_at: 2026-12-09T13:33:30Z/);
   assert.match(text, /## 2026-12-10/);
   assert.match(text, /fetched_at: 2026-12-10T13:42:20Z/);
+  assert.match(text, new RegExp(`^## ${snapshot.fetched_at.slice(0, 10)}$`, "m"));
+  assert.equal(fetchedAtValues(text).includes(snapshot.fetched_at), true);
   assert.match(text, /posts in this snapshot: 55/);
+  assert.match(text, new RegExp(`^- posts in this snapshot: ${posts.length}$`, "m"));
   assert.match(text, /nice angle！/);
+  assert.match(text, /MAI Code 2\.1/);
+  assert.match(text, /Vera Rubin NVL72/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
   assert.match(text, /does not record that line as a nationality/);
   assert.match(text, /not a confirmed identity/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 55);
+  assert.deepEqual([...statusUrls(text)].sort(), posts.map((post) => post.url).sort());
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
+  assert.doesNotMatch(text, /2131210399651696647/);
+  assert.doesNotMatch(text, /2131209762855682188/);
   for (const post of posts) {
     assert.equal(text.includes(post.url), true, post.id);
     assert.equal(text.includes(post.created_at), true, post.id);
@@ -224,6 +238,10 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2130920581017255944",
     "2130844533739205049",
     "2130831743204851903",
+    "2131290646665200054",
+    "2131280480595304648",
+    "2131277477951762720",
+    "2131209552934969393",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {
