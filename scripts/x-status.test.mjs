@@ -3,6 +3,14 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { emptyXStatus, normalizeXStatus, xSummary } from "./x-status.mjs";
 
+const STRADIVARIUS_TEXT = "The Stradivarius Myth: Why World-Class Soloists and Concert Hall Audiences Prefer Modern Violins in \n\nThe Cognitive Shock: For nearly three centuries, classical music has treated 17th- and 18th-century Italian violins by Antonio Stradivari and Giuseppe Guarneri as acoustic miracles—fetching tens of millions of dollars on the belief that their \"lost secret\" produces unmatched tone and concert-hall projection. Yet a trilogy of rigorous double-blind studies published in PNAS by acoustician Claudia Fritz and violinmaker Joseph Curtin proved that neither world-class soloists nor concert-hall audiences can tell Old Italian violins from modern ones better than a coin flip—and both groups systematically prefer new violins for tone and projection (PNAS 2012; PNAS 2014; PNAS 2017).\nCore Mechanism: Three Escalating Blind Tests That Dismantled a 300-Year Consensus\nRather than relying on a single controversial trial, Fritz and Curtin spent six years systematically closing every escape hatch offered by traditionalists:\nRound 1 — Indianapolis (2012): Twenty-one experienced violinists played three Old Italian violins (two Stradivari, one Guarneri del Gesù) and three modern violins under double-blind conditions. Players generally preferred the new instruments, and the single most frequently rejected violin was a ~1700 Stradivarius. Tellingly, after picking a brand-new violin as his favorite to take home, one eventual competition laureate smiled and remarked, \"I hope it's an [old] Italian\" (PNAS 2012).\nRound 2 — Paris Soloists (2014): Critics argued the first test took place in a hotel room with players who weren't top soloists. So the team recruited 10 world-class soloists to test 6 Old Italian violins against 6 new violins across both a rehearsal room and a concert hall. The result held: 6 of the 10 soloists chose a new violin as their #1 favorite (one new instrument, N5, won four soloists' top vote), and when asked to guess each instrument's age, the soloists performed no better than chance (PNAS 2014; PNAS 2017).\nRound 3 — Concert Hall Projection in Paris & New York (2017): Defenders retreated to one final piece of folklore: that Stradivarius violins sound quiet under the player's ear, yet somehow bloom and project farther across a large hall over an orchestra. Fritz and Curtin tested 3 Stradivari against 3 new violins before 55 listeners in Paris (both solo and with full orchestra) and 82 listeners in New York. The verdict was unambiguous: listeners consistently judged new violins to project better than Stradivarius violins and preferred them overall ($p < 10^{-6}$ in New York). Even the \"quiet under the ear = projects better\" maxim flipped: the single best-projecting violin (new violin N5) was also rated the loudest under the ear. And when listeners tried to guess whether each violin was old or new, only 122 of 273 guesses (44.7%) were right—slightly worse than a coin toss (PNAS 2017; PNAS 2017 PDF).\nMental Models & Practical Takeaways\nSeparate Objective Performance from Provenance Premium: Great musicians aren't being dishonest; in unblinded settings, prestige, history, and multi-million-dollar price tags actively reshape sensory perception—just as they do with fine wine, luxury goods, and institutional credentials. What makes a Stradivarius genuinely irreplaceable is not unrepeatable physics, but its historical rarity, cultural status, and collectible asset value.\nAudit \"Unquestioned Consensus\" with Blind Baselines: Centuries of expert agreement can survive intact through circular attribution—blaming flaws on the player when holding a legend, and blaming the instrument when holding a newcomer. In any field where taste, prestige, and craftsmanship intertwine, asking \"Would this still win if we stripped off the label?\" is the sharpest defense against paying a 100× markup for a story.\n\nhttps://t.co/AYuM31dgza";
+
+const CLAUDE_CODE_TEXT = "An X post accusing Claude Code of \"spying on ~/Downloads and shutting itself down\" over Kindle DRM tools just passed 800K views and hit the front page of Hacker News.\n\nRead the actual screenshot before panicking. The session was launched directly in the home directory (~) with auto mode on, and Claude didn't shut itself down—it declined the KFX conversion step and kept helping set up Calibre.\n\nStill, the real takeaway isn't \"user error.\" Auto mode approves read-only shell commands automatically, and Claude Code allows reads outside your working directory by default unless you opt into blockReadsOutsideWorkingDirectories.\n\nTreat any local coding agent like untrusted third-party code: run it inside a container, a VM, or a dedicated unprivileged OS user. Kernel permissions don't hallucinate, don't moralize, and don't care what's in your Downloads folder.\n\nIf your local agent's filesystem boundary is an opt-in JSON config flag instead of an OS sandbox, you don't have a sandbox—you have a suggestion.";
+
+const INFIRE_TEXT = "Cloudflare just open-sourced Infire (Apache 2.0), its in-house Rust LLM inference engine with RDMA disaggregated prefill. In their own benchmarks, it hit up to 44% faster prefill than SGLang on Kimi K2.7 Code.\n\u200bAnd yet Cloudflare isn't using it for new model deployments—they openly admit Infire is already \"a generation behind\" on newer models and serving features, and are going back to building on SGLang and vLLM.\n\u200bThere's a sharp infrastructure law buried in that honesty.\n\u200bIn traditional infra (HTTP proxies, databases, BGP routers), the underlying protocol barely moves for a decade, so rewriting the engine in Rust compounds forever. In LLM serving, attention variants, quantization formats, and decoding schemes mutate every 60 days. A custom engine isn't competing against SGLang's current kernels—it's competing against the velocity of a thousand open-source contributors landing Day-0 support for every new architecture.\n\u200bIn classic systems engineering, rewriting it in Rust buys you a 10-year moat. In AI inference, rewriting it in Rust buys you 44% faster prefill on last quarter's model and a full-time job chasing every new attention paper.";
+
+const DEEPSEEK_IPO_TEXT = "#DeepSeekIPO\nReuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027.\n\u200bLook at the six-month trajectory: 52.6B USD in June -> 90B USD in October (after a 15B USD round backed by Tencent and CATL) -> nearly tripling again toward 250B USD.";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -102,21 +110,21 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-11T13:35:00Z");
-  assert.equal(status.posts.length, 59);
-  assert.equal(status.posts[0].id, "2131290646665200054");
+  assert.equal(raw.fetched_at, "2026-12-12T13:36:00Z");
+  assert.equal(status.posts.length, 63);
+  assert.equal(status.posts[0].id, "2131710554351788542");
   assert.deepEqual(
     status.posts.slice(0, 9).map((post) => post.id),
     [
+      "2131710554351788542",
+      "2131709227756605866",
+      "2131668929668166121",
+      "2131647279442559392",
       "2131290646665200054",
       "2131280480595304648",
       "2131277477951762720",
       "2131209552934969393",
       "2131017499949023260",
-      "2131015892624617963",
-      "2130920581017255944",
-      "2130844533739205049",
-      "2130831743204851903",
     ],
   );
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
@@ -141,6 +149,10 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const brainArticle = status.posts.find((post) => post.id === "2129754337450889659");
   const shortNvidia = status.posts.find((post) => post.id === "2129887293427376171");
   const quote = status.posts.find((post) => post.id === "2130319474767376441");
+  const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
+  const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
+  const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const deepseekIpo = status.posts.find((post) => post.id === "2131647279442559392");
   const autoresearch = status.posts.find((post) => post.id === "2131290646665200054");
   const catastrophic = status.posts.find((post) => post.id === "2131280480595304648");
   const mai = status.posts.find((post) => post.id === "2131277477951762720");
@@ -188,6 +200,22 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   );
   assert.equal(rubin.url, "https://x.com/Luke_Shanks_Liu/status/2131209552934969393");
   assert.equal(rubin.created_at, "2026-12-11T02:08:48.000Z");
+  assert.equal(stradivarius.text, STRADIVARIUS_TEXT);
+  assert.equal(stradivarius.url, "https://x.com/Luke_Shanks_Liu/status/2131710554351788542");
+  assert.equal(stradivarius.created_at, "2026-12-12T11:19:36.000Z");
+  assert.equal((stradivarius.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(claudeCode.text, CLAUDE_CODE_TEXT);
+  assert.equal(claudeCode.url, "https://x.com/Luke_Shanks_Liu/status/2131709227756605866");
+  assert.equal(claudeCode.created_at, "2026-12-12T11:14:19.000Z");
+  assert.equal((claudeCode.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(infire.text, INFIRE_TEXT);
+  assert.equal(infire.url, "https://x.com/Luke_Shanks_Liu/status/2131668929668166121");
+  assert.equal(infire.created_at, "2026-12-12T08:34:11.000Z");
+  assert.equal((infire.text.match(/\u200b/g) || []).length, 4);
+  assert.equal(deepseekIpo.text, DEEPSEEK_IPO_TEXT);
+  assert.equal(deepseekIpo.url, "https://x.com/Luke_Shanks_Liu/status/2131647279442559392");
+  assert.equal(deepseekIpo.created_at, "2026-12-12T07:08:10.000Z");
+  assert.equal((deepseekIpo.text.match(/\u200b/g) || []).length, 1);
   assert.equal(nice.text, "nice angle！ https://t.co/J38QCojwKt");
   assert.equal(nice.url, "https://x.com/Luke_Shanks_Liu/status/2131017499949023260");
   assert.equal(nice.created_at, "2026-12-10T13:25:39.000Z");

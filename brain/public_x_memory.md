@@ -274,6 +274,32 @@ Each claim below is only what the linked post says. This section covers only the
 4. A Vera Rubin NVL72 pretraining speedup. The post says Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan, compared against an "initial" GB300 NVL72 baseline. This file records that public statement only. It does not treat it as a confirmed private view.
    - 2026-12-11T02:08:48.000Z · https://x.com/Luke_Shanks_Liu/status/2131209552934969393
 
+## 2026-12-12
+
+- fetched_at: 2026-12-12T13:36:00Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 63
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the four original public posts that were not in the previous snapshot.
+
+1. The Stradivarius myth and blind listening tests. This is an X article. The stored post text is the article title, "The Stradivarius Myth: Why World-Class Soloists and Concert Hall Audiences Prefer Modern Violins in ", followed by the article body and the article link. The article says classical music has treated 17th- and 18th-century Italian violins by Antonio Stradivari and Giuseppe Guarneri as acoustic miracles, and that a trilogy of double-blind studies published in PNAS by Claudia Fritz and Joseph Curtin found that neither world-class soloists nor concert-hall audiences could tell Old Italian violins from modern ones better than a coin flip, and that both groups systematically preferred new violins for tone and projection. It summarizes three rounds: Indianapolis in 2012, Paris soloists in 2014, and concert-hall projection tests in Paris and New York in 2017. It says listeners consistently judged new violins to project better than Stradivarius violins, and that only 122 of 273 guesses (44.7%) correctly identified old versus new. It says what makes a Stradivarius irreplaceable is historical rarity, cultural status, and collectible asset value, not unrepeatable physics, and it recommends auditing an unquestioned consensus with blind baselines. This file records the article's public statements only. It does not treat them as a confirmed private view or as a biography.
+   - 2026-12-12T11:19:36.000Z · https://x.com/Luke_Shanks_Liu/status/2131710554351788542
+
+2. Claude Code, local filesystem access, and sandboxing. The post says an X post accusing Claude Code of "spying on ~/Downloads and shutting itself down" over Kindle DRM tools passed 800K views and hit the front page of Hacker News. It says the session was launched directly in the home directory (~) with auto mode on, and that Claude did not shut itself down; it declined the KFX conversion step and kept helping set up Calibre. It says the real takeaway is not "user error": auto mode approves read-only shell commands automatically, and Claude Code allows reads outside the working directory by default unless blockReadsOutsideWorkingDirectories is opted into. It says to treat any local coding agent like untrusted third-party code and run it inside a container, a VM, or a dedicated unprivileged OS user. It says that if a local agent's filesystem boundary is an opt-in JSON config flag instead of an OS sandbox, "you don't have a sandbox—you have a suggestion." This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-12T11:14:19.000Z · https://x.com/Luke_Shanks_Liu/status/2131709227756605866
+
+3. Cloudflare Infire and custom inference engines. The post says Cloudflare open-sourced Infire (Apache 2.0), its in-house Rust LLM inference engine with RDMA disaggregated prefill, and that in Cloudflare's own benchmarks it hit up to 44% faster prefill than SGLang on Kimi K2.7 Code. It says Cloudflare is not using Infire for new model deployments, openly admits Infire is already "a generation behind" on newer models and serving features, and is going back to building on SGLang and vLLM. It says that in traditional infrastructure the underlying protocol barely moves for a decade, so rewriting an engine in Rust compounds, while in LLM serving attention variants, quantization formats, and decoding schemes mutate every 60 days. It says a custom engine competes against the velocity of open-source contributors landing Day-0 support, and that rewriting it in Rust buys "44% faster prefill on last quarter's model and a full-time job chasing every new attention paper." This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-12T08:34:11.000Z · https://x.com/Luke_Shanks_Liu/status/2131668929668166121
+
+4. A reported DeepSeek IPO valuation. The post is tagged #DeepSeekIPO. It says Reuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027. It describes a six-month trajectory: 52.6B USD in June, then 90B USD in October after a 15B USD round backed by Tencent and CATL, then nearly tripling again toward 250B USD. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-12T07:08:10.000Z · https://x.com/Luke_Shanks_Liu/status/2131647279442559392
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
