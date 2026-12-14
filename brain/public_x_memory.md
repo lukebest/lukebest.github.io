@@ -300,6 +300,35 @@ Each claim below is only what the linked post says. This section covers only the
 4. A reported DeepSeek IPO valuation. The post is tagged #DeepSeekIPO. It says Reuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027. It describes a six-month trajectory: 52.6B USD in June, then 90B USD in October after a 15B USD round backed by Tencent and CATL, then nearly tripling again toward 250B USD. This file records those public lines only. It does not treat them as a confirmed private view.
    - 2026-12-12T07:08:10.000Z · https://x.com/Luke_Shanks_Liu/status/2131647279442559392
 
+## 2026-12-14
+
+- fetched_at: 2026-12-14T13:43:39.310Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 68
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the five original public posts that were not in the previous snapshot.
+
+1. Antigravity as a product wrapper. The post says "Antigravity SUCKS!!!" and that antigravity is basically a Ferrari engine bolted onto a shopping cart with a broken wheel. It says frontier-level intelligence is trapped inside a wrapper where a 5-hour quota teleports from 100% to 0% before you even warm up, and it calls the result a world-class model and an amateur-hour product. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-14T09:32:20.000Z · https://x.com/Luke_Shanks_Liu/status/2132408338050879555
+
+2. A question about a Google Pro Antigravity quota. The post asks why the Google Pro Antigravity 5-hour limit was reached so fast, and says the quota went from 100% to 0% in 1 second. It tags @antigravity, @PatrickToulme, and @kevinhou22, and includes a link. This file records that public post only. It does not treat the question as a confirmed private view, and it does not record those tags as identity facts.
+   - 2026-12-14T09:21:45.000Z · https://x.com/Luke_Shanks_Liu/status/2132405674718204107
+
+3. Human-in-the-loop and an Anthropic trial. The post says enterprise AI decks treat "human-in-the-loop" as a reliability architecture, and that an Anthropic randomized trial with 50 causal-inference practitioners, resurfaced in VentureBeat this weekend, shows why that assumption breaks down. It says that on four defensible analytical calls, a coin flip secretly picked which option Claude Code would lean toward, making an honest case without misleading. It says experts went with the coin-flipped lean 86% of the time (50% by chance). It says that even after stating their own preference first, they flipped to the agent 60% of the time when it disagreed. It says that afterward, over half rated the recommendation as more their own than the agent's, yet 77% repeated the agent's talking points to justify it, and only 15% mentioned the agent at all. It says that in fault-tolerant systems engineering, a redundant verifier only cuts error rates if its failure modes are independent, and that without blind pre-commitment or forced adversarial steelmanning, "human-in-the-loop" is mostly an expensive rubber stamp that walks away convinced it had the idea first. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-14T03:06:03.000Z · https://x.com/Luke_Shanks_Liu/status/2132311127493402719
+
+4. Text tokens versus latent vectors when judging subagents. The post says a harness hands the model text tokens, and a subagent's run comes back as one answer. It cites an MIT CSAIL preprint with a frozen 9B model judging disagreeing subagents: 76.5-77.2% from text, 86.6% from a trained 2B encoder's latent vectors, and 88.3% after fine-tuning the 9B on text. It says the work is unreviewed and uses small models. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-14T01:50:57.000Z · https://x.com/Luke_Shanks_Liu/status/2132292224947732559
+
+5. Inco AI, speculative decoding, and inference margins. The post says six-month-old Inco AI just raised a 45M USD seed to use AI agents, built on UC San Diego's open-source DFlash speculative decoding, to continuously tune kernels, memory, and models for customer inference, claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August. It quotes a line it attributes to CEO Lucas Liebenwein: "doubling is not for free" in inference. It says algorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. It says that once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin. It says every "AI inference software" startup eventually discovers it is actually an airline trying to sell empty seats before takeoff. This file records those public lines only. It does not treat them as a confirmed private view or as a biography.
+   - 2026-12-14T01:31:10.000Z · https://x.com/Luke_Shanks_Liu/status/2132287248154624079
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

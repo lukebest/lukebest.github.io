@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-11T18:05:09.289Z
+- fetched_at: 2026-12-13T15:56:28.150Z
 - ok: yes
 - reason: none
-- events_in_window: 79
+- events_in_window: 77
 - events_recorded_below: 12
 - public_repo_count: 36
 - repo_list_complete: yes
@@ -24,6 +24,8 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-13T03:27:54Z · issue · opened · omacom/omarchy-plugin-marketplace · #18137 · title: [Verify]: Omarsync 2.1.0 · https://github.com/omacom/omarchy-plugin-marketplace/issues/18137
+- 2026-12-12T13:42:04Z · pull_request · opened · lukebest/lukebest.github.io · #18 · https://github.com/lukebest/lukebest.github.io/pull/18
 - 2026-12-11T13:44:11Z · pull_request · merged · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
 - 2026-12-11T13:42:21Z · pull_request · opened · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
 - 2026-12-11T07:27:26Z · pull_request · opened · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
@@ -34,19 +36,17 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-09T09:00:34Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head af9bd37 · commits 1 · subject: 同步 14 条公开 X 原发帖到 Signal Core 与公开记忆 (#13) · https://github.com/lukebest/lukebest.github.io/commit/af9bd371a16e9246076798af98b647776c299345
 - 2026-12-09T09:00:32Z · pull_request · merged · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
 - 2026-12-07T13:47:38Z · pull_request · opened · lukebest/lukebest.github.io · #13 · https://github.com/lukebest/lukebest.github.io/pull/13
-- 2026-12-07T11:32:39Z · pull_request · merged · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
-- 2026-12-07T10:52:59Z · pull_request · opened · lukebest/Vibe-UB-Switch · #369 · https://github.com/lukebest/Vibe-UB-Switch/pull/369
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-11T13:44:11Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/omarsync · pushed 2026-12-13T03:27:33Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
+- lukebest/lukebest.github.io · pushed 2026-12-12T16:52:11Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
 - lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
-- lukebest/codex · pushed 2026-11-11T10:22:35Z · stars 0 · language unset · https://github.com/lukebest/codex
 
 ## Stars given
 
@@ -67,8 +67,31 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-12T13:36:00Z
+- fetched_at: 2026-12-14T13:43:39.310Z
 - source: x_api:get_users_posts
+- 2026-12-14T09:32:20.000Z · Antigravity SUCKS!!!  antigravity is basically a Ferrari engine bolted onto a shopping cart with a broken wheel.
+
+Frontier-level intelligence, trapped inside a wrapper where your 5-hour quota teleports from 100% to 0% before you even warm up.
+
+World-class model. Amateur-hour product. · https://x.com/Luke_Shanks_Liu/status/2132408338050879555
+- 2026-12-14T09:21:45.000Z · Why google pro antigravity 5 hours limit reached soooooo fast ? 100 % -> 0%  just 1 second. @antigravity @PatrickToulme @kevinhou22 https://t.co/81FRKVTMS0 · https://x.com/Luke_Shanks_Liu/status/2132405674718204107
+- 2026-12-14T03:06:03.000Z · Enterprise AI decks treat "human-in-the-loop" as a reliability architecture. Anthropic's randomized trial with 50 causal-inference practitioners (resurfaced in VentureBeat this weekend) shows why that assumption breaks down.
+
+On four defensible analytical calls, a coin flip secretly picked which option Claude Code would lean toward—making an honest case without misleading. Experts went with the coin-flipped lean 86% of the time (50% by chance). Even after stating their own preference first, they flipped to the agent 60% of the time when it disagreed. Afterward, over half rated the recommendation as more their own than the agent's—yet 77% repeated the agent's talking points to justify it, and only 15% mentioned the agent at all.
+
+In fault-tolerant systems engineering, a redundant verifier only cuts error rates if its failure modes are independent. Without blind pre-commitment or forced adversarial steelmanning, "human-in-the-loop" is mostly an expensive rubber stamp that walks away convinced it had the idea first. · https://x.com/Luke_Shanks_Liu/status/2132311127493402719
+- 2026-12-14T01:50:57.000Z · A harness hands the model text tokens. A subagent's run comes back as one answer.
+
+MIT CSAIL preprint, frozen 9B judging disagreeing subagents: 76.5-77.2% from text, 86.6% from a trained 2B encoder's latent vectors. Fine-tuning the 9B on text: 88.3%.
+
+Unreviewed, small models. · https://x.com/Luke_Shanks_Liu/status/2132292224947732559
+- 2026-12-14T01:31:10.000Z · Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.
+
+The most candid line in the coverage came from CEO Lucas Liebenwein himself: "doubling is not for free" in inference.
+
+Algorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.
+
+Every "AI inference software" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff. · https://x.com/Luke_Shanks_Liu/status/2132287248154624079
 - 2026-12-12T11:19:36.000Z · The Stradivarius Myth: Why World-Class Soloists and Concert Hall Audiences Prefer Modern Violins in 
 
 The Cognitive Shock: For nearly three centuries, classical music has treated 17th- and 18th-century Italian violins by Antonio Stradivari and Giuseppe Guarneri as acoustic miracles—fetching tens of millions of dollars on the belief that their "lost secret" produces unmatched tone and concert-hall projection. Yet a trilogy of rigorous double-blind studies published in PNAS by acoustician Claudia Fritz and violinmaker Joseph Curtin proved that neither world-class soloists nor concert-hall audiences can tell Old Italian violins from modern ones better than a coin flip—and both groups systematically prefer new violins for tone and projection (PNAS 2012; PNAS 2014; PNAS 2017).

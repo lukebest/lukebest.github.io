@@ -11,6 +11,16 @@ const INFIRE_TEXT = "Cloudflare just open-sourced Infire (Apache 2.0), its in-ho
 
 const DEEPSEEK_IPO_TEXT = "#DeepSeekIPO\nReuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027.\n\u200bLook at the six-month trajectory: 52.6B USD in June -> 90B USD in October (after a 15B USD round backed by Tencent and CATL) -> nearly tripling again toward 250B USD.";
 
+const ANTIGRAVITY_SUCKS_TEXT = "Antigravity SUCKS!!!  antigravity is basically a Ferrari engine bolted onto a shopping cart with a broken wheel.\n\nFrontier-level intelligence, trapped inside a wrapper where your 5-hour quota teleports from 100% to 0% before you even warm up.\n\nWorld-class model. Amateur-hour product.";
+
+const ANTIGRAVITY_QUOTA_TEXT = "Why google pro antigravity 5 hours limit reached soooooo fast ? 100 % -> 0%  just 1 second. @antigravity @PatrickToulme @kevinhou22 https://t.co/81FRKVTMS0";
+
+const HITL_TEXT = "Enterprise AI decks treat \"human-in-the-loop\" as a reliability architecture. Anthropic's randomized trial with 50 causal-inference practitioners (resurfaced in VentureBeat this weekend) shows why that assumption breaks down.\n\nOn four defensible analytical calls, a coin flip secretly picked which option Claude Code would lean toward—making an honest case without misleading. Experts went with the coin-flipped lean 86% of the time (50% by chance). Even after stating their own preference first, they flipped to the agent 60% of the time when it disagreed. Afterward, over half rated the recommendation as more their own than the agent's—yet 77% repeated the agent's talking points to justify it, and only 15% mentioned the agent at all.\n\nIn fault-tolerant systems engineering, a redundant verifier only cuts error rates if its failure modes are independent. Without blind pre-commitment or forced adversarial steelmanning, \"human-in-the-loop\" is mostly an expensive rubber stamp that walks away convinced it had the idea first.";
+
+const LATENT_TEXT = "A harness hands the model text tokens. A subagent's run comes back as one answer.\n\nMIT CSAIL preprint, frozen 9B judging disagreeing subagents: 76.5-77.2% from text, 86.6% from a trained 2B encoder's latent vectors. Fine-tuning the 9B on text: 88.3%.\n\nUnreviewed, small models.";
+
+const INCO_TEXT = "Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.\n\nThe most candid line in the coverage came from CEO Lucas Liebenwein himself: \"doubling is not for free\" in inference.\n\nAlgorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.\n\nEvery \"AI inference software\" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff.";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -110,28 +120,32 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-12T13:36:00Z");
-  assert.equal(status.posts.length, 63);
-  assert.equal(status.posts[0].id, "2131710554351788542");
+  assert.equal(raw.fetched_at, "2026-12-14T13:43:39.310Z");
+  assert.equal(status.posts.length, 68);
+  assert.equal(status.posts[0].id, "2132408338050879555");
   assert.deepEqual(
     status.posts.slice(0, 9).map((post) => post.id),
     [
+      "2132408338050879555",
+      "2132405674718204107",
+      "2132311127493402719",
+      "2132292224947732559",
+      "2132287248154624079",
       "2131710554351788542",
       "2131709227756605866",
       "2131668929668166121",
       "2131647279442559392",
-      "2131290646665200054",
-      "2131280480595304648",
-      "2131277477951762720",
-      "2131209552934969393",
-      "2131017499949023260",
     ],
   );
+  assert.equal(status.posts[9].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
   assert.equal(status.posts.some((post) => post.id === "2131210399651696647"), false);
   assert.equal(status.posts.some((post) => post.id === "2131209762855682188"), false);
+  assert.equal(status.posts.some((post) => post.id === "2132406868266176727"), false);
+  assert.equal(status.posts.some((post) => post.id === "2132405913990697038"), false);
+  assert.equal(status.posts.some((post) => post.id === "2132292350374220084"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -152,6 +166,11 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const antigravitySucks = status.posts.find((post) => post.id === "2132408338050879555");
+  const antigravityQuota = status.posts.find((post) => post.id === "2132405674718204107");
+  const hitl = status.posts.find((post) => post.id === "2132311127493402719");
+  const latent = status.posts.find((post) => post.id === "2132292224947732559");
+  const inco = status.posts.find((post) => post.id === "2132287248154624079");
   const deepseekIpo = status.posts.find((post) => post.id === "2131647279442559392");
   const autoresearch = status.posts.find((post) => post.id === "2131290646665200054");
   const catastrophic = status.posts.find((post) => post.id === "2131280480595304648");
@@ -216,6 +235,26 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(deepseekIpo.url, "https://x.com/Luke_Shanks_Liu/status/2131647279442559392");
   assert.equal(deepseekIpo.created_at, "2026-12-12T07:08:10.000Z");
   assert.equal((deepseekIpo.text.match(/\u200b/g) || []).length, 1);
+  assert.equal(antigravitySucks.text, ANTIGRAVITY_SUCKS_TEXT);
+  assert.equal(antigravitySucks.url, "https://x.com/Luke_Shanks_Liu/status/2132408338050879555");
+  assert.equal(antigravitySucks.created_at, "2026-12-14T09:32:20.000Z");
+  assert.equal((antigravitySucks.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(antigravityQuota.text, ANTIGRAVITY_QUOTA_TEXT);
+  assert.equal(antigravityQuota.url, "https://x.com/Luke_Shanks_Liu/status/2132405674718204107");
+  assert.equal(antigravityQuota.created_at, "2026-12-14T09:21:45.000Z");
+  assert.equal((antigravityQuota.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(hitl.text, HITL_TEXT);
+  assert.equal(hitl.url, "https://x.com/Luke_Shanks_Liu/status/2132311127493402719");
+  assert.equal(hitl.created_at, "2026-12-14T03:06:03.000Z");
+  assert.equal((hitl.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(latent.text, LATENT_TEXT);
+  assert.equal(latent.url, "https://x.com/Luke_Shanks_Liu/status/2132292224947732559");
+  assert.equal(latent.created_at, "2026-12-14T01:50:57.000Z");
+  assert.equal((latent.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(inco.text, INCO_TEXT);
+  assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
+  assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
+  assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
   assert.equal(nice.text, "nice angle！ https://t.co/J38QCojwKt");
   assert.equal(nice.url, "https://x.com/Luke_Shanks_Liu/status/2131017499949023260");
   assert.equal(nice.created_at, "2026-12-10T13:25:39.000Z");
