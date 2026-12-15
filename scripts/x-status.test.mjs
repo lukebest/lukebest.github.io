@@ -21,6 +21,14 @@ const LATENT_TEXT = "A harness hands the model text tokens. A subagent's run com
 
 const INCO_TEXT = "Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.\n\nThe most candid line in the coverage came from CEO Lucas Liebenwein himself: \"doubling is not for free\" in inference.\n\nAlgorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.\n\nEvery \"AI inference software\" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff.";
 
+const CARBON_SLM_TEXT = "You're basically a locally hosted, carbon-based SLM: tiny context window, low params, sparse attention, opaque CoT, overfitted outputs, brutal latency, frequent hallucinations, and refuses to use web search.";
+
+const SFU_TEXT = "Everyone tracks peak FP8 and FP4 matrix FLOPS. Almost nobody looks at the SFU sitting next to it.\n\nFrom Hopper to Blackwell, per-SM BF16 MMA doubled from 4,096 to 8,192 ops/clk, while MUFU.EX2 (the unit executing Softmax exp2) stayed flat at 16 ops/clk. That pushed the per-SM MMA-to-SFU gap from 256x on H100 BF16 to 512x on B200 BF16, 1,024x on FP8, and 2,048x on NVFP4. Even in BF16 forward attention, Softmax exponentials already tie both QK^T and PV matmuls combined. Drop to FP4 and your Tensor Cores spend their shift waiting on exp2.\nThe fixes show how tight the silicon budget actually is. On B300, NVIDIA cut 96% of FP64 compute (296 down to 10 TFLOPS) just to double SFU throughput. On the software side, FlashAttention-4 borrows idle FP32 FMA units to emulate exp2 via polynomials and skips roughly 90% of rescaling passes.\n\nAfter mapping the academic and industry non-linear acceleration space across accuracy, PPA, and flexibility, the Pareto frontier is blunt: hardwired approximate circuits and math rewrites (SOLE, ConSmax) win PPA by 3-14x until someone ships a new activation next quarter, while pure GPU scheduling runs straight into the physical SFU wall. The real sweet spot is heterogeneous or in-situ non-linear engines coupled right beside the matrix array.\n\nTurns out Amdahl's Law doesn't care how low you quantize your matmuls.";
+
+const JEPA_TEXT = "If JEPA solved, the story of HBM and DDR will be end.";
+
+const NAMING_TEXT = "Deepseek need a Naming Engineer. https://t.co/fbviCYcGjd";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -120,24 +128,20 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-14T13:43:39.310Z");
-  assert.equal(status.posts.length, 68);
-  assert.equal(status.posts[0].id, "2132408338050879555");
+  assert.equal(raw.fetched_at, "2026-12-15T13:39:13.213Z");
+  assert.equal(status.posts.length, 72);
+  assert.equal(status.posts[0].id, "2132673806556946505");
   assert.deepEqual(
-    status.posts.slice(0, 9).map((post) => post.id),
+    status.posts.slice(0, 4).map((post) => post.id),
     [
-      "2132408338050879555",
-      "2132405674718204107",
-      "2132311127493402719",
-      "2132292224947732559",
-      "2132287248154624079",
-      "2131710554351788542",
-      "2131709227756605866",
-      "2131668929668166121",
-      "2131647279442559392",
+      "2132673806556946505",
+      "2132665373246021774",
+      "2132505838489366703",
+      "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[9].id, "2131290646665200054");
+  assert.equal(status.posts[4].id, "2132408338050879555");
+  assert.equal(status.posts[13].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -166,6 +170,10 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const carbonSlm = status.posts.find((post) => post.id === "2132673806556946505");
+  const sfu = status.posts.find((post) => post.id === "2132665373246021774");
+  const jepa = status.posts.find((post) => post.id === "2132505838489366703");
+  const naming = status.posts.find((post) => post.id === "2132481383159189565");
   const antigravitySucks = status.posts.find((post) => post.id === "2132408338050879555");
   const antigravityQuota = status.posts.find((post) => post.id === "2132405674718204107");
   const hitl = status.posts.find((post) => post.id === "2132311127493402719");
@@ -255,6 +263,25 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(carbonSlm.text, CARBON_SLM_TEXT);
+  assert.equal(carbonSlm.url, "https://x.com/Luke_Shanks_Liu/status/2132673806556946505");
+  assert.equal(carbonSlm.created_at, "2026-12-15T03:07:13.000Z");
+  assert.equal((carbonSlm.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(sfu.text, SFU_TEXT);
+  assert.equal(sfu.url, "https://x.com/Luke_Shanks_Liu/status/2132665373246021774");
+  assert.equal(sfu.created_at, "2026-12-15T02:33:42.000Z");
+  assert.equal((sfu.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(jepa.text, JEPA_TEXT);
+  assert.equal(jepa.url, "https://x.com/Luke_Shanks_Liu/status/2132505838489366703");
+  assert.equal(jepa.created_at, "2026-12-14T15:59:46.000Z");
+  assert.equal((jepa.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(naming.text, NAMING_TEXT);
+  assert.equal(naming.url, "https://x.com/Luke_Shanks_Liu/status/2132481383159189565");
+  assert.equal(naming.created_at, "2026-12-14T14:22:35.000Z");
+  assert.equal((naming.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(sfu.text.includes("t.co"), false);
+  assert.equal(sfu.text.length > 280, true);
+  assert.equal(sfu.text.includes("waiting on exp2.\nThe fixes show"), true);
   assert.equal(nice.text, "nice angle！ https://t.co/J38QCojwKt");
   assert.equal(nice.url, "https://x.com/Luke_Shanks_Liu/status/2131017499949023260");
   assert.equal(nice.created_at, "2026-12-10T13:25:39.000Z");

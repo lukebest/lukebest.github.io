@@ -329,6 +329,32 @@ Each claim below is only what the linked post says. This section covers only the
 5. Inco AI, speculative decoding, and inference margins. The post says six-month-old Inco AI just raised a 45M USD seed to use AI agents, built on UC San Diego's open-source DFlash speculative decoding, to continuously tune kernels, memory, and models for customer inference, claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August. It quotes a line it attributes to CEO Lucas Liebenwein: "doubling is not for free" in inference. It says algorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. It says that once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin. It says every "AI inference software" startup eventually discovers it is actually an airline trying to sell empty seats before takeoff. This file records those public lines only. It does not treat them as a confirmed private view or as a biography.
    - 2026-12-14T01:31:10.000Z · https://x.com/Luke_Shanks_Liu/status/2132287248154624079
 
+## 2026-12-15
+
+- fetched_at: 2026-12-15T13:39:13.213Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 72
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the four original public posts that were not in the previous snapshot.
+
+1. A public comparison to a small language model. The post says "You're basically a locally hosted, carbon-based SLM" and lists a tiny context window, low params, sparse attention, opaque CoT, overfitted outputs, brutal latency, frequent hallucinations, and a refusal to use web search. This file records that public line only. It does not treat it as a confirmed private view, a biography, or a personality.
+   - 2026-12-15T03:07:13.000Z · https://x.com/Luke_Shanks_Liu/status/2132673806556946505
+
+2. Special-function units next to matrix FLOPS. The post says everyone tracks peak FP8 and FP4 matrix FLOPS and almost nobody looks at the SFU beside them. It says that from Hopper to Blackwell, per-SM BF16 MMA doubled from 4,096 to 8,192 ops/clk, while MUFU.EX2, the unit executing Softmax exp2, stayed flat at 16 ops/clk. It says that pushed the per-SM MMA-to-SFU gap from 256x on H100 BF16 to 512x on B200 BF16, 1,024x on FP8, and 2,048x on NVFP4. It says that even in BF16 forward attention, Softmax exponentials already tie both QK^T and PV matmuls combined, and that at FP4 the Tensor Cores spend their shift waiting on exp2. It says that on B300, NVIDIA cut 96% of FP64 compute, from 296 down to 10 TFLOPS, just to double SFU throughput, and that FlashAttention-4 borrows idle FP32 FMA units to emulate exp2 via polynomials and skips roughly 90% of rescaling passes. It says that after mapping academic and industry non-linear acceleration across accuracy, PPA, and flexibility, hardwired approximate circuits and math rewrites (SOLE, ConSmax) win PPA by 3-14x until someone ships a new activation, while pure GPU scheduling runs into the physical SFU wall, and that the sweet spot is heterogeneous or in-situ non-linear engines coupled beside the matrix array. It closes with the line that Amdahl's Law does not care how low you quantize your matmuls. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-15T02:33:42.000Z · https://x.com/Luke_Shanks_Liu/status/2132665373246021774
+
+3. JEPA, HBM, and DDR. The post says "If JEPA solved, the story of HBM and DDR will be end." This file records that public line only. It does not treat it as a confirmed private view.
+   - 2026-12-14T15:59:46.000Z · https://x.com/Luke_Shanks_Liu/status/2132505838489366703
+
+4. A quote post about a DeepSeek name. The post's own text is "Deepseek need a Naming Engineer." plus a link. This file records only that line from this account, not the quoted post. It does not treat the line as a confirmed private view.
+   - 2026-12-14T14:22:35.000Z · https://x.com/Luke_Shanks_Liu/status/2132481383159189565
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
