@@ -13,7 +13,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-14T17:19:31.982Z
+- fetched_at: 2026-12-15T21:36:31.197Z
 - ok: yes
 - reason: none
 - events_in_window: 80
@@ -24,6 +24,8 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-15T02:49:39Z · pull_request · opened · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
+- 2026-12-15T02:45:19Z · other · omacom/omarchy-plugin-marketplace · IssueCommentEvent · https://github.com/omacom/omarchy-plugin-marketplace
 - 2026-12-14T08:28:36Z · push · lukebest/omarsync · ref refs/heads/main · head 98835d6 · commits 2 · subject: Fix three medium findings from the 2.1.0 marketplace review. · subject: Merge pull request #7 from lukebest/cursor/security-review-fixes-f5c3 · https://github.com/lukebest/omarsync/commit/98835d6b91be11ab2328907e355faabd5021e465
 - 2026-12-14T08:28:34Z · pull_request · merged · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
 - 2026-12-14T08:28:28Z · pull_request_review · created · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
@@ -34,13 +36,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-11T13:44:11Z · pull_request · merged · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
 - 2026-12-11T13:42:21Z · pull_request · opened · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
 - 2026-12-11T07:27:26Z · pull_request · opened · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
-- 2026-12-10T13:50:14Z · pull_request · merged · lukebest/lukebest.github.io · #15 · https://github.com/lukebest/lukebest.github.io/pull/15
-- 2026-12-10T13:48:17Z · pull_request · opened · lukebest/lukebest.github.io · #15 · https://github.com/lukebest/lukebest.github.io/pull/15
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-14T13:56:34Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
-- lukebest/omarsync · pushed 2026-12-14T08:28:34Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
+- lukebest/lukebest.github.io · pushed 2026-12-15T13:41:23Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/omarsync · pushed 2026-12-15T02:49:30Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
