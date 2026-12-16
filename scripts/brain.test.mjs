@@ -69,8 +69,8 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /大概等了多久/);
   assert.match(text, /^- drafts: none$/m);
   assert.match(text, /^## Not written$/m);
-  assert.match(text, /fetched_at: 2026-12-14T17:19:31\.982Z/);
-  assert.match(text, /fetched_at: 2026-12-15T13:39:13\.213Z/);
+  assert.match(text, /fetched_at: 2026-12-16T13:26:47\.354Z/);
+  assert.match(text, /fetched_at: 2026-12-16T13:38:46\.789Z/);
   assert.match(text, /omacom\/omarchy-plugin-marketplace/);
   assert.match(text, /lukebest\/omarsync/);
   assert.match(text, /nice angle！/);
@@ -83,7 +83,9 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /MUFU\.EX2/);
   assert.match(text, /If JEPA solved, the story of HBM and DDR will be end\./);
   assert.match(text, /Deepseek need a Naming Engineer\./);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 72);
+  assert.match(text, /Caching an agent's history makes re-reading it nearly free\./);
+  assert.match(text, /6 J per call/);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 73);
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
@@ -92,6 +94,7 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.doesNotMatch(text, /2132406868266176727/);
   assert.doesNotMatch(text, /2132405913990697038/);
   assert.doesNotMatch(text, /2132292350374220084/);
+  assert.doesNotMatch(text, /2133012812997841144/);
   assert.doesNotMatch(text, /handle: not documented in this repository/);
   assert.doesNotMatch(text, /snapshot_handle/);
   assert.match(text, /lukebest/);
@@ -128,11 +131,14 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /fetched_at: 2026-12-14T13:43:39\.310Z/);
   assert.match(text, /## 2026-12-15/);
   assert.match(text, /fetched_at: 2026-12-15T13:39:13\.213Z/);
+  assert.match(text, /## 2026-12-16/);
+  assert.match(text, /fetched_at: 2026-12-16T13:38:46\.789Z/);
   assert.match(text, /posts in this snapshot: 55/);
   assert.match(text, /posts in this snapshot: 59/);
   assert.match(text, /posts in this snapshot: 63/);
   assert.match(text, /posts in this snapshot: 68/);
   assert.match(text, /posts in this snapshot: 72/);
+  assert.match(text, /posts in this snapshot: 73/);
   assert.match(text, /nice angle！/);
   assert.match(text, /MAI Code 2\.1/);
   assert.match(text, /Vera Rubin NVL72/);
@@ -148,12 +154,14 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /MUFU\.EX2/);
   assert.match(text, /If JEPA solved/);
   assert.match(text, /Naming Engineer/);
+  assert.match(text, /6 J per call/);
+  assert.match(text, /GPU energy only/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
   assert.match(text, /does not record that line as a nationality/);
   assert.match(text, /not a confirmed identity/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 72);
+  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 73);
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
@@ -162,6 +170,7 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.doesNotMatch(text, /2132406868266176727/);
   assert.doesNotMatch(text, /2132405913990697038/);
   assert.doesNotMatch(text, /2132292350374220084/);
+  assert.doesNotMatch(text, /2133012812997841144/);
   for (const post of posts) {
     assert.equal(text.includes(post.url), true, post.id);
     assert.equal(text.includes(post.created_at), true, post.id);
@@ -277,6 +286,7 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2132665373246021774",
     "2132505838489366703",
     "2132481383159189565",
+    "2133009322409922898",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

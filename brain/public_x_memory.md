@@ -355,6 +355,23 @@ Each claim below is only what the linked post says. This section covers only the
 4. A quote post about a DeepSeek name. The post's own text is "Deepseek need a Naming Engineer." plus a link. This file records only that line from this account, not the quoted post. It does not treat the line as a confirmed private view.
    - 2026-12-14T14:22:35.000Z · https://x.com/Luke_Shanks_Liu/status/2132481383159189565
 
+## 2026-12-16
+
+- fetched_at: 2026-12-16T13:38:46.789Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 73
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot.
+
+1. Caching an agent's history and the cost of writing the reply. The post says caching an agent's history makes re-reading it nearly free, and that the bill moves to writing the reply. It cites an H100 preprint in which every 1,000 cached tokens added about 6 J per call, mostly while writing, and says the "cached = 10% of fresh" rule fit only near 128k. It says the measurement is GPU energy only, for one model, and that the work is unreviewed. This file records those public lines only. It does not treat them as a confirmed private view, a biography, or a personality.
+   - 2026-12-16T01:20:26.000Z · https://x.com/Luke_Shanks_Liu/status/2133009322409922898
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

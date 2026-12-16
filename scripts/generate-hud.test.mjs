@@ -155,14 +155,14 @@ test("committed cards match the generator and the checked-in snapshot", () => {
     assert.match(en, /DATA UNAVAILABLE/);
   }
   assert.match(en, /Luke_Shanks_Liu/);
-  assert.match(en, /72 posts/);
+  assert.match(en, /73 posts/);
   assert.doesNotMatch(en, /NOT YET SYNCED/);
   assert.match(zh, /Luke_Shanks_Liu/);
-  assert.match(zh, /帖子 72 条/);
+  assert.match(zh, /帖子 73 条/);
   assert.doesNotMatch(zh, /尚未同步/);
   assert.equal(signal.status, "synced");
   assert.equal(signal.handle, "Luke_Shanks_Liu");
-  assert.equal(signal.posts.length, 72);
+  assert.equal(signal.posts.length, 73);
   assert.equal(signal.outbound.publishes, false);
 });
 
