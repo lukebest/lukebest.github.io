@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-16T13:26:47.354Z
+- fetched_at: 2026-12-17T08:23:07.224Z
 - ok: yes
 - reason: none
-- events_in_window: 80
+- events_in_window: 78
 - events_recorded_below: 12
 - public_repo_count: 36
 - repo_list_complete: yes
@@ -39,7 +39,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-15T21:36:39Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-16T13:39:52Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/omarsync · pushed 2026-12-15T02:49:30Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
@@ -67,8 +67,14 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-16T13:38:46.789Z
+- fetched_at: 2026-12-17T13:40:03.457Z
 - source: x_api:get_users_posts
+- 2026-12-17T09:48:59.000Z · Ever wonder why turning on Hopper's Distributed Shared Memory (DSMEM) can actually slow down FlashAttention?
+​Reading NUS's paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hidden hardware mechanics click.
+​Big dies have random defects. To ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline: 9/9/8/8/8/8/8/4/1/1/1/1 TPCs. Those last four 1s are singleton islands peeled off from uneven dies.
+​Because a Thread Block Cluster must stay inside one vGPC, enabling cluster size 4 or 8 locks out all 4 singletons (-8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (-4 SMs). Your 132-SM GPU quietly shrinks to 120 active SMs. For 1-block-per-SM kernels, the extra quantization wave wipes out the L2 bandwidth savings.
+​The funnier twist is what happens when DSMEM does win on a 700W TDP-limited kernel: Tensor Core utilization barely moves (95.6% to 94.7%). Cutting L2 reads from 54.9 GB to 9.6 GB just saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz.
+​Software abstractions promise a uniform grid of SMs. Silicon yield and thermodynamics always collect their tax. · https://x.com/Luke_Shanks_Liu/status/2133499688943022476
 - 2026-12-16T01:20:26.000Z · Caching an agent's history makes re-reading it nearly free. The bill moves to writing the reply.
 
 H100 preprint: every 1,000 cached tokens added about 6 J per call, mostly while writing. The "cached = 10% of fresh" rule fit only near 128k.

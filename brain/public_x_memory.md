@@ -372,6 +372,23 @@ Each claim below is only what the linked post says. This section covers only the
 1. Caching an agent's history and the cost of writing the reply. The post says caching an agent's history makes re-reading it nearly free, and that the bill moves to writing the reply. It cites an H100 preprint in which every 1,000 cached tokens added about 6 J per call, mostly while writing, and says the "cached = 10% of fresh" rule fit only near 128k. It says the measurement is GPU energy only, for one model, and that the work is unreviewed. This file records those public lines only. It does not treat them as a confirmed private view, a biography, or a personality.
    - 2026-12-16T01:20:26.000Z · https://x.com/Luke_Shanks_Liu/status/2133009322409922898
 
+## 2026-12-17
+
+- fetched_at: 2026-12-17T13:40:03.457Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 74
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot.
+
+1. Distributed Shared Memory and FlashAttention on Hopper. The post asks why turning on Hopper's Distributed Shared Memory (DSMEM) can slow down FlashAttention. It says that reading an NUS paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hardware mechanics clear. It says big dies have random defects, and that to ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline of 9/9/8/8/8/8/8/4/1/1/1/1 TPCs, the last four 1s being singleton islands peeled off from uneven dies. It says a Thread Block Cluster must stay inside one vGPC, so enabling cluster size 4 or 8 locks out all 4 singletons (minus 8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (minus 4 SMs), shrinking a 132-SM GPU to 120 active SMs, and that for 1-block-per-SM kernels the extra quantization wave wipes out the L2 bandwidth savings. It says that when DSMEM does win on a 700W TDP-limited kernel, Tensor Core utilization barely moves from 95.6% to 94.7%, and cutting L2 reads from 54.9 GB to 9.6 GB saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz. It says software abstractions promise a uniform grid of SMs, while silicon yield and thermodynamics collect their tax. This file records those public lines only. It does not treat them as a confirmed private view, a biography, or a personality.
+   - 2026-12-17T09:48:59.000Z · https://x.com/Luke_Shanks_Liu/status/2133499688943022476
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
