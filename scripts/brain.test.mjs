@@ -44,6 +44,8 @@ const publicRepos = [
 
 const email = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
+const isoTimestamp = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$/;
+
 function withoutCopiedPostText(text, snapshot) {
   let rest = text;
   for (const post of snapshot.posts ?? []) {
@@ -52,8 +54,17 @@ function withoutCopiedPostText(text, snapshot) {
   return rest;
 }
 
+function fetchedAtValues(section) {
+  return [...section.matchAll(/^- fetched_at: (.+)$/gm)].map((match) => match[1]);
+}
+
+function statusUrls(text) {
+  return [...text.matchAll(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\/\d+/g)].map((match) => match[0]);
+}
+
 test("recent_memory is a workflow draft of public activity, not a personality file", () => {
   const text = readFileSync(new URL("../brain/recent_memory.md", import.meta.url), "utf8");
+  const activity = JSON.parse(readFileSync(new URL("../public/neural-status.json", import.meta.url), "utf8"));
   const snapshot = JSON.parse(readFileSync(new URL("../public/x-status.json", import.meta.url), "utf8"));
   assert.match(text, /status:\s*draft/);
   assert.match(text, /asserted_by:\s*workflow:sync-public-activity/);
@@ -69,11 +80,15 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /大概等了多久/);
   assert.match(text, /^- drafts: none$/m);
   assert.match(text, /^## Not written$/m);
-  assert.match(text, /fetched_at: 2026-12-10T16:48:47\.156Z/);
-  assert.match(text, /fetched_at: 2026-12-11T13:35:00Z/);
+  const xHeading = text.indexOf("## Public X posts");
+  assert.ok(xHeading > 0);
+  assert.match(activity.fetched_at, isoTimestamp);
+  assert.match(snapshot.fetched_at, isoTimestamp);
+  assert.deepEqual(fetchedAtValues(text.slice(0, xHeading)), [activity.fetched_at]);
+  assert.deepEqual(fetchedAtValues(text.slice(xHeading)), [snapshot.fetched_at]);
   assert.match(text, /nice angle！/);
   assert.match(text, /More agents in an autoresearch loop mostly buy wall-clock time\./);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 59);
+  assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
@@ -107,10 +122,10 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /fetched_at: 2026-12-09T13:33:30Z/);
   assert.match(text, /## 2026-12-10/);
   assert.match(text, /fetched_at: 2026-12-10T13:42:20Z/);
-  assert.match(text, /## 2026-12-11/);
-  assert.match(text, /fetched_at: 2026-12-11T13:35:00Z/);
+  assert.match(text, new RegExp(`^## ${snapshot.fetched_at.slice(0, 10)}$`, "m"));
+  assert.equal(fetchedAtValues(text).includes(snapshot.fetched_at), true);
   assert.match(text, /posts in this snapshot: 55/);
-  assert.match(text, /posts in this snapshot: 59/);
+  assert.match(text, new RegExp(`^- posts in this snapshot: ${posts.length}$`, "m"));
   assert.match(text, /nice angle！/);
   assert.match(text, /MAI Code 2\.1/);
   assert.match(text, /Vera Rubin NVL72/);
@@ -119,7 +134,7 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /views\.md/);
   assert.match(text, /does not record that line as a nationality/);
   assert.match(text, /not a confirmed identity/);
-  assert.equal((text.match(/https:\/\/x\.com\/Luke_Shanks_Liu\/status\//g) || []).length, 59);
+  assert.deepEqual([...statusUrls(text)].sort(), posts.map((post) => post.url).sort());
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
