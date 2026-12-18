@@ -389,6 +389,26 @@ Each claim below is only what the linked post says. This section covers only the
 1. Distributed Shared Memory and FlashAttention on Hopper. The post asks why turning on Hopper's Distributed Shared Memory (DSMEM) can slow down FlashAttention. It says that reading an NUS paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hardware mechanics clear. It says big dies have random defects, and that to ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline of 9/9/8/8/8/8/8/4/1/1/1/1 TPCs, the last four 1s being singleton islands peeled off from uneven dies. It says a Thread Block Cluster must stay inside one vGPC, so enabling cluster size 4 or 8 locks out all 4 singletons (minus 8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (minus 4 SMs), shrinking a 132-SM GPU to 120 active SMs, and that for 1-block-per-SM kernels the extra quantization wave wipes out the L2 bandwidth savings. It says that when DSMEM does win on a 700W TDP-limited kernel, Tensor Core utilization barely moves from 95.6% to 94.7%, and cutting L2 reads from 54.9 GB to 9.6 GB saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz. It says software abstractions promise a uniform grid of SMs, while silicon yield and thermodynamics collect their tax. This file records those public lines only. It does not treat them as a confirmed private view, a biography, or a personality.
    - 2026-12-17T09:48:59.000Z · https://x.com/Luke_Shanks_Liu/status/2133499688943022476
 
+## 2026-12-18
+
+- fetched_at: 2026-12-18T13:39:13.672Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 76
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the two original public posts that were not in the previous snapshot.
+
+1. Gemini and Antigravity quotas. The post says the Gemini quota is collecting dust while the Antigravity quota is on life support, and asks whether the technology to pool them could be invented. It tags @GeminiApp and @antigravity. This file records that public post only. It does not treat the question as a confirmed private view, and it does not record those tags as identity facts.
+   - 2026-12-18T03:15:15.000Z · https://x.com/Luke_Shanks_Liu/status/2133762991262990779
+
+2. NVIDIA low-latency inference patents. The post says Bill Dally and NVIDIA's research team quietly published two low-latency inference patents, US20260330199A1 and US20260330261A1, that read like a candid admission that the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode. It says that when a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills the latency budget. It says their fix borrows from spatial architectures, without fully surrendering to them. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-18T02:27:19.000Z · https://x.com/Luke_Shanks_Liu/status/2133750928641855571
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

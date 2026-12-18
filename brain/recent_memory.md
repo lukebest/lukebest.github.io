@@ -13,7 +13,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-17T08:23:07.224Z
+- fetched_at: 2026-12-18T08:09:46.459Z
 - ok: yes
 - reason: none
 - events_in_window: 78
@@ -24,6 +24,8 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-17T13:00:03Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 3daab96 · commits 4 · subject: test: bind recent_memory fetch times to the synced snapshots · subject: Merge master and stop pinning nightly sync clocks · subject: Merge master into cursor/fix-memory-fetch-timestamp-aa77 · https://github.com/lukebest/lukebest.github.io/commit/3daab9618c6e8f25b64c204e2c0818c33f91153e
+- 2026-12-17T13:00:02Z · pull_request · merged · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
 - 2026-12-15T02:49:39Z · pull_request · opened · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
 - 2026-12-15T02:45:19Z · other · omacom/omarchy-plugin-marketplace · IssueCommentEvent · https://github.com/omacom/omarchy-plugin-marketplace
 - 2026-12-14T08:28:36Z · push · lukebest/omarsync · ref refs/heads/main · head 98835d6 · commits 2 · subject: Fix three medium findings from the 2.1.0 marketplace review. · subject: Merge pull request #7 from lukebest/cursor/security-review-fixes-f5c3 · https://github.com/lukebest/omarsync/commit/98835d6b91be11ab2328907e355faabd5021e465
@@ -34,12 +36,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-13T03:27:32Z · push · lukebest/omarsync · ref refs/heads/main · head 800bccb · commits 1 · subject: Release v2.1.0: fix cross-machine apply, 2x-6x speedup, and native GUI upgrade · https://github.com/lukebest/omarsync/commit/800bccbbfc3adfe84294a86aebee00bb8483dcb5
 - 2026-12-12T13:42:04Z · pull_request · opened · lukebest/lukebest.github.io · #18 · https://github.com/lukebest/lukebest.github.io/pull/18
 - 2026-12-11T13:44:11Z · pull_request · merged · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
-- 2026-12-11T13:42:21Z · pull_request · opened · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
-- 2026-12-11T07:27:26Z · pull_request · opened · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-16T13:39:52Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-17T13:40:54Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/omarsync · pushed 2026-12-15T02:49:30Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
@@ -67,8 +67,12 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-17T13:40:03.457Z
+- fetched_at: 2026-12-18T13:39:13.672Z
 - source: x_api:get_users_posts
+- 2026-12-18T03:15:15.000Z · My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity · https://x.com/Luke_Shanks_Liu/status/2133762991262990779
+- 2026-12-18T02:27:19.000Z · Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.
+
+When a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills your latency budget. Their fix borrows from spatial architectures, without fully surrendering to them. · https://x.com/Luke_Shanks_Liu/status/2133750928641855571
 - 2026-12-17T09:48:59.000Z · Ever wonder why turning on Hopper's Distributed Shared Memory (DSMEM) can actually slow down FlashAttention?
 ​Reading NUS's paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hidden hardware mechanics click.
 ​Big dies have random defects. To ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline: 9/9/8/8/8/8/8/4/1/1/1/1 TPCs. Those last four 1s are singleton islands peeled off from uneven dies.

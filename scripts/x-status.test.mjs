@@ -21,6 +21,10 @@ const LATENT_TEXT = "A harness hands the model text tokens. A subagent's run com
 
 const INCO_TEXT = "Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.\n\nThe most candid line in the coverage came from CEO Lucas Liebenwein himself: \"doubling is not for free\" in inference.\n\nAlgorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.\n\nEvery \"AI inference software\" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff.";
 
+const GEMINI_QUOTA_TEXT = "My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity";
+
+const PATENT_TEXT = "Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.\n\nWhen a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills your latency budget. Their fix borrows from spatial architectures, without fully surrendering to them.";
+
 const DSMEM_TEXT = "Ever wonder why turning on Hopper's Distributed Shared Memory (DSMEM) can actually slow down FlashAttention?\n\u200bReading NUS's paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hidden hardware mechanics click.\n\u200bBig dies have random defects. To ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline: 9/9/8/8/8/8/8/4/1/1/1/1 TPCs. Those last four 1s are singleton islands peeled off from uneven dies.\n\u200bBecause a Thread Block Cluster must stay inside one vGPC, enabling cluster size 4 or 8 locks out all 4 singletons (-8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (-4 SMs). Your 132-SM GPU quietly shrinks to 120 active SMs. For 1-block-per-SM kernels, the extra quantization wave wipes out the L2 bandwidth savings.\n\u200bThe funnier twist is what happens when DSMEM does win on a 700W TDP-limited kernel: Tensor Core utilization barely moves (95.6% to 94.7%). Cutting L2 reads from 54.9 GB to 9.6 GB just saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz.\n\u200bSoftware abstractions promise a uniform grid of SMs. Silicon yield and thermodynamics always collect their tax.";
 
 const CACHE_ENERGY_TEXT = "Caching an agent's history makes re-reading it nearly free. The bill moves to writing the reply.\n\nH100 preprint: every 1,000 cached tokens added about 6 J per call, mostly while writing. The \"cached = 10% of fresh\" rule fit only near 128k.\n\nGPU energy only, one model. Unreviewed.";
@@ -132,12 +136,13 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-17T13:40:03.457Z");
-  assert.equal(status.posts.length, 74);
-  assert.equal(status.posts[0].id, "2133499688943022476");
-  assert.equal(status.posts[1].id, "2133009322409922898");
+  assert.equal(raw.fetched_at, "2026-12-18T13:39:13.672Z");
+  assert.equal(status.posts.length, 76);
+  assert.equal(status.posts[0].id, "2133762991262990779");
+  assert.equal(status.posts[1].id, "2133750928641855571");
+  assert.equal(status.posts[2].id, "2133499688943022476");
   assert.deepEqual(
-    status.posts.slice(2, 6).map((post) => post.id),
+    status.posts.slice(4, 8).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -145,8 +150,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[6].id, "2132408338050879555");
-  assert.equal(status.posts[15].id, "2131290646665200054");
+  assert.equal(status.posts[8].id, "2132408338050879555");
+  assert.equal(status.posts[17].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -156,6 +161,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.posts.some((post) => post.id === "2132405913990697038"), false);
   assert.equal(status.posts.some((post) => post.id === "2132292350374220084"), false);
   assert.equal(status.posts.some((post) => post.id === "2133012812997841144"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133750990952411494"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133751061320245291"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133751095172493353"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -176,6 +184,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const geminiQuota = status.posts.find((post) => post.id === "2133762991262990779");
+  const patents = status.posts.find((post) => post.id === "2133750928641855571");
   const dsmem = status.posts.find((post) => post.id === "2133499688943022476");
   const cacheEnergy = status.posts.find((post) => post.id === "2133009322409922898");
   const carbonSlm = status.posts.find((post) => post.id === "2132673806556946505");
@@ -271,6 +281,16 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(geminiQuota.text, GEMINI_QUOTA_TEXT);
+  assert.equal(geminiQuota.url, "https://x.com/Luke_Shanks_Liu/status/2133762991262990779");
+  assert.equal(geminiQuota.created_at, "2026-12-18T03:15:15.000Z");
+  assert.equal((geminiQuota.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(patents.text, PATENT_TEXT);
+  assert.equal(patents.url, "https://x.com/Luke_Shanks_Liu/status/2133750928641855571");
+  assert.equal(patents.created_at, "2026-12-18T02:27:19.000Z");
+  assert.equal((patents.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(patents.text.includes("t.co"), false);
+  assert.equal(patents.text.length > 280, true);
   assert.equal(dsmem.text, DSMEM_TEXT);
   assert.equal(dsmem.url, "https://x.com/Luke_Shanks_Liu/status/2133499688943022476");
   assert.equal(dsmem.created_at, "2026-12-17T09:48:59.000Z");
