@@ -67,8 +67,93 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-11T13:35:00Z
+- fetched_at: 2026-12-19T13:37:27.304Z
 - source: x_api:get_users_posts
+- 2026-12-19T02:23:27.000Z · Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.
+
+NVIDIA optimizes for watts per FLOP inside passive copper reach. Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider. · https://x.com/Luke_Shanks_Liu/status/2134112344196485414
+- 2026-12-18T15:31:09.000Z · MiniMax just published a remarkably candid systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) that proves a simple rule: the model sets the capability ceiling, the harness sets the unit economics.
+
+Running the exact same M4 model across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), the top 6 landed within 1.31 percentage points of each other — yet raw token consumption diverged by nearly 3x. MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens. · https://x.com/Luke_Shanks_Liu/status/2133948188599922904
+- 2026-12-18T03:15:15.000Z · My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity · https://x.com/Luke_Shanks_Liu/status/2133762991262990779
+- 2026-12-18T02:27:19.000Z · Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.
+
+When a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills your latency budget. Their fix borrows from spatial architectures, without fully surrendering to them. · https://x.com/Luke_Shanks_Liu/status/2133750928641855571
+- 2026-12-17T09:48:59.000Z · Ever wonder why turning on Hopper's Distributed Shared Memory (DSMEM) can actually slow down FlashAttention?
+​Reading NUS's paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hidden hardware mechanics click.
+​Big dies have random defects. To ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline: 9/9/8/8/8/8/8/4/1/1/1/1 TPCs. Those last four 1s are singleton islands peeled off from uneven dies.
+​Because a Thread Block Cluster must stay inside one vGPC, enabling cluster size 4 or 8 locks out all 4 singletons (-8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (-4 SMs). Your 132-SM GPU quietly shrinks to 120 active SMs. For 1-block-per-SM kernels, the extra quantization wave wipes out the L2 bandwidth savings.
+​The funnier twist is what happens when DSMEM does win on a 700W TDP-limited kernel: Tensor Core utilization barely moves (95.6% to 94.7%). Cutting L2 reads from 54.9 GB to 9.6 GB just saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz.
+​Software abstractions promise a uniform grid of SMs. Silicon yield and thermodynamics always collect their tax. · https://x.com/Luke_Shanks_Liu/status/2133499688943022476
+- 2026-12-16T01:20:26.000Z · Caching an agent's history makes re-reading it nearly free. The bill moves to writing the reply.
+
+H100 preprint: every 1,000 cached tokens added about 6 J per call, mostly while writing. The "cached = 10% of fresh" rule fit only near 128k.
+
+GPU energy only, one model. Unreviewed. · https://x.com/Luke_Shanks_Liu/status/2133009322409922898
+- 2026-12-15T03:07:13.000Z · You're basically a locally hosted, carbon-based SLM: tiny context window, low params, sparse attention, opaque CoT, overfitted outputs, brutal latency, frequent hallucinations, and refuses to use web search. · https://x.com/Luke_Shanks_Liu/status/2132673806556946505
+- 2026-12-15T02:33:42.000Z · Everyone tracks peak FP8 and FP4 matrix FLOPS. Almost nobody looks at the SFU sitting next to it.
+
+From Hopper to Blackwell, per-SM BF16 MMA doubled from 4,096 to 8,192 ops/clk, while MUFU.EX2 (the unit executing Softmax exp2) stayed flat at 16 ops/clk. That pushed the per-SM MMA-to-SFU gap from 256x on H100 BF16 to 512x on B200 BF16, 1,024x on FP8, and 2,048x on NVFP4. Even in BF16 forward attention, Softmax exponentials already tie both QK^T and PV matmuls combined. Drop to FP4 and your Tensor Cores spend their shift waiting on exp2.
+The fixes show how tight the silicon budget actually is. On B300, NVIDIA cut 96% of FP64 compute (296 down to 10 TFLOPS) just to double SFU throughput. On the software side, FlashAttention-4 borrows idle FP32 FMA units to emulate exp2 via polynomials and skips roughly 90% of rescaling passes.
+
+After mapping the academic and industry non-linear acceleration space across accuracy, PPA, and flexibility, the Pareto frontier is blunt: hardwired approximate circuits and math rewrites (SOLE, ConSmax) win PPA by 3-14x until someone ships a new activation next quarter, while pure GPU scheduling runs straight into the physical SFU wall. The real sweet spot is heterogeneous or in-situ non-linear engines coupled right beside the matrix array.
+
+Turns out Amdahl's Law doesn't care how low you quantize your matmuls. · https://x.com/Luke_Shanks_Liu/status/2132665373246021774
+- 2026-12-14T15:59:46.000Z · If JEPA solved, the story of HBM and DDR will be end. · https://x.com/Luke_Shanks_Liu/status/2132505838489366703
+- 2026-12-14T14:22:35.000Z · Deepseek need a Naming Engineer. https://t.co/fbviCYcGjd · https://x.com/Luke_Shanks_Liu/status/2132481383159189565
+- 2026-12-14T09:32:20.000Z · Antigravity SUCKS!!!  antigravity is basically a Ferrari engine bolted onto a shopping cart with a broken wheel.
+
+Frontier-level intelligence, trapped inside a wrapper where your 5-hour quota teleports from 100% to 0% before you even warm up.
+
+World-class model. Amateur-hour product. · https://x.com/Luke_Shanks_Liu/status/2132408338050879555
+- 2026-12-14T09:21:45.000Z · Why google pro antigravity 5 hours limit reached soooooo fast ? 100 % -> 0%  just 1 second. @antigravity @PatrickToulme @kevinhou22 https://t.co/81FRKVTMS0 · https://x.com/Luke_Shanks_Liu/status/2132405674718204107
+- 2026-12-14T03:06:03.000Z · Enterprise AI decks treat "human-in-the-loop" as a reliability architecture. Anthropic's randomized trial with 50 causal-inference practitioners (resurfaced in VentureBeat this weekend) shows why that assumption breaks down.
+
+On four defensible analytical calls, a coin flip secretly picked which option Claude Code would lean toward—making an honest case without misleading. Experts went with the coin-flipped lean 86% of the time (50% by chance). Even after stating their own preference first, they flipped to the agent 60% of the time when it disagreed. Afterward, over half rated the recommendation as more their own than the agent's—yet 77% repeated the agent's talking points to justify it, and only 15% mentioned the agent at all.
+
+In fault-tolerant systems engineering, a redundant verifier only cuts error rates if its failure modes are independent. Without blind pre-commitment or forced adversarial steelmanning, "human-in-the-loop" is mostly an expensive rubber stamp that walks away convinced it had the idea first. · https://x.com/Luke_Shanks_Liu/status/2132311127493402719
+- 2026-12-14T01:50:57.000Z · A harness hands the model text tokens. A subagent's run comes back as one answer.
+
+MIT CSAIL preprint, frozen 9B judging disagreeing subagents: 76.5-77.2% from text, 86.6% from a trained 2B encoder's latent vectors. Fine-tuning the 9B on text: 88.3%.
+
+Unreviewed, small models. · https://x.com/Luke_Shanks_Liu/status/2132292224947732559
+- 2026-12-14T01:31:10.000Z · Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.
+
+The most candid line in the coverage came from CEO Lucas Liebenwein himself: "doubling is not for free" in inference.
+
+Algorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.
+
+Every "AI inference software" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff. · https://x.com/Luke_Shanks_Liu/status/2132287248154624079
+- 2026-12-12T11:19:36.000Z · The Stradivarius Myth: Why World-Class Soloists and Concert Hall Audiences Prefer Modern Violins in 
+
+The Cognitive Shock: For nearly three centuries, classical music has treated 17th- and 18th-century Italian violins by Antonio Stradivari and Giuseppe Guarneri as acoustic miracles—fetching tens of millions of dollars on the belief that their "lost secret" produces unmatched tone and concert-hall projection. Yet a trilogy of rigorous double-blind studies published in PNAS by acoustician Claudia Fritz and violinmaker Joseph Curtin proved that neither world-class soloists nor concert-hall audiences can tell Old Italian violins from modern ones better than a coin flip—and both groups systematically prefer new violins for tone and projection (PNAS 2012; PNAS 2014; PNAS 2017).
+Core Mechanism: Three Escalating Blind Tests That Dismantled a 300-Year Consensus
+Rather than relying on a single controversial trial, Fritz and Curtin spent six years systematically closing every escape hatch offered by traditionalists:
+Round 1 — Indianapolis (2012): Twenty-one experienced violinists played three Old Italian violins (two Stradivari, one Guarneri del Gesù) and three modern violins under double-blind conditions. Players generally preferred the new instruments, and the single most frequently rejected violin was a ~1700 Stradivarius. Tellingly, after picking a brand-new violin as his favorite to take home, one eventual competition laureate smiled and remarked, "I hope it's an [old] Italian" (PNAS 2012).
+Round 2 — Paris Soloists (2014): Critics argued the first test took place in a hotel room with players who weren't top soloists. So the team recruited 10 world-class soloists to test 6 Old Italian violins against 6 new violins across both a rehearsal room and a concert hall. The result held: 6 of the 10 soloists chose a new violin as their #1 favorite (one new instrument, N5, won four soloists' top vote), and when asked to guess each instrument's age, the soloists performed no better than chance (PNAS 2014; PNAS 2017).
+Round 3 — Concert Hall Projection in Paris & New York (2017): Defenders retreated to one final piece of folklore: that Stradivarius violins sound quiet under the player's ear, yet somehow bloom and project farther across a large hall over an orchestra. Fritz and Curtin tested 3 Stradivari against 3 new violins before 55 listeners in Paris (both solo and with full orchestra) and 82 listeners in New York. The verdict was unambiguous: listeners consistently judged new violins to project better than Stradivarius violins and preferred them overall ($p < 10^{-6}$ in New York). Even the "quiet under the ear = projects better" maxim flipped: the single best-projecting violin (new violin N5) was also rated the loudest under the ear. And when listeners tried to guess whether each violin was old or new, only 122 of 273 guesses (44.7%) were right—slightly worse than a coin toss (PNAS 2017; PNAS 2017 PDF).
+Mental Models & Practical Takeaways
+Separate Objective Performance from Provenance Premium: Great musicians aren't being dishonest; in unblinded settings, prestige, history, and multi-million-dollar price tags actively reshape sensory perception—just as they do with fine wine, luxury goods, and institutional credentials. What makes a Stradivarius genuinely irreplaceable is not unrepeatable physics, but its historical rarity, cultural status, and collectible asset value.
+Audit "Unquestioned Consensus" with Blind Baselines: Centuries of expert agreement can survive intact through circular attribution—blaming flaws on the player when holding a legend, and blaming the instrument when holding a newcomer. In any field where taste, prestige, and craftsmanship intertwine, asking "Would this still win if we stripped off the label?" is the sharpest defense against paying a 100× markup for a story.
+
+https://t.co/AYuM31dgza · https://x.com/Luke_Shanks_Liu/status/2131710554351788542
+- 2026-12-12T11:14:19.000Z · An X post accusing Claude Code of "spying on ~/Downloads and shutting itself down" over Kindle DRM tools just passed 800K views and hit the front page of Hacker News.
+
+Read the actual screenshot before panicking. The session was launched directly in the home directory (~) with auto mode on, and Claude didn't shut itself down—it declined the KFX conversion step and kept helping set up Calibre.
+
+Still, the real takeaway isn't "user error." Auto mode approves read-only shell commands automatically, and Claude Code allows reads outside your working directory by default unless you opt into blockReadsOutsideWorkingDirectories.
+
+Treat any local coding agent like untrusted third-party code: run it inside a container, a VM, or a dedicated unprivileged OS user. Kernel permissions don't hallucinate, don't moralize, and don't care what's in your Downloads folder.
+
+If your local agent's filesystem boundary is an opt-in JSON config flag instead of an OS sandbox, you don't have a sandbox—you have a suggestion. · https://x.com/Luke_Shanks_Liu/status/2131709227756605866
+- 2026-12-12T08:34:11.000Z · Cloudflare just open-sourced Infire (Apache 2.0), its in-house Rust LLM inference engine with RDMA disaggregated prefill. In their own benchmarks, it hit up to 44% faster prefill than SGLang on Kimi K2.7 Code.
+​And yet Cloudflare isn't using it for new model deployments—they openly admit Infire is already "a generation behind" on newer models and serving features, and are going back to building on SGLang and vLLM.
+​There's a sharp infrastructure law buried in that honesty.
+​In traditional infra (HTTP proxies, databases, BGP routers), the underlying protocol barely moves for a decade, so rewriting the engine in Rust compounds forever. In LLM serving, attention variants, quantization formats, and decoding schemes mutate every 60 days. A custom engine isn't competing against SGLang's current kernels—it's competing against the velocity of a thousand open-source contributors landing Day-0 support for every new architecture.
+​In classic systems engineering, rewriting it in Rust buys you a 10-year moat. In AI inference, rewriting it in Rust buys you 44% faster prefill on last quarter's model and a full-time job chasing every new attention paper. · https://x.com/Luke_Shanks_Liu/status/2131668929668166121
+- 2026-12-12T07:08:10.000Z · #DeepSeekIPO
+Reuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027.
+​Look at the six-month trajectory: 52.6B USD in June -> 90B USD in October (after a 15B USD round backed by Tencent and CATL) -> nearly tripling again toward 250B USD. · https://x.com/Luke_Shanks_Liu/status/2131647279442559392
 - 2026-12-11T07:31:02.000Z · More agents in an autoresearch loop mostly buy wall-clock time.
 
 In a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea.
