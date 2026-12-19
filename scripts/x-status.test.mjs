@@ -21,6 +21,10 @@ const LATENT_TEXT = "A harness hands the model text tokens. A subagent's run com
 
 const INCO_TEXT = "Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.\n\nThe most candid line in the coverage came from CEO Lucas Liebenwein himself: \"doubling is not for free\" in inference.\n\nAlgorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.\n\nEvery \"AI inference software\" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff.";
 
+const SUPERNODE_TEXT = "Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.\n\nNVIDIA optimizes for watts per FLOP inside passive copper reach. Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider.";
+
+const MINIMAX_HARNESS_TEXT = "MiniMax just published a remarkably candid systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) that proves a simple rule: the model sets the capability ceiling, the harness sets the unit economics.\n\nRunning the exact same M4 model across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), the top 6 landed within 1.31 percentage points of each other — yet raw token consumption diverged by nearly 3x. MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens.";
+
 const GEMINI_QUOTA_TEXT = "My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity";
 
 const PATENT_TEXT = "Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.\n\nWhen a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills your latency budget. Their fix borrows from spatial architectures, without fully surrendering to them.";
@@ -136,13 +140,13 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-18T13:39:13.672Z");
-  assert.equal(status.posts.length, 76);
-  assert.equal(status.posts[0].id, "2133762991262990779");
-  assert.equal(status.posts[1].id, "2133750928641855571");
-  assert.equal(status.posts[2].id, "2133499688943022476");
+  assert.equal(raw.fetched_at, "2026-12-19T13:37:27.304Z");
+  assert.equal(status.posts.length, 78);
+  assert.equal(status.posts[0].id, "2134112344196485414");
+  assert.equal(status.posts[1].id, "2133948188599922904");
+  assert.equal(status.posts[2].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(4, 8).map((post) => post.id),
+    status.posts.slice(6, 10).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -150,8 +154,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[8].id, "2132408338050879555");
-  assert.equal(status.posts[17].id, "2131290646665200054");
+  assert.equal(status.posts[10].id, "2132408338050879555");
+  assert.equal(status.posts[19].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -164,6 +168,14 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.posts.some((post) => post.id === "2133750990952411494"), false);
   assert.equal(status.posts.some((post) => post.id === "2133751061320245291"), false);
   assert.equal(status.posts.some((post) => post.id === "2133751095172493353"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134112585545122103"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134112537130213799"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134112498412593482"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133948543207673994"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133948492515094636"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133948392359547327"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134077418654900691"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133949222068294103"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -184,6 +196,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const supernode = status.posts.find((post) => post.id === "2134112344196485414");
+  const minimaxHarness = status.posts.find((post) => post.id === "2133948188599922904");
   const geminiQuota = status.posts.find((post) => post.id === "2133762991262990779");
   const patents = status.posts.find((post) => post.id === "2133750928641855571");
   const dsmem = status.posts.find((post) => post.id === "2133499688943022476");
@@ -281,6 +295,16 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(supernode.text, SUPERNODE_TEXT);
+  assert.equal(supernode.url, "https://x.com/Luke_Shanks_Liu/status/2134112344196485414");
+  assert.equal(supernode.created_at, "2026-12-19T02:23:27.000Z");
+  assert.equal(supernode.text.includes("t.co"), false);
+  assert.equal(supernode.text.length > 280, true);
+  assert.equal(minimaxHarness.text, MINIMAX_HARNESS_TEXT);
+  assert.equal(minimaxHarness.url, "https://x.com/Luke_Shanks_Liu/status/2133948188599922904");
+  assert.equal(minimaxHarness.created_at, "2026-12-18T15:31:09.000Z");
+  assert.equal(minimaxHarness.text.includes("t.co"), false);
+  assert.equal(minimaxHarness.text.length > 280, true);
   assert.equal(geminiQuota.text, GEMINI_QUOTA_TEXT);
   assert.equal(geminiQuota.url, "https://x.com/Luke_Shanks_Liu/status/2133762991262990779");
   assert.equal(geminiQuota.created_at, "2026-12-18T03:15:15.000Z");

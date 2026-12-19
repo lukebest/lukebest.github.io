@@ -13,7 +13,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-18T08:09:46.459Z
+- fetched_at: 2026-12-19T07:50:31.054Z
 - ok: yes
 - reason: none
 - events_in_window: 78
@@ -39,7 +39,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-17T13:40:54Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-18T13:39:49Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/omarsync · pushed 2026-12-15T02:49:30Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
@@ -67,8 +67,14 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-18T13:39:13.672Z
+- fetched_at: 2026-12-19T13:37:27.304Z
 - source: x_api:get_users_posts
+- 2026-12-19T02:23:27.000Z · Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.
+
+NVIDIA optimizes for watts per FLOP inside passive copper reach. Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider. · https://x.com/Luke_Shanks_Liu/status/2134112344196485414
+- 2026-12-18T15:31:09.000Z · MiniMax just published a remarkably candid systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) that proves a simple rule: the model sets the capability ceiling, the harness sets the unit economics.
+
+Running the exact same M4 model across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), the top 6 landed within 1.31 percentage points of each other — yet raw token consumption diverged by nearly 3x. MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens. · https://x.com/Luke_Shanks_Liu/status/2133948188599922904
 - 2026-12-18T03:15:15.000Z · My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity · https://x.com/Luke_Shanks_Liu/status/2133762991262990779
 - 2026-12-18T02:27:19.000Z · Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.
 

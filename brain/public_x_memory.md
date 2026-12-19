@@ -409,6 +409,26 @@ Each claim below is only what the linked post says. This section covers only the
 2. NVIDIA low-latency inference patents. The post says Bill Dally and NVIDIA's research team quietly published two low-latency inference patents, US20260330199A1 and US20260330261A1, that read like a candid admission that the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode. It says that when a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills the latency budget. It says their fix borrows from spatial architectures, without fully surrendering to them. This file records those public lines only. It does not treat them as a confirmed private view.
    - 2026-12-18T02:27:19.000Z · https://x.com/Luke_Shanks_Liu/status/2133750928641855571
 
+## 2026-12-19
+
+- fetched_at: 2026-12-19T13:37:27.304Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 78
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the two original public posts that were not in the previous snapshot.
+
+1. NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384. The post says most debates comparing them stall at chip-vs-chip specs and miss the architecture story: they represent two opposite philosophies for building an AI scale-up supernode under different physical constraints. It says NVIDIA optimizes for watts per FLOP inside passive copper reach, while Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-19T02:23:27.000Z · https://x.com/Luke_Shanks_Liu/status/2134112344196485414
+
+2. MiniMax coding-agent harness paper. The post says MiniMax published a systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) and states that the model sets the capability ceiling and the harness sets the unit economics. It says the same M4 model was run across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), and the top 6 landed within 1.31 percentage points of each other, yet raw token consumption diverged by nearly 3x. It says MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-18T15:31:09.000Z · https://x.com/Luke_Shanks_Liu/status/2133948188599922904
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

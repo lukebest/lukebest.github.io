@@ -103,6 +103,8 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /Distributed Shared Memory \(DSMEM\)/);
   assert.match(text, /My Gemini quota is collecting dust while my Antigravity quota is on life support\./);
   assert.match(text, /US20260330199A1/);
+  assert.match(text, /CloudMatrix 384/);
+  assert.match(text, /arXiv:2612\.13801/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
@@ -184,6 +186,8 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /2610\.37466v1/);
   assert.match(text, /Gemini and Antigravity quotas/);
   assert.match(text, /US20260330199A1/);
+  assert.match(text, /CloudMatrix 384/);
+  assert.match(text, /arXiv:2612\.13801/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -321,6 +325,8 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2133499688943022476",
     "2133762991262990779",
     "2133750928641855571",
+    "2134112344196485414",
+    "2133948188599922904",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {
