@@ -105,6 +105,7 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /US20260330199A1/);
   assert.match(text, /CloudMatrix 384/);
   assert.match(text, /arXiv:2612\.13801/);
+  assert.match(text, /What a insane issues\.\.\./);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
@@ -188,6 +189,7 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /US20260330199A1/);
   assert.match(text, /CloudMatrix 384/);
   assert.match(text, /arXiv:2612\.13801/);
+  assert.match(text, /What a insane issues\.\.\./);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -327,6 +329,7 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2133750928641855571",
     "2134112344196485414",
     "2133948188599922904",
+    "2134619055827169581",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

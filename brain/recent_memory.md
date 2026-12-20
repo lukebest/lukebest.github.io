@@ -13,12 +13,12 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-19T07:50:31.054Z
+- fetched_at: 2026-12-20T08:01:39.413Z
 - ok: yes
 - reason: none
-- events_in_window: 78
+- events_in_window: 76
 - events_recorded_below: 12
-- public_repo_count: 36
+- public_repo_count: 37
 - repo_list_complete: yes
 - public_star_sum: 14
 
@@ -39,14 +39,14 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-18T13:39:49Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-19T13:37:54Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/omarsync · pushed 2026-12-15T02:49:30Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
+- lukebest/bufferless-ring-noc · pushed 2026-12-11T14:49:13Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
-- lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
 
 ## Stars given
 
@@ -67,8 +67,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-19T13:37:27.304Z
+- fetched_at: 2026-12-20T13:41:14.272Z
 - source: x_api:get_users_posts
+- 2026-12-20T11:56:56.000Z · What a insane issues...
+https://t.co/DYxS6jSX6g · https://x.com/Luke_Shanks_Liu/status/2134619055827169581
 - 2026-12-19T02:23:27.000Z · Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.
 
 NVIDIA optimizes for watts per FLOP inside passive copper reach. Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider. · https://x.com/Luke_Shanks_Liu/status/2134112344196485414

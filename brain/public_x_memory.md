@@ -429,6 +429,23 @@ Each claim below is only what the linked post says. This section covers only the
 2. MiniMax coding-agent harness paper. The post says MiniMax published a systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) and states that the model sets the capability ceiling and the harness sets the unit economics. It says the same M4 model was run across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), and the top 6 landed within 1.31 percentage points of each other, yet raw token consumption diverged by nearly 3x. It says MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens. This file records those public lines only. It does not treat them as a confirmed private view.
    - 2026-12-18T15:31:09.000Z · https://x.com/Luke_Shanks_Liu/status/2133948188599922904
 
+## 2026-12-20
+
+- fetched_at: 2026-12-20T13:41:14.272Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 79
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot.
+
+1. A short public reaction. The post says "What a insane issues..." and links to the GitHub issue https://github.com/anthropics/rattle/issues/284. This file records that public line only. It does not treat it as a confirmed private view, and it does not copy the linked issue title or body.
+   - 2026-12-20T11:56:56.000Z · https://x.com/Luke_Shanks_Liu/status/2134619055827169581
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

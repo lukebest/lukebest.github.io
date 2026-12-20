@@ -41,6 +41,8 @@ const JEPA_TEXT = "If JEPA solved, the story of HBM and DDR will be end.";
 
 const NAMING_TEXT = "Deepseek need a Naming Engineer. https://t.co/fbviCYcGjd";
 
+const INSANE_ISSUES_TEXT = "What a insane issues...\nhttps://t.co/DYxS6jSX6g";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -140,13 +142,14 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-19T13:37:27.304Z");
-  assert.equal(status.posts.length, 78);
-  assert.equal(status.posts[0].id, "2134112344196485414");
-  assert.equal(status.posts[1].id, "2133948188599922904");
-  assert.equal(status.posts[2].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2026-12-20T13:41:14.272Z");
+  assert.equal(status.posts.length, 79);
+  assert.equal(status.posts[0].id, "2134619055827169581");
+  assert.equal(status.posts[1].id, "2134112344196485414");
+  assert.equal(status.posts[2].id, "2133948188599922904");
+  assert.equal(status.posts[3].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(6, 10).map((post) => post.id),
+    status.posts.slice(7, 11).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -154,8 +157,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[10].id, "2132408338050879555");
-  assert.equal(status.posts[19].id, "2131290646665200054");
+  assert.equal(status.posts[11].id, "2132408338050879555");
+  assert.equal(status.posts[20].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -196,6 +199,7 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const insaneIssues = status.posts.find((post) => post.id === "2134619055827169581");
   const supernode = status.posts.find((post) => post.id === "2134112344196485414");
   const minimaxHarness = status.posts.find((post) => post.id === "2133948188599922904");
   const geminiQuota = status.posts.find((post) => post.id === "2133762991262990779");
@@ -295,6 +299,11 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(insaneIssues.text, INSANE_ISSUES_TEXT);
+  assert.equal(insaneIssues.url, "https://x.com/Luke_Shanks_Liu/status/2134619055827169581");
+  assert.equal(insaneIssues.created_at, "2026-12-20T11:56:56.000Z");
+  assert.equal(insaneIssues.text.includes("https://t.co/DYxS6jSX6g"), true);
+  assert.equal(insaneIssues.text.includes("github.com/anthropics/rattle"), false);
   assert.equal(supernode.text, SUPERNODE_TEXT);
   assert.equal(supernode.url, "https://x.com/Luke_Shanks_Liu/status/2134112344196485414");
   assert.equal(supernode.created_at, "2026-12-19T02:23:27.000Z");
