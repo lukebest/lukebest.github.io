@@ -13,17 +13,19 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-20T08:01:39.413Z
+- fetched_at: 2026-12-21T08:49:59.565Z
 - ok: yes
 - reason: none
-- events_in_window: 76
+- events_in_window: 77
 - events_recorded_below: 12
-- public_repo_count: 37
+- public_repo_count: 21
 - repo_list_complete: yes
 - public_star_sum: 14
 
 ## Public events
 
+- 2026-12-21T07:46:12Z · public · lukebest/TuringSim · https://github.com/lukebest/TuringSim
+- 2026-12-20T12:25:25Z · pull_request · merged · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
 - 2026-12-17T13:00:03Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 3daab96 · commits 4 · subject: test: bind recent_memory fetch times to the synced snapshots · subject: Merge master and stop pinning nightly sync clocks · subject: Merge master into cursor/fix-memory-fetch-timestamp-aa77 · https://github.com/lukebest/lukebest.github.io/commit/3daab9618c6e8f25b64c204e2c0818c33f91153e
 - 2026-12-17T13:00:02Z · pull_request · merged · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
 - 2026-12-15T02:49:39Z · pull_request · opened · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
@@ -34,19 +36,17 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-14T02:00:56Z · pull_request · opened · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
 - 2026-12-13T03:27:54Z · issue · opened · omacom/omarchy-plugin-marketplace · #18137 · title: [Verify]: Omarsync 2.1.0 · https://github.com/omacom/omarchy-plugin-marketplace/issues/18137
 - 2026-12-13T03:27:32Z · push · lukebest/omarsync · ref refs/heads/main · head 800bccb · commits 1 · subject: Release v2.1.0: fix cross-machine apply, 2x-6x speedup, and native GUI upgrade · https://github.com/lukebest/omarsync/commit/800bccbbfc3adfe84294a86aebee00bb8483dcb5
-- 2026-12-12T13:42:04Z · pull_request · opened · lukebest/lukebest.github.io · #18 · https://github.com/lukebest/lukebest.github.io/pull/18
-- 2026-12-11T13:44:11Z · pull_request · merged · lukebest/lukebest.github.io · #17 · https://github.com/lukebest/lukebest.github.io/pull/17
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-19T13:37:54Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
-- lukebest/omarsync · pushed 2026-12-15T02:49:30Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
+- lukebest/TuringSim · pushed 2026-12-21T07:48:14Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
+- lukebest/lukebest.github.io · pushed 2026-12-20T13:41:44Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/bufferless-ring-noc · pushed 2026-12-11T14:49:13Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
-- lukebest/VibeMacro · pushed 2026-12-10T08:06:25Z · stars 0 · language unset · https://github.com/lukebest/VibeMacro
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
-- lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
+- lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
 
 ## Stars given
 
@@ -67,8 +67,13 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-20T13:41:14.272Z
+- fetched_at: 2026-12-21T13:34:49.943Z
 - source: x_api:get_users_posts
+- 2026-12-21T04:46:28.000Z · Most engineers think GPU virtualization lives in the hypervisor or driver. NVIDIA's granted patent US 12,449,473 B2 ("Virtualizing Hardware Processing Resources in a Processor", granted Oct 2025, Jerome Duluk Jr. & Ronny Krashinsky et al.) shows the real problem is silicon physics.
+
+When giant dies roll off the fab with random defects, two "identical" 68-TPC GPUs can have completely different physical layouts (e.g., 8/8/8/8/9/9/9/9 vs. 6/8/9/9/9/9/9/9). Once Hopper added Thread Block Clusters (CGA) — which force all CTAs in a cluster onto one physical GPC — raw floorsweeping broke SKU uniformity, MIG resizing, and cloud live migration all at once.
+
+https://t.co/oc6GIKHbUp · https://x.com/Luke_Shanks_Liu/status/2134873110117818597
 - 2026-12-20T11:56:56.000Z · What a insane issues...
 https://t.co/DYxS6jSX6g · https://x.com/Luke_Shanks_Liu/status/2134619055827169581
 - 2026-12-19T02:23:27.000Z · Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.

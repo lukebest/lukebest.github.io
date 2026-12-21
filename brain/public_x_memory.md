@@ -446,6 +446,23 @@ Each claim below is only what the linked post says. This section covers only the
 1. A short public reaction. The post says "What a insane issues..." and links to the GitHub issue https://github.com/anthropics/rattle/issues/284. This file records that public line only. It does not treat it as a confirmed private view, and it does not copy the linked issue title or body.
    - 2026-12-20T11:56:56.000Z · https://x.com/Luke_Shanks_Liu/status/2134619055827169581
 
+## 2026-12-21
+
+- fetched_at: 2026-12-21T13:34:49.943Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 80
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot.
+
+1. GPU virtualization and NVIDIA patent US 12,449,473 B2. The post says most engineers think GPU virtualization lives in the hypervisor or driver, and that NVIDIA's granted patent US 12,449,473 B2 ("Virtualizing Hardware Processing Resources in a Processor", granted Oct 2025, Jerome Duluk Jr. & Ronny Krashinsky et al.) shows the real problem is silicon physics. It says that when giant dies roll off the fab with random defects, two "identical" 68-TPC GPUs can have completely different physical layouts, giving the examples 8/8/8/8/9/9/9/9 and 6/8/9/9/9/9/9/9. It says that once Hopper added Thread Block Clusters (CGA), which force all CTAs in a cluster onto one physical GPC, raw floorsweeping broke SKU uniformity, MIG resizing, and cloud live migration all at once. The post ends with the media link https://t.co/oc6GIKHbUp. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-21T04:46:28.000Z · https://x.com/Luke_Shanks_Liu/status/2134873110117818597
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
