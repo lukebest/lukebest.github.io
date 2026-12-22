@@ -463,6 +463,29 @@ Each claim below is only what the linked post says. This section covers only the
 1. GPU virtualization and NVIDIA patent US 12,449,473 B2. The post says most engineers think GPU virtualization lives in the hypervisor or driver, and that NVIDIA's granted patent US 12,449,473 B2 ("Virtualizing Hardware Processing Resources in a Processor", granted Oct 2025, Jerome Duluk Jr. & Ronny Krashinsky et al.) shows the real problem is silicon physics. It says that when giant dies roll off the fab with random defects, two "identical" 68-TPC GPUs can have completely different physical layouts, giving the examples 8/8/8/8/9/9/9/9 and 6/8/9/9/9/9/9/9. It says that once Hopper added Thread Block Clusters (CGA), which force all CTAs in a cluster onto one physical GPC, raw floorsweeping broke SKU uniformity, MIG resizing, and cloud live migration all at once. The post ends with the media link https://t.co/oc6GIKHbUp. This file records those public lines only. It does not treat them as a confirmed private view.
    - 2026-12-21T04:46:28.000Z · https://x.com/Luke_Shanks_Liu/status/2134873110117818597
 
+## 2026-12-22
+
+- fetched_at: 2026-12-22T13:33:21.388Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 83
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the three original public posts that were not in the previous snapshot.
+
+1. An image-only post. The stored post text is the media link https://t.co/qqB5PUilj5. The attached image of that post shows the lines "You just need to sleep.", "GPT-6.3 Astra → GPT-Ada", "Only about ten days.", and "Save your body for better models." This file records that public post and the wording visible on the attached image. It does not treat them as a confirmed private view.
+   - 2026-12-22T09:59:24.000Z · https://x.com/Luke_Shanks_Liu/status/2135314250797322581
+
+2. NVIDIA patents on an asynchronous GPU dataflow machine. The post says most people assume NVIDIA's AI moat is raw Tensor Core FLOPs, and that reading three core patents NVIDIA filed together on March 10, 2022 and had granted across 2025 (US 12,499,052 B2, US 12,248,788 B2, and US 12,333,311 B2) shows a quieter shift. It says NVIDIA did not just make the GPU faster, and that it converted the GPU from a legacy SIMT latency-hiding machine into an explicitly asynchronous, hardware-pipelined dataflow machine. The post ends with the media link https://t.co/l3Ml6NEAlp. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-22T02:08:07.000Z · https://x.com/Luke_Shanks_Liu/status/2135195649272598881
+
+3. A short public line about model releases. The post says "gpt ada, opus 5.6, everything in tech is over.😐". This file records that public line only. It does not treat it as a confirmed private view.
+   - 2026-12-22T02:06:58.000Z · https://x.com/Luke_Shanks_Liu/status/2135195359165215206
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

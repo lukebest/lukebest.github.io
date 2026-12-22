@@ -45,6 +45,12 @@ const INSANE_ISSUES_TEXT = "What a insane issues...\nhttps://t.co/DYxS6jSX6g";
 
 const GPU_VIRT_TEXT = "Most engineers think GPU virtualization lives in the hypervisor or driver. NVIDIA's granted patent US 12,449,473 B2 (\"Virtualizing Hardware Processing Resources in a Processor\", granted Oct 2025, Jerome Duluk Jr. & Ronny Krashinsky et al.) shows the real problem is silicon physics.\n\nWhen giant dies roll off the fab with random defects, two \"identical\" 68-TPC GPUs can have completely different physical layouts (e.g., 8/8/8/8/9/9/9/9 vs. 6/8/9/9/9/9/9/9). Once Hopper added Thread Block Clusters (CGA) — which force all CTAs in a cluster onto one physical GPC — raw floorsweeping broke SKU uniformity, MIG resizing, and cloud live migration all at once.\n\nhttps://t.co/oc6GIKHbUp";
 
+const SLEEP_IMAGE_TEXT = "https://t.co/qqB5PUilj5";
+
+const NVIDIA_DATAFLOW_TEXT = "Most people assume NVIDIA's AI moat is raw Tensor Core FLOPs. Read the three core patents NVIDIA filed together on March 10, 2022 — and had granted across 2025 (US 12,499,052 B2, US 12,248,788 B2, and US 12,333,311 B2) — and you see a quieter shift.\n\nNVIDIA didn't just make the GPU faster. It quietly converted the GPU from a legacy SIMT latency-hiding machine into an explicitly asynchronous, hardware-pipelined dataflow machine.\n\nhttps://t.co/l3Ml6NEAlp";
+
+const GPT_ADA_TEXT = "gpt ada, opus 5.6, everything in tech is over.😐";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -144,15 +150,18 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-21T13:34:49.943Z");
-  assert.equal(status.posts.length, 80);
-  assert.equal(status.posts[0].id, "2134873110117818597");
-  assert.equal(status.posts[1].id, "2134619055827169581");
-  assert.equal(status.posts[2].id, "2134112344196485414");
-  assert.equal(status.posts[3].id, "2133948188599922904");
-  assert.equal(status.posts[4].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2026-12-22T13:33:21.388Z");
+  assert.equal(status.posts.length, 83);
+  assert.equal(status.posts[0].id, "2135314250797322581");
+  assert.equal(status.posts[1].id, "2135195649272598881");
+  assert.equal(status.posts[2].id, "2135195359165215206");
+  assert.equal(status.posts[3].id, "2134873110117818597");
+  assert.equal(status.posts[4].id, "2134619055827169581");
+  assert.equal(status.posts[5].id, "2134112344196485414");
+  assert.equal(status.posts[6].id, "2133948188599922904");
+  assert.equal(status.posts[7].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(8, 12).map((post) => post.id),
+    status.posts.slice(11, 15).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -160,8 +169,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[12].id, "2132408338050879555");
-  assert.equal(status.posts[21].id, "2131290646665200054");
+  assert.equal(status.posts[15].id, "2132408338050879555");
+  assert.equal(status.posts[24].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -186,6 +195,11 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.posts.some((post) => post.id === "2134873243798667449"), false);
   assert.equal(status.posts.some((post) => post.id === "2134873198797938890"), false);
   assert.equal(status.posts.some((post) => post.id === "2134873904393121966"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135195736447013178"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135195809985740849"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135195853162000807"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135197204747100509"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135196735949709398"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -206,6 +220,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const sleepImage = status.posts.find((post) => post.id === "2135314250797322581");
+  const nvidiaDataflow = status.posts.find((post) => post.id === "2135195649272598881");
+  const gptAda = status.posts.find((post) => post.id === "2135195359165215206");
   const gpuVirt = status.posts.find((post) => post.id === "2134873110117818597");
   const insaneIssues = status.posts.find((post) => post.id === "2134619055827169581");
   const supernode = status.posts.find((post) => post.id === "2134112344196485414");
@@ -307,6 +324,18 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(sleepImage.text, SLEEP_IMAGE_TEXT);
+  assert.equal(sleepImage.url, "https://x.com/Luke_Shanks_Liu/status/2135314250797322581");
+  assert.equal(sleepImage.created_at, "2026-12-22T09:59:24.000Z");
+  assert.equal(sleepImage.text.includes("You just need to sleep"), false);
+  assert.equal(nvidiaDataflow.text, NVIDIA_DATAFLOW_TEXT);
+  assert.equal(nvidiaDataflow.url, "https://x.com/Luke_Shanks_Liu/status/2135195649272598881");
+  assert.equal(nvidiaDataflow.created_at, "2026-12-22T02:08:07.000Z");
+  assert.equal(nvidiaDataflow.text.endsWith("\n\nhttps://t.co/l3Ml6NEAlp"), true);
+  assert.equal(nvidiaDataflow.text.length > 280, true);
+  assert.equal(gptAda.text, GPT_ADA_TEXT);
+  assert.equal(gptAda.url, "https://x.com/Luke_Shanks_Liu/status/2135195359165215206");
+  assert.equal(gptAda.created_at, "2026-12-22T02:06:58.000Z");
   assert.equal(gpuVirt.text, GPU_VIRT_TEXT);
   assert.equal(gpuVirt.url, "https://x.com/Luke_Shanks_Liu/status/2134873110117818597");
   assert.equal(gpuVirt.created_at, "2026-12-21T04:46:28.000Z");
