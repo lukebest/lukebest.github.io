@@ -13,7 +13,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-21T08:49:59.565Z
+- fetched_at: 2026-12-22T08:49:46.084Z
 - ok: yes
 - reason: none
 - events_in_window: 77
@@ -39,10 +39,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public repos by recent push
 
-- lukebest/TuringSim · pushed 2026-12-21T07:48:14Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
-- lukebest/lukebest.github.io · pushed 2026-12-20T13:41:44Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
+- lukebest/TuringSim · pushed 2026-12-22T03:39:53Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
+- lukebest/lukebest.github.io · pushed 2026-12-21T13:35:16Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
-- lukebest/bufferless-ring-noc · pushed 2026-12-11T14:49:13Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
