@@ -51,6 +51,8 @@ const NVIDIA_DATAFLOW_TEXT = "Most people assume NVIDIA's AI moat is raw Tensor 
 
 const GPT_ADA_TEXT = "gpt ada, opus 5.6, everything in tech is over.😐";
 
+const FP4_PATENT_TEXT = "Everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup. Read NVIDIA's twin patent applications published October 8, 2026 — US 2026/0310750 A1 and US 2026/0310751 A1 — and you see the hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem.\n\nOn Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM. Add fine-grained block scale factors on top of that and the register file drowns in port contention and spills.\n\nhttps://t.co/FtA1wIpNDw";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -150,18 +152,19 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-22T13:33:21.388Z");
-  assert.equal(status.posts.length, 83);
-  assert.equal(status.posts[0].id, "2135314250797322581");
-  assert.equal(status.posts[1].id, "2135195649272598881");
-  assert.equal(status.posts[2].id, "2135195359165215206");
-  assert.equal(status.posts[3].id, "2134873110117818597");
-  assert.equal(status.posts[4].id, "2134619055827169581");
-  assert.equal(status.posts[5].id, "2134112344196485414");
-  assert.equal(status.posts[6].id, "2133948188599922904");
-  assert.equal(status.posts[7].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2026-12-23T13:35:57.796Z");
+  assert.equal(status.posts.length, 84);
+  assert.equal(status.posts[0].id, "2135568754159559015");
+  assert.equal(status.posts[1].id, "2135314250797322581");
+  assert.equal(status.posts[2].id, "2135195649272598881");
+  assert.equal(status.posts[3].id, "2135195359165215206");
+  assert.equal(status.posts[4].id, "2134873110117818597");
+  assert.equal(status.posts[5].id, "2134619055827169581");
+  assert.equal(status.posts[6].id, "2134112344196485414");
+  assert.equal(status.posts[7].id, "2133948188599922904");
+  assert.equal(status.posts[8].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(11, 15).map((post) => post.id),
+    status.posts.slice(12, 16).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -169,8 +172,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[15].id, "2132408338050879555");
-  assert.equal(status.posts[24].id, "2131290646665200054");
+  assert.equal(status.posts[16].id, "2132408338050879555");
+  assert.equal(status.posts[25].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -200,6 +203,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.posts.some((post) => post.id === "2135195853162000807"), false);
   assert.equal(status.posts.some((post) => post.id === "2135197204747100509"), false);
   assert.equal(status.posts.some((post) => post.id === "2135196735949709398"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135568819880132712"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135568863551214003"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135568906609893538"), false);
   assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
@@ -220,6 +226,7 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const fp4Patent = status.posts.find((post) => post.id === "2135568754159559015");
   const sleepImage = status.posts.find((post) => post.id === "2135314250797322581");
   const nvidiaDataflow = status.posts.find((post) => post.id === "2135195649272598881");
   const gptAda = status.posts.find((post) => post.id === "2135195359165215206");
@@ -324,6 +331,13 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(fp4Patent.text, FP4_PATENT_TEXT);
+  assert.equal(fp4Patent.url, "https://x.com/Luke_Shanks_Liu/status/2135568754159559015");
+  assert.equal(fp4Patent.created_at, "2026-12-23T02:50:42.000Z");
+  assert.equal(fp4Patent.text.includes("2x\u20134x"), true);
+  assert.equal((fp4Patent.text.match(/\u2014/g) || []).length, 2);
+  assert.equal(fp4Patent.text.endsWith("\n\nhttps://t.co/FtA1wIpNDw"), true);
+  assert.equal(fp4Patent.text.length > 280, true);
   assert.equal(sleepImage.text, SLEEP_IMAGE_TEXT);
   assert.equal(sleepImage.url, "https://x.com/Luke_Shanks_Liu/status/2135314250797322581");
   assert.equal(sleepImage.created_at, "2026-12-22T09:59:24.000Z");

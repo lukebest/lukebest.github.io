@@ -486,6 +486,23 @@ Each claim below is only what the linked post says. This section covers only the
 3. A short public line about model releases. The post says "gpt ada, opus 5.6, everything in tech is over.😐". This file records that public line only. It does not treat it as a confirmed private view.
    - 2026-12-22T02:06:58.000Z · https://x.com/Luke_Shanks_Liu/status/2135195359165215206
 
+## 2026-12-23
+
+- fetched_at: 2026-12-23T13:35:57.796Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 84
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot.
+
+1. 4-bit AI and NVIDIA patent applications US 2026/0310750 A1 and US 2026/0310751 A1. The post says everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup, and that reading NVIDIA's twin patent applications published October 8, 2026 shows a hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem. It says that on Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM, and that adding fine-grained block scale factors on top of that makes the register file drown in port contention and spills. The post ends with the media link https://t.co/FtA1wIpNDw. This file records those public lines only. It does not treat them as a confirmed private view.
+   - 2026-12-23T02:50:42.000Z · https://x.com/Luke_Shanks_Liu/status/2135568754159559015
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
