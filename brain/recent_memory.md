@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-22T08:49:46.084Z
+- fetched_at: 2026-12-23T08:44:07.588Z
 - ok: yes
 - reason: none
-- events_in_window: 77
+- events_in_window: 79
 - events_recorded_below: 12
 - public_repo_count: 21
 - repo_list_complete: yes
@@ -24,6 +24,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-23T07:06:14Z · star · started · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
+- 2026-12-23T03:42:06Z · star · started · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
+- 2026-12-23T03:37:19Z · star · started · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
+- 2026-12-22T08:35:22Z · push · lukebest/bufferless-ring-noc · ref refs/heads/main · head a1a20f1 · commits 1 · subject: add for ai agent · https://github.com/lukebest/bufferless-ring-noc/commit/a1a20f14d7c5b6d3391f72e72bb1aa37b9b5483b
 - 2026-12-21T07:46:12Z · public · lukebest/TuringSim · https://github.com/lukebest/TuringSim
 - 2026-12-20T12:25:25Z · pull_request · merged · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
 - 2026-12-17T13:00:03Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 3daab96 · commits 4 · subject: test: bind recent_memory fetch times to the synced snapshots · subject: Merge master and stop pinning nightly sync clocks · subject: Merge master into cursor/fix-memory-fetch-timestamp-aa77 · https://github.com/lukebest/lukebest.github.io/commit/3daab9618c6e8f25b64c204e2c0818c33f91153e
@@ -32,16 +36,12 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-15T02:45:19Z · other · omacom/omarchy-plugin-marketplace · IssueCommentEvent · https://github.com/omacom/omarchy-plugin-marketplace
 - 2026-12-14T08:28:36Z · push · lukebest/omarsync · ref refs/heads/main · head 98835d6 · commits 2 · subject: Fix three medium findings from the 2.1.0 marketplace review. · subject: Merge pull request #7 from lukebest/cursor/security-review-fixes-f5c3 · https://github.com/lukebest/omarsync/commit/98835d6b91be11ab2328907e355faabd5021e465
 - 2026-12-14T08:28:34Z · pull_request · merged · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
-- 2026-12-14T08:28:28Z · pull_request_review · created · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
-- 2026-12-14T02:00:56Z · pull_request · opened · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
-- 2026-12-13T03:27:54Z · issue · opened · omacom/omarchy-plugin-marketplace · #18137 · title: [Verify]: Omarsync 2.1.0 · https://github.com/omacom/omarchy-plugin-marketplace/issues/18137
-- 2026-12-13T03:27:32Z · push · lukebest/omarsync · ref refs/heads/main · head 800bccb · commits 1 · subject: Release v2.1.0: fix cross-machine apply, 2x-6x speedup, and native GUI upgrade · https://github.com/lukebest/omarsync/commit/800bccbbfc3adfe84294a86aebee00bb8483dcb5
 
 ## Public repos by recent push
 
+- lukebest/lukebest.github.io · pushed 2026-12-22T13:33:54Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/TuringSim · pushed 2026-12-22T03:39:53Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
-- lukebest/lukebest.github.io · pushed 2026-12-21T13:35:16Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
@@ -50,14 +50,14 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Stars given
 
+- 2026-12-23T07:06:14Z · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
+- 2026-12-23T03:42:06Z · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
+- 2026-12-23T03:37:19Z · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
 - 2026-12-06T06:04:53Z · chipweaver/veripower · https://github.com/chipweaver/veripower
 - 2026-12-03T11:49:30Z · appshubcc/Bettbox · https://github.com/appshubcc/Bettbox
 - 2026-11-30T10:06:19Z · NVIDIA/nccl · https://github.com/NVIDIA/nccl
 - 2026-11-11T10:31:39Z · openai/codex · https://github.com/openai/codex
 - 2026-11-08T09:03:06Z · memory-of-star/OpenSUN · https://github.com/memory-of-star/OpenSUN
-- 2026-11-04T14:48:07Z · handsomestWei/patent-disclosure-skill · https://github.com/handsomestWei/patent-disclosure-skill
-- 2026-11-04T10:21:08Z · anthropics/FlashProve · https://github.com/anthropics/FlashProve
-- 2026-11-03T08:08:12Z · deepseek-ai/deepseek-harness · https://github.com/deepseek-ai/deepseek-harness
 
 ## Public X posts
 
