@@ -67,8 +67,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-23T13:35:57.796Z
+- fetched_at: 2026-12-24T13:37:13.967Z
 - source: x_api:get_users_posts
+- 2026-12-24T02:05:21.000Z · Once you stitch two reticle-limit GPU dies together (like Blackwell B200) or push HBM4E to 2,048 bits per stack, you run out of die shoreline and interposer routing layers long before you run out of transistors.
+
+Standard unidirectional links (UCIe / standard HBM) need two separate wires for every full-duplex lane — forcing HBM4E to double interposer layers over HBM3E (5x over HBM2). NVIDIA's patent US 2025/0358091 A1 ("Die-to-die interface using simultaneous bidirectional links on an interposer", published Nov 2025) takes a much nastier shortcut: send and receive on the exact same wire at the exact same time. · https://x.com/Luke_Shanks_Liu/status/2135919727696658935
 - 2026-12-23T02:50:42.000Z · Everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup. Read NVIDIA's twin patent applications published October 8, 2026 — US 2026/0310750 A1 and US 2026/0310751 A1 — and you see the hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem.
 
 On Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM. Add fine-grained block scale factors on top of that and the register file drowns in port contention and spills.
