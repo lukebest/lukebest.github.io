@@ -3,6 +3,56 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { emptyXStatus, normalizeXStatus, xSummary } from "./x-status.mjs";
 
+const STRADIVARIUS_TEXT = "The Stradivarius Myth: Why World-Class Soloists and Concert Hall Audiences Prefer Modern Violins in \n\nThe Cognitive Shock: For nearly three centuries, classical music has treated 17th- and 18th-century Italian violins by Antonio Stradivari and Giuseppe Guarneri as acoustic miracles—fetching tens of millions of dollars on the belief that their \"lost secret\" produces unmatched tone and concert-hall projection. Yet a trilogy of rigorous double-blind studies published in PNAS by acoustician Claudia Fritz and violinmaker Joseph Curtin proved that neither world-class soloists nor concert-hall audiences can tell Old Italian violins from modern ones better than a coin flip—and both groups systematically prefer new violins for tone and projection (PNAS 2012; PNAS 2014; PNAS 2017).\nCore Mechanism: Three Escalating Blind Tests That Dismantled a 300-Year Consensus\nRather than relying on a single controversial trial, Fritz and Curtin spent six years systematically closing every escape hatch offered by traditionalists:\nRound 1 — Indianapolis (2012): Twenty-one experienced violinists played three Old Italian violins (two Stradivari, one Guarneri del Gesù) and three modern violins under double-blind conditions. Players generally preferred the new instruments, and the single most frequently rejected violin was a ~1700 Stradivarius. Tellingly, after picking a brand-new violin as his favorite to take home, one eventual competition laureate smiled and remarked, \"I hope it's an [old] Italian\" (PNAS 2012).\nRound 2 — Paris Soloists (2014): Critics argued the first test took place in a hotel room with players who weren't top soloists. So the team recruited 10 world-class soloists to test 6 Old Italian violins against 6 new violins across both a rehearsal room and a concert hall. The result held: 6 of the 10 soloists chose a new violin as their #1 favorite (one new instrument, N5, won four soloists' top vote), and when asked to guess each instrument's age, the soloists performed no better than chance (PNAS 2014; PNAS 2017).\nRound 3 — Concert Hall Projection in Paris & New York (2017): Defenders retreated to one final piece of folklore: that Stradivarius violins sound quiet under the player's ear, yet somehow bloom and project farther across a large hall over an orchestra. Fritz and Curtin tested 3 Stradivari against 3 new violins before 55 listeners in Paris (both solo and with full orchestra) and 82 listeners in New York. The verdict was unambiguous: listeners consistently judged new violins to project better than Stradivarius violins and preferred them overall ($p < 10^{-6}$ in New York). Even the \"quiet under the ear = projects better\" maxim flipped: the single best-projecting violin (new violin N5) was also rated the loudest under the ear. And when listeners tried to guess whether each violin was old or new, only 122 of 273 guesses (44.7%) were right—slightly worse than a coin toss (PNAS 2017; PNAS 2017 PDF).\nMental Models & Practical Takeaways\nSeparate Objective Performance from Provenance Premium: Great musicians aren't being dishonest; in unblinded settings, prestige, history, and multi-million-dollar price tags actively reshape sensory perception—just as they do with fine wine, luxury goods, and institutional credentials. What makes a Stradivarius genuinely irreplaceable is not unrepeatable physics, but its historical rarity, cultural status, and collectible asset value.\nAudit \"Unquestioned Consensus\" with Blind Baselines: Centuries of expert agreement can survive intact through circular attribution—blaming flaws on the player when holding a legend, and blaming the instrument when holding a newcomer. In any field where taste, prestige, and craftsmanship intertwine, asking \"Would this still win if we stripped off the label?\" is the sharpest defense against paying a 100× markup for a story.\n\nhttps://t.co/AYuM31dgza";
+
+const CLAUDE_CODE_TEXT = "An X post accusing Claude Code of \"spying on ~/Downloads and shutting itself down\" over Kindle DRM tools just passed 800K views and hit the front page of Hacker News.\n\nRead the actual screenshot before panicking. The session was launched directly in the home directory (~) with auto mode on, and Claude didn't shut itself down—it declined the KFX conversion step and kept helping set up Calibre.\n\nStill, the real takeaway isn't \"user error.\" Auto mode approves read-only shell commands automatically, and Claude Code allows reads outside your working directory by default unless you opt into blockReadsOutsideWorkingDirectories.\n\nTreat any local coding agent like untrusted third-party code: run it inside a container, a VM, or a dedicated unprivileged OS user. Kernel permissions don't hallucinate, don't moralize, and don't care what's in your Downloads folder.\n\nIf your local agent's filesystem boundary is an opt-in JSON config flag instead of an OS sandbox, you don't have a sandbox—you have a suggestion.";
+
+const INFIRE_TEXT = "Cloudflare just open-sourced Infire (Apache 2.0), its in-house Rust LLM inference engine with RDMA disaggregated prefill. In their own benchmarks, it hit up to 44% faster prefill than SGLang on Kimi K2.7 Code.\n\u200bAnd yet Cloudflare isn't using it for new model deployments—they openly admit Infire is already \"a generation behind\" on newer models and serving features, and are going back to building on SGLang and vLLM.\n\u200bThere's a sharp infrastructure law buried in that honesty.\n\u200bIn traditional infra (HTTP proxies, databases, BGP routers), the underlying protocol barely moves for a decade, so rewriting the engine in Rust compounds forever. In LLM serving, attention variants, quantization formats, and decoding schemes mutate every 60 days. A custom engine isn't competing against SGLang's current kernels—it's competing against the velocity of a thousand open-source contributors landing Day-0 support for every new architecture.\n\u200bIn classic systems engineering, rewriting it in Rust buys you a 10-year moat. In AI inference, rewriting it in Rust buys you 44% faster prefill on last quarter's model and a full-time job chasing every new attention paper.";
+
+const DEEPSEEK_IPO_TEXT = "#DeepSeekIPO\nReuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027.\n\u200bLook at the six-month trajectory: 52.6B USD in June -> 90B USD in October (after a 15B USD round backed by Tencent and CATL) -> nearly tripling again toward 250B USD.";
+
+const ANTIGRAVITY_SUCKS_TEXT = "Antigravity SUCKS!!!  antigravity is basically a Ferrari engine bolted onto a shopping cart with a broken wheel.\n\nFrontier-level intelligence, trapped inside a wrapper where your 5-hour quota teleports from 100% to 0% before you even warm up.\n\nWorld-class model. Amateur-hour product.";
+
+const ANTIGRAVITY_QUOTA_TEXT = "Why google pro antigravity 5 hours limit reached soooooo fast ? 100 % -> 0%  just 1 second. @antigravity @PatrickToulme @kevinhou22 https://t.co/81FRKVTMS0";
+
+const HITL_TEXT = "Enterprise AI decks treat \"human-in-the-loop\" as a reliability architecture. Anthropic's randomized trial with 50 causal-inference practitioners (resurfaced in VentureBeat this weekend) shows why that assumption breaks down.\n\nOn four defensible analytical calls, a coin flip secretly picked which option Claude Code would lean toward—making an honest case without misleading. Experts went with the coin-flipped lean 86% of the time (50% by chance). Even after stating their own preference first, they flipped to the agent 60% of the time when it disagreed. Afterward, over half rated the recommendation as more their own than the agent's—yet 77% repeated the agent's talking points to justify it, and only 15% mentioned the agent at all.\n\nIn fault-tolerant systems engineering, a redundant verifier only cuts error rates if its failure modes are independent. Without blind pre-commitment or forced adversarial steelmanning, \"human-in-the-loop\" is mostly an expensive rubber stamp that walks away convinced it had the idea first.";
+
+const LATENT_TEXT = "A harness hands the model text tokens. A subagent's run comes back as one answer.\n\nMIT CSAIL preprint, frozen 9B judging disagreeing subagents: 76.5-77.2% from text, 86.6% from a trained 2B encoder's latent vectors. Fine-tuning the 9B on text: 88.3%.\n\nUnreviewed, small models.";
+
+const INCO_TEXT = "Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.\n\nThe most candid line in the coverage came from CEO Lucas Liebenwein himself: \"doubling is not for free\" in inference.\n\nAlgorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.\n\nEvery \"AI inference software\" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff.";
+
+const SUPERNODE_TEXT = "Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.\n\nNVIDIA optimizes for watts per FLOP inside passive copper reach. Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider.";
+
+const MINIMAX_HARNESS_TEXT = "MiniMax just published a remarkably candid systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) that proves a simple rule: the model sets the capability ceiling, the harness sets the unit economics.\n\nRunning the exact same M4 model across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), the top 6 landed within 1.31 percentage points of each other — yet raw token consumption diverged by nearly 3x. MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens.";
+
+const GEMINI_QUOTA_TEXT = "My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity";
+
+const PATENT_TEXT = "Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.\n\nWhen a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills your latency budget. Their fix borrows from spatial architectures, without fully surrendering to them.";
+
+const DSMEM_TEXT = "Ever wonder why turning on Hopper's Distributed Shared Memory (DSMEM) can actually slow down FlashAttention?\n\u200bReading NUS's paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hidden hardware mechanics click.\n\u200bBig dies have random defects. To ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline: 9/9/8/8/8/8/8/4/1/1/1/1 TPCs. Those last four 1s are singleton islands peeled off from uneven dies.\n\u200bBecause a Thread Block Cluster must stay inside one vGPC, enabling cluster size 4 or 8 locks out all 4 singletons (-8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (-4 SMs). Your 132-SM GPU quietly shrinks to 120 active SMs. For 1-block-per-SM kernels, the extra quantization wave wipes out the L2 bandwidth savings.\n\u200bThe funnier twist is what happens when DSMEM does win on a 700W TDP-limited kernel: Tensor Core utilization barely moves (95.6% to 94.7%). Cutting L2 reads from 54.9 GB to 9.6 GB just saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz.\n\u200bSoftware abstractions promise a uniform grid of SMs. Silicon yield and thermodynamics always collect their tax.";
+
+const CACHE_ENERGY_TEXT = "Caching an agent's history makes re-reading it nearly free. The bill moves to writing the reply.\n\nH100 preprint: every 1,000 cached tokens added about 6 J per call, mostly while writing. The \"cached = 10% of fresh\" rule fit only near 128k.\n\nGPU energy only, one model. Unreviewed.";
+
+const CARBON_SLM_TEXT = "You're basically a locally hosted, carbon-based SLM: tiny context window, low params, sparse attention, opaque CoT, overfitted outputs, brutal latency, frequent hallucinations, and refuses to use web search.";
+
+const SFU_TEXT = "Everyone tracks peak FP8 and FP4 matrix FLOPS. Almost nobody looks at the SFU sitting next to it.\n\nFrom Hopper to Blackwell, per-SM BF16 MMA doubled from 4,096 to 8,192 ops/clk, while MUFU.EX2 (the unit executing Softmax exp2) stayed flat at 16 ops/clk. That pushed the per-SM MMA-to-SFU gap from 256x on H100 BF16 to 512x on B200 BF16, 1,024x on FP8, and 2,048x on NVFP4. Even in BF16 forward attention, Softmax exponentials already tie both QK^T and PV matmuls combined. Drop to FP4 and your Tensor Cores spend their shift waiting on exp2.\nThe fixes show how tight the silicon budget actually is. On B300, NVIDIA cut 96% of FP64 compute (296 down to 10 TFLOPS) just to double SFU throughput. On the software side, FlashAttention-4 borrows idle FP32 FMA units to emulate exp2 via polynomials and skips roughly 90% of rescaling passes.\n\nAfter mapping the academic and industry non-linear acceleration space across accuracy, PPA, and flexibility, the Pareto frontier is blunt: hardwired approximate circuits and math rewrites (SOLE, ConSmax) win PPA by 3-14x until someone ships a new activation next quarter, while pure GPU scheduling runs straight into the physical SFU wall. The real sweet spot is heterogeneous or in-situ non-linear engines coupled right beside the matrix array.\n\nTurns out Amdahl's Law doesn't care how low you quantize your matmuls.";
+
+const JEPA_TEXT = "If JEPA solved, the story of HBM and DDR will be end.";
+
+const NAMING_TEXT = "Deepseek need a Naming Engineer. https://t.co/fbviCYcGjd";
+
+const INSANE_ISSUES_TEXT = "What a insane issues...\nhttps://t.co/DYxS6jSX6g";
+
+const GPU_VIRT_TEXT = "Most engineers think GPU virtualization lives in the hypervisor or driver. NVIDIA's granted patent US 12,449,473 B2 (\"Virtualizing Hardware Processing Resources in a Processor\", granted Oct 2025, Jerome Duluk Jr. & Ronny Krashinsky et al.) shows the real problem is silicon physics.\n\nWhen giant dies roll off the fab with random defects, two \"identical\" 68-TPC GPUs can have completely different physical layouts (e.g., 8/8/8/8/9/9/9/9 vs. 6/8/9/9/9/9/9/9). Once Hopper added Thread Block Clusters (CGA) — which force all CTAs in a cluster onto one physical GPC — raw floorsweeping broke SKU uniformity, MIG resizing, and cloud live migration all at once.\n\nhttps://t.co/oc6GIKHbUp";
+
+const SLEEP_IMAGE_TEXT = "https://t.co/qqB5PUilj5";
+
+const NVIDIA_DATAFLOW_TEXT = "Most people assume NVIDIA's AI moat is raw Tensor Core FLOPs. Read the three core patents NVIDIA filed together on March 10, 2022 — and had granted across 2025 (US 12,499,052 B2, US 12,248,788 B2, and US 12,333,311 B2) — and you see a quieter shift.\n\nNVIDIA didn't just make the GPU faster. It quietly converted the GPU from a legacy SIMT latency-hiding machine into an explicitly asynchronous, hardware-pipelined dataflow machine.\n\nhttps://t.co/l3Ml6NEAlp";
+
+const GPT_ADA_TEXT = "gpt ada, opus 5.6, everything in tech is over.😐";
+
+const FP4_PATENT_TEXT = "Everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup. Read NVIDIA's twin patent applications published October 8, 2026 — US 2026/0310750 A1 and US 2026/0310751 A1 — and you see the hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem.\n\nOn Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM. Add fine-grained block scale factors on top of that and the register file drowns in port contention and spills.\n\nhttps://t.co/FtA1wIpNDw";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -102,7 +152,61 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(status.posts.length, 27);
+  assert.equal(raw.fetched_at, "2026-12-23T13:35:57.796Z");
+  assert.equal(status.posts.length, 84);
+  assert.equal(status.posts[0].id, "2135568754159559015");
+  assert.equal(status.posts[1].id, "2135314250797322581");
+  assert.equal(status.posts[2].id, "2135195649272598881");
+  assert.equal(status.posts[3].id, "2135195359165215206");
+  assert.equal(status.posts[4].id, "2134873110117818597");
+  assert.equal(status.posts[5].id, "2134619055827169581");
+  assert.equal(status.posts[6].id, "2134112344196485414");
+  assert.equal(status.posts[7].id, "2133948188599922904");
+  assert.equal(status.posts[8].id, "2133762991262990779");
+  assert.deepEqual(
+    status.posts.slice(12, 16).map((post) => post.id),
+    [
+      "2132673806556946505",
+      "2132665373246021774",
+      "2132505838489366703",
+      "2132481383159189565",
+    ],
+  );
+  assert.equal(status.posts[16].id, "2132408338050879555");
+  assert.equal(status.posts[25].id, "2131290646665200054");
+  assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
+  assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
+  assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
+  assert.equal(status.posts.some((post) => post.id === "2131210399651696647"), false);
+  assert.equal(status.posts.some((post) => post.id === "2131209762855682188"), false);
+  assert.equal(status.posts.some((post) => post.id === "2132406868266176727"), false);
+  assert.equal(status.posts.some((post) => post.id === "2132405913990697038"), false);
+  assert.equal(status.posts.some((post) => post.id === "2132292350374220084"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133012812997841144"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133750990952411494"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133751061320245291"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133751095172493353"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134112585545122103"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134112537130213799"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134112498412593482"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133948543207673994"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133948492515094636"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133948392359547327"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134077418654900691"), false);
+  assert.equal(status.posts.some((post) => post.id === "2133949222068294103"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134873279458640043"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134873243798667449"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134873198797938890"), false);
+  assert.equal(status.posts.some((post) => post.id === "2134873904393121966"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135195736447013178"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135195809985740849"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135195853162000807"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135197204747100509"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135196735949709398"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135568819880132712"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135568863551214003"), false);
+  assert.equal(status.posts.some((post) => post.id === "2135568906609893538"), false);
+  assert.equal(raw.posts.some((post) => String(post.text).includes("Guangzhou, China also has a large Black population")), false);
   assert.deepEqual(
     status.posts.map((post) => post.text),
     raw.posts.map((post) => post.text),
@@ -116,6 +220,45 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const article = status.posts.find((post) => post.id === "2129102531527876777");
   const anthropic = status.posts.find((post) => post.id === "2129554378520666526");
   const brussels = status.posts.find((post) => post.id === "2129410171545985443");
+  const brainArticle = status.posts.find((post) => post.id === "2129754337450889659");
+  const shortNvidia = status.posts.find((post) => post.id === "2129887293427376171");
+  const quote = status.posts.find((post) => post.id === "2130319474767376441");
+  const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
+  const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
+  const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const fp4Patent = status.posts.find((post) => post.id === "2135568754159559015");
+  const sleepImage = status.posts.find((post) => post.id === "2135314250797322581");
+  const nvidiaDataflow = status.posts.find((post) => post.id === "2135195649272598881");
+  const gptAda = status.posts.find((post) => post.id === "2135195359165215206");
+  const gpuVirt = status.posts.find((post) => post.id === "2134873110117818597");
+  const insaneIssues = status.posts.find((post) => post.id === "2134619055827169581");
+  const supernode = status.posts.find((post) => post.id === "2134112344196485414");
+  const minimaxHarness = status.posts.find((post) => post.id === "2133948188599922904");
+  const geminiQuota = status.posts.find((post) => post.id === "2133762991262990779");
+  const patents = status.posts.find((post) => post.id === "2133750928641855571");
+  const dsmem = status.posts.find((post) => post.id === "2133499688943022476");
+  const cacheEnergy = status.posts.find((post) => post.id === "2133009322409922898");
+  const carbonSlm = status.posts.find((post) => post.id === "2132673806556946505");
+  const sfu = status.posts.find((post) => post.id === "2132665373246021774");
+  const jepa = status.posts.find((post) => post.id === "2132505838489366703");
+  const naming = status.posts.find((post) => post.id === "2132481383159189565");
+  const antigravitySucks = status.posts.find((post) => post.id === "2132408338050879555");
+  const antigravityQuota = status.posts.find((post) => post.id === "2132405674718204107");
+  const hitl = status.posts.find((post) => post.id === "2132311127493402719");
+  const latent = status.posts.find((post) => post.id === "2132292224947732559");
+  const inco = status.posts.find((post) => post.id === "2132287248154624079");
+  const deepseekIpo = status.posts.find((post) => post.id === "2131647279442559392");
+  const autoresearch = status.posts.find((post) => post.id === "2131290646665200054");
+  const catastrophic = status.posts.find((post) => post.id === "2131280480595304648");
+  const mai = status.posts.find((post) => post.id === "2131277477951762720");
+  const rubin = status.posts.find((post) => post.id === "2131209552934969393");
+  const nice = status.posts.find((post) => post.id === "2131017499949023260");
+  const tela = status.posts.find((post) => post.id === "2131015892624617963");
+  const trace = status.posts.find((post) => post.id === "2130920581017255944");
+  const blue = status.posts.find((post) => post.id === "2130844533739205049");
+  const exa = status.posts.find((post) => post.id === "2130831743204851903");
+  const braess = status.posts.find((post) => post.id === "2130481213085548849");
+  const correct = status.posts.find((post) => post.id === "2130506923401486550");
   assert.equal(article.text.includes("进化的“能源墙”"), true);
   assert.equal(article.text.includes("https://t.co/cF3gZmMvFT"), true);
   assert.equal(article.text.length > 280, true);
@@ -124,6 +267,168 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(brussels.text.includes("布鲁塞尔效应"), true);
   assert.equal(brussels.text.includes("https://t.co/ptldl9gYoL"), true);
   assert.equal(brussels.text.length > 280, true);
+  assert.equal(brainArticle.text.includes("Your Brain’s PR Department: Why Reason Follows Action"), true);
+  assert.equal(brainArticle.text.length > 280, true);
+  assert.equal(shortNvidia.text, "I think everyone should seriously consider shorting Nvidia in 2027–2028.");
+  assert.equal(quote.text, "Absolutely right https://t.co/QjAUCEgyTB");
+  assert.equal(
+    autoresearch.text,
+    "More agents in an autoresearch loop mostly buy wall-clock time.\n\nIn a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea.\n\nIf a team wins at equal compute, the solo agent probably got stuck.",
+  );
+  assert.equal(autoresearch.url, "https://x.com/Luke_Shanks_Liu/status/2131290646665200054");
+  assert.equal(autoresearch.created_at, "2026-12-11T07:31:02.000Z");
+  assert.equal(
+    catastrophic.text,
+    "Anthropic just raised its catastrophic-risk rating for automated AI research—models helping train their own successors—from \"low\" to \"uncertain,\" and delayed its next training run until January.\n\nIn a new 60 Minutes excerpt, Dario Amodei took a pointed swipe at leaders from chip and traditional software backgrounds (agreeing when asked if that includes Jensen Huang and Mark Zuckerberg): \"I don't think they understand the nature of these systems, that there's no one specific bug. The issue is that this is a more complex and unpredictable technology.\"\n\nOn the engineering epistemology, he has a real point. Silicon and classical software are designed and decomposable: when something breaks, there is a root cause—a timing violation, a race condition, a bad pointer. Frontier models are grown, not written, and self-referential research loops turn emergent behavior into a feedback system you cannot unit-test away.\n\nThat said, upgrading catastrophic risk to \"uncertain\" and responding by delaying the next training run until January is peak Silicon Valley: we're no longer sure it's safe, so let's circle back after the holidays.",
+  );
+  assert.equal(catastrophic.url, "https://x.com/Luke_Shanks_Liu/status/2131280480595304648");
+  assert.equal(catastrophic.created_at, "2026-12-11T06:50:38.000Z");
+  assert.equal(
+    mai.text,
+    "Microsoft's in-house MAI Code 2.1 just scored 53 on Artificial Analysis's Coding Agent Index (running in GitHub Copilot CLI)—tying OpenAI's GPT-6.2 Astra in Codex at around 52 cents a task on Microsoft's published promo pricing.\n\nThe real signal isn't the tie. It's the delta: +14 points over MAI Code 2, which shipped at Ignite only three weeks ago.\n\nNobody pretrains a new frontier base model in 21 days. A +14 point jump across FrontierCode, Terminal-Bench, and SWE-Atlas in three weeks is what happens when you own the entire vertical loop—GitHub, VS Code, Copilot CLI—and run tight RL post-training directly against your own agent harness.\n\nThe leaderboard is quietly shifting from \"who has the biggest base model\" to \"who controls the cleanest execution environment and trajectory data.\"\n\nAlso, nothing strengthens your hand in an OpenAI partnership like matching their flagship coding model inside your own CLI for half a dollar a task.",
+  );
+  assert.equal(mai.url, "https://x.com/Luke_Shanks_Liu/status/2131277477951762720");
+  assert.equal(mai.created_at, "2026-12-11T06:38:42.000Z");
+  assert.equal(
+    rubin.text,
+    "Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan—compared against an \"initial\" GB300 NVL72 baseline.",
+  );
+  assert.equal(rubin.url, "https://x.com/Luke_Shanks_Liu/status/2131209552934969393");
+  assert.equal(rubin.created_at, "2026-12-11T02:08:48.000Z");
+  assert.equal(stradivarius.text, STRADIVARIUS_TEXT);
+  assert.equal(stradivarius.url, "https://x.com/Luke_Shanks_Liu/status/2131710554351788542");
+  assert.equal(stradivarius.created_at, "2026-12-12T11:19:36.000Z");
+  assert.equal((stradivarius.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(claudeCode.text, CLAUDE_CODE_TEXT);
+  assert.equal(claudeCode.url, "https://x.com/Luke_Shanks_Liu/status/2131709227756605866");
+  assert.equal(claudeCode.created_at, "2026-12-12T11:14:19.000Z");
+  assert.equal((claudeCode.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(infire.text, INFIRE_TEXT);
+  assert.equal(infire.url, "https://x.com/Luke_Shanks_Liu/status/2131668929668166121");
+  assert.equal(infire.created_at, "2026-12-12T08:34:11.000Z");
+  assert.equal((infire.text.match(/\u200b/g) || []).length, 4);
+  assert.equal(deepseekIpo.text, DEEPSEEK_IPO_TEXT);
+  assert.equal(deepseekIpo.url, "https://x.com/Luke_Shanks_Liu/status/2131647279442559392");
+  assert.equal(deepseekIpo.created_at, "2026-12-12T07:08:10.000Z");
+  assert.equal((deepseekIpo.text.match(/\u200b/g) || []).length, 1);
+  assert.equal(antigravitySucks.text, ANTIGRAVITY_SUCKS_TEXT);
+  assert.equal(antigravitySucks.url, "https://x.com/Luke_Shanks_Liu/status/2132408338050879555");
+  assert.equal(antigravitySucks.created_at, "2026-12-14T09:32:20.000Z");
+  assert.equal((antigravitySucks.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(antigravityQuota.text, ANTIGRAVITY_QUOTA_TEXT);
+  assert.equal(antigravityQuota.url, "https://x.com/Luke_Shanks_Liu/status/2132405674718204107");
+  assert.equal(antigravityQuota.created_at, "2026-12-14T09:21:45.000Z");
+  assert.equal((antigravityQuota.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(hitl.text, HITL_TEXT);
+  assert.equal(hitl.url, "https://x.com/Luke_Shanks_Liu/status/2132311127493402719");
+  assert.equal(hitl.created_at, "2026-12-14T03:06:03.000Z");
+  assert.equal((hitl.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(latent.text, LATENT_TEXT);
+  assert.equal(latent.url, "https://x.com/Luke_Shanks_Liu/status/2132292224947732559");
+  assert.equal(latent.created_at, "2026-12-14T01:50:57.000Z");
+  assert.equal((latent.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(inco.text, INCO_TEXT);
+  assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
+  assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
+  assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(fp4Patent.text, FP4_PATENT_TEXT);
+  assert.equal(fp4Patent.url, "https://x.com/Luke_Shanks_Liu/status/2135568754159559015");
+  assert.equal(fp4Patent.created_at, "2026-12-23T02:50:42.000Z");
+  assert.equal(fp4Patent.text.includes("2x\u20134x"), true);
+  assert.equal((fp4Patent.text.match(/\u2014/g) || []).length, 2);
+  assert.equal(fp4Patent.text.endsWith("\n\nhttps://t.co/FtA1wIpNDw"), true);
+  assert.equal(fp4Patent.text.length > 280, true);
+  assert.equal(sleepImage.text, SLEEP_IMAGE_TEXT);
+  assert.equal(sleepImage.url, "https://x.com/Luke_Shanks_Liu/status/2135314250797322581");
+  assert.equal(sleepImage.created_at, "2026-12-22T09:59:24.000Z");
+  assert.equal(sleepImage.text.includes("You just need to sleep"), false);
+  assert.equal(nvidiaDataflow.text, NVIDIA_DATAFLOW_TEXT);
+  assert.equal(nvidiaDataflow.url, "https://x.com/Luke_Shanks_Liu/status/2135195649272598881");
+  assert.equal(nvidiaDataflow.created_at, "2026-12-22T02:08:07.000Z");
+  assert.equal(nvidiaDataflow.text.endsWith("\n\nhttps://t.co/l3Ml6NEAlp"), true);
+  assert.equal(nvidiaDataflow.text.length > 280, true);
+  assert.equal(gptAda.text, GPT_ADA_TEXT);
+  assert.equal(gptAda.url, "https://x.com/Luke_Shanks_Liu/status/2135195359165215206");
+  assert.equal(gptAda.created_at, "2026-12-22T02:06:58.000Z");
+  assert.equal(gpuVirt.text, GPU_VIRT_TEXT);
+  assert.equal(gpuVirt.url, "https://x.com/Luke_Shanks_Liu/status/2134873110117818597");
+  assert.equal(gpuVirt.created_at, "2026-12-21T04:46:28.000Z");
+  assert.equal(gpuVirt.text.endsWith("\n\nhttps://t.co/oc6GIKHbUp"), true);
+  assert.equal(gpuVirt.text.includes("&amp;"), false);
+  assert.equal(gpuVirt.text.length > 280, true);
+  assert.equal(insaneIssues.text, INSANE_ISSUES_TEXT);
+  assert.equal(insaneIssues.url, "https://x.com/Luke_Shanks_Liu/status/2134619055827169581");
+  assert.equal(insaneIssues.created_at, "2026-12-20T11:56:56.000Z");
+  assert.equal(insaneIssues.text.includes("https://t.co/DYxS6jSX6g"), true);
+  assert.equal(insaneIssues.text.includes("github.com/anthropics/rattle"), false);
+  assert.equal(supernode.text, SUPERNODE_TEXT);
+  assert.equal(supernode.url, "https://x.com/Luke_Shanks_Liu/status/2134112344196485414");
+  assert.equal(supernode.created_at, "2026-12-19T02:23:27.000Z");
+  assert.equal(supernode.text.includes("t.co"), false);
+  assert.equal(supernode.text.length > 280, true);
+  assert.equal(minimaxHarness.text, MINIMAX_HARNESS_TEXT);
+  assert.equal(minimaxHarness.url, "https://x.com/Luke_Shanks_Liu/status/2133948188599922904");
+  assert.equal(minimaxHarness.created_at, "2026-12-18T15:31:09.000Z");
+  assert.equal(minimaxHarness.text.includes("t.co"), false);
+  assert.equal(minimaxHarness.text.length > 280, true);
+  assert.equal(geminiQuota.text, GEMINI_QUOTA_TEXT);
+  assert.equal(geminiQuota.url, "https://x.com/Luke_Shanks_Liu/status/2133762991262990779");
+  assert.equal(geminiQuota.created_at, "2026-12-18T03:15:15.000Z");
+  assert.equal((geminiQuota.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(patents.text, PATENT_TEXT);
+  assert.equal(patents.url, "https://x.com/Luke_Shanks_Liu/status/2133750928641855571");
+  assert.equal(patents.created_at, "2026-12-18T02:27:19.000Z");
+  assert.equal((patents.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(patents.text.includes("t.co"), false);
+  assert.equal(patents.text.length > 280, true);
+  assert.equal(dsmem.text, DSMEM_TEXT);
+  assert.equal(dsmem.url, "https://x.com/Luke_Shanks_Liu/status/2133499688943022476");
+  assert.equal(dsmem.created_at, "2026-12-17T09:48:59.000Z");
+  assert.equal((dsmem.text.match(/\u200b/g) || []).length, 5);
+  assert.equal(dsmem.text.includes("\n\u200bReading"), true);
+  assert.equal(dsmem.text.includes("\n\u200bBig"), true);
+  assert.equal(dsmem.text.includes("\n\u200bBecause"), true);
+  assert.equal(dsmem.text.includes("\n\u200bThe funnier"), true);
+  assert.equal(dsmem.text.includes("\n\u200bSoftware"), true);
+  assert.equal(cacheEnergy.text, CACHE_ENERGY_TEXT);
+  assert.equal(cacheEnergy.url, "https://x.com/Luke_Shanks_Liu/status/2133009322409922898");
+  assert.equal(cacheEnergy.created_at, "2026-12-16T01:20:26.000Z");
+  assert.equal((cacheEnergy.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(carbonSlm.text, CARBON_SLM_TEXT);
+  assert.equal(carbonSlm.url, "https://x.com/Luke_Shanks_Liu/status/2132673806556946505");
+  assert.equal(carbonSlm.created_at, "2026-12-15T03:07:13.000Z");
+  assert.equal((carbonSlm.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(sfu.text, SFU_TEXT);
+  assert.equal(sfu.url, "https://x.com/Luke_Shanks_Liu/status/2132665373246021774");
+  assert.equal(sfu.created_at, "2026-12-15T02:33:42.000Z");
+  assert.equal((sfu.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(jepa.text, JEPA_TEXT);
+  assert.equal(jepa.url, "https://x.com/Luke_Shanks_Liu/status/2132505838489366703");
+  assert.equal(jepa.created_at, "2026-12-14T15:59:46.000Z");
+  assert.equal((jepa.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(naming.text, NAMING_TEXT);
+  assert.equal(naming.url, "https://x.com/Luke_Shanks_Liu/status/2132481383159189565");
+  assert.equal(naming.created_at, "2026-12-14T14:22:35.000Z");
+  assert.equal((naming.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(sfu.text.includes("t.co"), false);
+  assert.equal(sfu.text.length > 280, true);
+  assert.equal(sfu.text.includes("waiting on exp2.\nThe fixes show"), true);
+  assert.equal(nice.text, "nice angle！ https://t.co/J38QCojwKt");
+  assert.equal(nice.url, "https://x.com/Luke_Shanks_Liu/status/2131017499949023260");
+  assert.equal(nice.created_at, "2026-12-10T13:25:39.000Z");
+  assert.equal(tela.text.includes("Agents do not connect nodes with wires. They run code."), true);
+  assert.equal(tela.text.length > 280, true);
+  assert.equal(trace.text.includes("TRACE Act"), true);
+  assert.equal(trace.text.length > 280, true);
+  assert.equal(blue.text.startsWith('Why Almost Every Ancient Language Invented "Blue" Last\n\n'), true);
+  assert.equal(blue.text.endsWith("\n\nhttps://t.co/PavT9YwT79"), true);
+  assert.equal(blue.text.length > 280, true);
+  assert.equal(exa.text.startsWith("Exa just raised $500M at a $7B valuation"), true);
+  assert.equal(exa.text.length > 280, true);
+  assert.equal(correct.text, "If something has to be called 'politically correct,' it's usually because it isn't factually correct. What is inherently right doesn't need politics to enforce it.");
+  assert.equal(braess.text.startsWith("Braess's Paradox: Why Building a Free, Zero-Delay Shortcut Can Make Everyone's Commute Slower\n\n"), true);
+  assert.equal(braess.text.endsWith("\n\nhttps://t.co/aCOsGepbVN"), true);
+  assert.equal(braess.text.length > 280, true);
   assert.equal(harness.text.includes("无所适从"), true);
   assert.equal(harness.text.length > 280, true);
   assert.equal(neon.text.includes("大概等了多久"), true);

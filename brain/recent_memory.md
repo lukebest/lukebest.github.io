@@ -13,51 +13,51 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-06T10:17:31.526Z
+- fetched_at: 2026-12-24T08:47:28.191Z
 - ok: yes
 - reason: none
-- events_in_window: 67
+- events_in_window: 78
 - events_recorded_below: 12
-- public_repo_count: 35
+- public_repo_count: 21
 - repo_list_complete: yes
-- public_star_sum: 13
+- public_star_sum: 14
 
 ## Public events
 
-- 2026-12-06T08:12:38Z · pull_request · merged · lukebest/lukebest.github.io · #10 · https://github.com/lukebest/lukebest.github.io/pull/10
-- 2026-12-06T06:04:56Z · fork · chipweaver/veripower · lukebest/veripower · https://github.com/lukebest/veripower
-- 2026-12-06T06:04:53Z · star · started · chipweaver/veripower · https://github.com/chipweaver/veripower
-- 2026-12-06T03:04:29Z · pull_request · closed · lukebest/Vibe-UB-Switch · #368 · https://github.com/lukebest/Vibe-UB-Switch/pull/368
-- 2026-12-05T13:56:03Z · pull_request · opened · lukebest/lukebest.github.io · #10 · https://github.com/lukebest/lukebest.github.io/pull/10
-- 2026-12-05T07:36:03Z · pull_request · merged · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
-- 2026-12-05T07:33:57Z · pull_request · opened · lukebest/lukebest.github.io · #9 · https://github.com/lukebest/lukebest.github.io/pull/9
-- 2026-12-05T07:12:03Z · pull_request · merged · lukebest/lukebest.github.io · #8 · https://github.com/lukebest/lukebest.github.io/pull/8
-- 2026-12-05T07:04:54Z · pull_request · opened · lukebest/lukebest.github.io · #8 · https://github.com/lukebest/lukebest.github.io/pull/8
-- 2026-12-05T07:02:57Z · pull_request · merged · lukebest/lukebest.github.io · #7 · https://github.com/lukebest/lukebest.github.io/pull/7
-- 2026-12-05T07:00:44Z · pull_request · opened · lukebest/lukebest.github.io · #7 · https://github.com/lukebest/lukebest.github.io/pull/7
-- 2026-12-05T06:16:20Z · pull_request · merged · lukebest/lukebest.github.io · #6 · https://github.com/lukebest/lukebest.github.io/pull/6
+- 2026-12-23T07:06:14Z · star · started · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
+- 2026-12-23T03:42:06Z · star · started · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
+- 2026-12-23T03:37:19Z · star · started · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
+- 2026-12-22T08:35:22Z · push · lukebest/bufferless-ring-noc · ref refs/heads/main · head a1a20f1 · commits 1 · subject: add for ai agent · https://github.com/lukebest/bufferless-ring-noc/commit/a1a20f14d7c5b6d3391f72e72bb1aa37b9b5483b
+- 2026-12-21T07:46:12Z · public · lukebest/TuringSim · https://github.com/lukebest/TuringSim
+- 2026-12-20T12:25:25Z · pull_request · merged · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
+- 2026-12-17T13:00:03Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 3daab96 · commits 4 · subject: test: bind recent_memory fetch times to the synced snapshots · subject: Merge master and stop pinning nightly sync clocks · subject: Merge master into cursor/fix-memory-fetch-timestamp-aa77 · https://github.com/lukebest/lukebest.github.io/commit/3daab9618c6e8f25b64c204e2c0818c33f91153e
+- 2026-12-17T13:00:02Z · pull_request · merged · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
+- 2026-12-15T02:49:39Z · pull_request · opened · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
+- 2026-12-15T02:45:19Z · other · omacom/omarchy-plugin-marketplace · IssueCommentEvent · https://github.com/omacom/omarchy-plugin-marketplace
+- 2026-12-14T08:28:36Z · push · lukebest/omarsync · ref refs/heads/main · head 98835d6 · commits 2 · subject: Fix three medium findings from the 2.1.0 marketplace review. · subject: Merge pull request #7 from lukebest/cursor/security-review-fixes-f5c3 · https://github.com/lukebest/omarsync/commit/98835d6b91be11ab2328907e355faabd5021e465
+- 2026-12-14T08:28:34Z · pull_request · merged · lukebest/omarsync · #7 · https://github.com/lukebest/omarsync/pull/7
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-06T08:12:38Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
-- lukebest/veripower · pushed 2026-12-04T09:17:28Z · stars 0 · language unset · https://github.com/lukebest/veripower
-- lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 5 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
+- lukebest/lukebest.github.io · pushed 2026-12-23T13:36:39Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
+- lukebest/TuringSim · pushed 2026-12-22T03:39:53Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
+- lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
+- lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
+- lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
 - lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
 - lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
-- lukebest/codex · pushed 2026-11-11T10:22:35Z · stars 0 · language unset · https://github.com/lukebest/codex
-- lukebest/dsh-wordlink · pushed 2026-11-04T14:20:58Z · stars 0 · language JavaScript · https://github.com/lukebest/dsh-wordlink
-- lukebest/dsh-plugin-profile-sync · pushed 2026-11-04T08:59:38Z · stars 0 · language JavaScript · https://github.com/lukebest/dsh-plugin-profile-sync
 
 ## Stars given
 
+- 2026-12-23T07:06:14Z · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
+- 2026-12-23T03:42:06Z · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
+- 2026-12-23T03:37:19Z · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
 - 2026-12-06T06:04:53Z · chipweaver/veripower · https://github.com/chipweaver/veripower
 - 2026-12-03T11:49:30Z · appshubcc/Bettbox · https://github.com/appshubcc/Bettbox
 - 2026-11-30T10:06:19Z · NVIDIA/nccl · https://github.com/NVIDIA/nccl
 - 2026-11-11T10:31:39Z · openai/codex · https://github.com/openai/codex
 - 2026-11-08T09:03:06Z · memory-of-star/OpenSUN · https://github.com/memory-of-star/OpenSUN
-- 2026-11-04T14:48:07Z · handsomestWei/patent-disclosure-skill · https://github.com/handsomestWei/patent-disclosure-skill
-- 2026-11-04T10:21:08Z · anthropics/FlashProve · https://github.com/anthropics/FlashProve
-- 2026-11-03T08:08:12Z · deepseek-ai/deepseek-harness · https://github.com/deepseek-ai/deepseek-harness
 
 ## Public X posts
 
@@ -67,8 +67,316 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-06T13:40:14Z
+- fetched_at: 2026-12-23T13:35:57.796Z
 - source: x_api:get_users_posts
+- 2026-12-23T02:50:42.000Z · Everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup. Read NVIDIA's twin patent applications published October 8, 2026 — US 2026/0310750 A1 and US 2026/0310751 A1 — and you see the hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem.
+
+On Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM. Add fine-grained block scale factors on top of that and the register file drowns in port contention and spills.
+
+https://t.co/FtA1wIpNDw · https://x.com/Luke_Shanks_Liu/status/2135568754159559015
+- 2026-12-22T09:59:24.000Z · https://t.co/qqB5PUilj5 · https://x.com/Luke_Shanks_Liu/status/2135314250797322581
+- 2026-12-22T02:08:07.000Z · Most people assume NVIDIA's AI moat is raw Tensor Core FLOPs. Read the three core patents NVIDIA filed together on March 10, 2022 — and had granted across 2025 (US 12,499,052 B2, US 12,248,788 B2, and US 12,333,311 B2) — and you see a quieter shift.
+
+NVIDIA didn't just make the GPU faster. It quietly converted the GPU from a legacy SIMT latency-hiding machine into an explicitly asynchronous, hardware-pipelined dataflow machine.
+
+https://t.co/l3Ml6NEAlp · https://x.com/Luke_Shanks_Liu/status/2135195649272598881
+- 2026-12-22T02:06:58.000Z · gpt ada, opus 5.6, everything in tech is over.😐 · https://x.com/Luke_Shanks_Liu/status/2135195359165215206
+- 2026-12-21T04:46:28.000Z · Most engineers think GPU virtualization lives in the hypervisor or driver. NVIDIA's granted patent US 12,449,473 B2 ("Virtualizing Hardware Processing Resources in a Processor", granted Oct 2025, Jerome Duluk Jr. & Ronny Krashinsky et al.) shows the real problem is silicon physics.
+
+When giant dies roll off the fab with random defects, two "identical" 68-TPC GPUs can have completely different physical layouts (e.g., 8/8/8/8/9/9/9/9 vs. 6/8/9/9/9/9/9/9). Once Hopper added Thread Block Clusters (CGA) — which force all CTAs in a cluster onto one physical GPC — raw floorsweeping broke SKU uniformity, MIG resizing, and cloud live migration all at once.
+
+https://t.co/oc6GIKHbUp · https://x.com/Luke_Shanks_Liu/status/2134873110117818597
+- 2026-12-20T11:56:56.000Z · What a insane issues...
+https://t.co/DYxS6jSX6g · https://x.com/Luke_Shanks_Liu/status/2134619055827169581
+- 2026-12-19T02:23:27.000Z · Most debates comparing NVIDIA GB200 NVL72 and Huawei Ascend CloudMatrix 384 stall out at chip-vs-chip specs. That misses the actual architecture story: they represent two opposite philosophies for building an AI scale-up supernode under completely different physical constraints.
+
+NVIDIA optimizes for watts per FLOP inside passive copper reach. Huawei trades system power and thousands of optical transceivers to stretch a single non-blocking all-to-all scale-up domain 5.3x wider. · https://x.com/Luke_Shanks_Liu/status/2134112344196485414
+- 2026-12-18T15:31:09.000Z · MiniMax just published a remarkably candid systems paper on coding agents (MiniMax Code, arXiv:2612.13801, MIT open source) that proves a simple rule: the model sets the capability ceiling, the harness sets the unit economics.
+
+Running the exact same M4 model across 230 tasks on 8 mainstream coding harnesses (Claude Code, Codex, OpenCode, OMP, DeepSeek Harness, MiniMax Code, Pi, Hermes), the top 6 landed within 1.31 percentage points of each other — yet raw token consumption diverged by nearly 3x. MiniMax Code matched Claude Code's score (57.59% vs. 58.18%, no statistically significant gap) while burning 57.1% fewer raw tokens. · https://x.com/Luke_Shanks_Liu/status/2133948188599922904
+- 2026-12-18T03:15:15.000Z · My Gemini quota is collecting dust while my Antigravity quota is on life support. Any chance we could invent the technology to pool them? @GeminiApp @antigravity · https://x.com/Luke_Shanks_Liu/status/2133762991262990779
+- 2026-12-18T02:27:19.000Z · Bill Dally and NVIDIA's research team quietly published two low-latency inference patents (US20260330199A1 & US20260330261A1) that read like a candid admission: the GPU shared-memory round-trip is the real enemy of autoregressive LLM decode.
+
+When a single token has to march serially through 80+ layers, bouncing partial sums in and out of global memory kills your latency budget. Their fix borrows from spatial architectures, without fully surrendering to them. · https://x.com/Luke_Shanks_Liu/status/2133750928641855571
+- 2026-12-17T09:48:59.000Z · Ever wonder why turning on Hopper's Distributed Shared Memory (DSMEM) can actually slow down FlashAttention?
+​Reading NUS's paper (arXiv:2610.37466v1) alongside NVIDIA's virtualization patent (US 12,449,473 B2) makes the hidden hardware mechanics click.
+​Big dies have random defects. To ship one uniform 132-SM H100 SXM5 SKU without breaking cloud live migration, NVIDIA virtualizes 8 physical GPCs into 12 virtual GPCs with a fixed Skyline: 9/9/8/8/8/8/8/4/1/1/1/1 TPCs. Those last four 1s are singleton islands peeled off from uneven dies.
+​Because a Thread Block Cluster must stay inside one vGPC, enabling cluster size 4 or 8 locks out all 4 singletons (-8 SMs) and strands 1 leftover TPC in each 9-TPC vGPC (-4 SMs). Your 132-SM GPU quietly shrinks to 120 active SMs. For 1-block-per-SM kernels, the extra quantization wave wipes out the L2 bandwidth savings.
+​The funnier twist is what happens when DSMEM does win on a 700W TDP-limited kernel: Tensor Core utilization barely moves (95.6% to 94.7%). Cutting L2 reads from 54.9 GB to 9.6 GB just saves enough data-movement power for DVFS to boost clocks from 1584 MHz to 1667 MHz.
+​Software abstractions promise a uniform grid of SMs. Silicon yield and thermodynamics always collect their tax. · https://x.com/Luke_Shanks_Liu/status/2133499688943022476
+- 2026-12-16T01:20:26.000Z · Caching an agent's history makes re-reading it nearly free. The bill moves to writing the reply.
+
+H100 preprint: every 1,000 cached tokens added about 6 J per call, mostly while writing. The "cached = 10% of fresh" rule fit only near 128k.
+
+GPU energy only, one model. Unreviewed. · https://x.com/Luke_Shanks_Liu/status/2133009322409922898
+- 2026-12-15T03:07:13.000Z · You're basically a locally hosted, carbon-based SLM: tiny context window, low params, sparse attention, opaque CoT, overfitted outputs, brutal latency, frequent hallucinations, and refuses to use web search. · https://x.com/Luke_Shanks_Liu/status/2132673806556946505
+- 2026-12-15T02:33:42.000Z · Everyone tracks peak FP8 and FP4 matrix FLOPS. Almost nobody looks at the SFU sitting next to it.
+
+From Hopper to Blackwell, per-SM BF16 MMA doubled from 4,096 to 8,192 ops/clk, while MUFU.EX2 (the unit executing Softmax exp2) stayed flat at 16 ops/clk. That pushed the per-SM MMA-to-SFU gap from 256x on H100 BF16 to 512x on B200 BF16, 1,024x on FP8, and 2,048x on NVFP4. Even in BF16 forward attention, Softmax exponentials already tie both QK^T and PV matmuls combined. Drop to FP4 and your Tensor Cores spend their shift waiting on exp2.
+The fixes show how tight the silicon budget actually is. On B300, NVIDIA cut 96% of FP64 compute (296 down to 10 TFLOPS) just to double SFU throughput. On the software side, FlashAttention-4 borrows idle FP32 FMA units to emulate exp2 via polynomials and skips roughly 90% of rescaling passes.
+
+After mapping the academic and industry non-linear acceleration space across accuracy, PPA, and flexibility, the Pareto frontier is blunt: hardwired approximate circuits and math rewrites (SOLE, ConSmax) win PPA by 3-14x until someone ships a new activation next quarter, while pure GPU scheduling runs straight into the physical SFU wall. The real sweet spot is heterogeneous or in-situ non-linear engines coupled right beside the matrix array.
+
+Turns out Amdahl's Law doesn't care how low you quantize your matmuls. · https://x.com/Luke_Shanks_Liu/status/2132665373246021774
+- 2026-12-14T15:59:46.000Z · If JEPA solved, the story of HBM and DDR will be end. · https://x.com/Luke_Shanks_Liu/status/2132505838489366703
+- 2026-12-14T14:22:35.000Z · Deepseek need a Naming Engineer. https://t.co/fbviCYcGjd · https://x.com/Luke_Shanks_Liu/status/2132481383159189565
+- 2026-12-14T09:32:20.000Z · Antigravity SUCKS!!!  antigravity is basically a Ferrari engine bolted onto a shopping cart with a broken wheel.
+
+Frontier-level intelligence, trapped inside a wrapper where your 5-hour quota teleports from 100% to 0% before you even warm up.
+
+World-class model. Amateur-hour product. · https://x.com/Luke_Shanks_Liu/status/2132408338050879555
+- 2026-12-14T09:21:45.000Z · Why google pro antigravity 5 hours limit reached soooooo fast ? 100 % -> 0%  just 1 second. @antigravity @PatrickToulme @kevinhou22 https://t.co/81FRKVTMS0 · https://x.com/Luke_Shanks_Liu/status/2132405674718204107
+- 2026-12-14T03:06:03.000Z · Enterprise AI decks treat "human-in-the-loop" as a reliability architecture. Anthropic's randomized trial with 50 causal-inference practitioners (resurfaced in VentureBeat this weekend) shows why that assumption breaks down.
+
+On four defensible analytical calls, a coin flip secretly picked which option Claude Code would lean toward—making an honest case without misleading. Experts went with the coin-flipped lean 86% of the time (50% by chance). Even after stating their own preference first, they flipped to the agent 60% of the time when it disagreed. Afterward, over half rated the recommendation as more their own than the agent's—yet 77% repeated the agent's talking points to justify it, and only 15% mentioned the agent at all.
+
+In fault-tolerant systems engineering, a redundant verifier only cuts error rates if its failure modes are independent. Without blind pre-commitment or forced adversarial steelmanning, "human-in-the-loop" is mostly an expensive rubber stamp that walks away convinced it had the idea first. · https://x.com/Luke_Shanks_Liu/status/2132311127493402719
+- 2026-12-14T01:50:57.000Z · A harness hands the model text tokens. A subagent's run comes back as one answer.
+
+MIT CSAIL preprint, frozen 9B judging disagreeing subagents: 76.5-77.2% from text, 86.6% from a trained 2B encoder's latent vectors. Fine-tuning the 9B on text: 88.3%.
+
+Unreviewed, small models. · https://x.com/Luke_Shanks_Liu/status/2132292224947732559
+- 2026-12-14T01:31:10.000Z · Six-month-old Inco AI just raised a 45M USD seed to use AI agents (built on UC San Diego's open-source DFlash speculative decoding) to continuously tune kernels, memory, and models for customer inference—claiming roughly 4 trillion tokens a day and revenue nearly doubling monthly since August.
+
+The most candid line in the coverage came from CEO Lucas Liebenwein himself: "doubling is not for free" in inference.
+
+Algorithmic wins like speculative decoding and automated kernel tuning commoditize fast when the core papers are public. Once you operate the fleet, inference stops looking like high-margin SaaS and turns into perishable inventory management: idle GPUs at 3 a.m. bleed fixed cost, while bursting onto spot compute during traffic spikes crushes gross margin.
+
+Every "AI inference software" startup eventually discovers it's actually an airline trying to sell empty seats before takeoff. · https://x.com/Luke_Shanks_Liu/status/2132287248154624079
+- 2026-12-12T11:19:36.000Z · The Stradivarius Myth: Why World-Class Soloists and Concert Hall Audiences Prefer Modern Violins in 
+
+The Cognitive Shock: For nearly three centuries, classical music has treated 17th- and 18th-century Italian violins by Antonio Stradivari and Giuseppe Guarneri as acoustic miracles—fetching tens of millions of dollars on the belief that their "lost secret" produces unmatched tone and concert-hall projection. Yet a trilogy of rigorous double-blind studies published in PNAS by acoustician Claudia Fritz and violinmaker Joseph Curtin proved that neither world-class soloists nor concert-hall audiences can tell Old Italian violins from modern ones better than a coin flip—and both groups systematically prefer new violins for tone and projection (PNAS 2012; PNAS 2014; PNAS 2017).
+Core Mechanism: Three Escalating Blind Tests That Dismantled a 300-Year Consensus
+Rather than relying on a single controversial trial, Fritz and Curtin spent six years systematically closing every escape hatch offered by traditionalists:
+Round 1 — Indianapolis (2012): Twenty-one experienced violinists played three Old Italian violins (two Stradivari, one Guarneri del Gesù) and three modern violins under double-blind conditions. Players generally preferred the new instruments, and the single most frequently rejected violin was a ~1700 Stradivarius. Tellingly, after picking a brand-new violin as his favorite to take home, one eventual competition laureate smiled and remarked, "I hope it's an [old] Italian" (PNAS 2012).
+Round 2 — Paris Soloists (2014): Critics argued the first test took place in a hotel room with players who weren't top soloists. So the team recruited 10 world-class soloists to test 6 Old Italian violins against 6 new violins across both a rehearsal room and a concert hall. The result held: 6 of the 10 soloists chose a new violin as their #1 favorite (one new instrument, N5, won four soloists' top vote), and when asked to guess each instrument's age, the soloists performed no better than chance (PNAS 2014; PNAS 2017).
+Round 3 — Concert Hall Projection in Paris & New York (2017): Defenders retreated to one final piece of folklore: that Stradivarius violins sound quiet under the player's ear, yet somehow bloom and project farther across a large hall over an orchestra. Fritz and Curtin tested 3 Stradivari against 3 new violins before 55 listeners in Paris (both solo and with full orchestra) and 82 listeners in New York. The verdict was unambiguous: listeners consistently judged new violins to project better than Stradivarius violins and preferred them overall ($p < 10^{-6}$ in New York). Even the "quiet under the ear = projects better" maxim flipped: the single best-projecting violin (new violin N5) was also rated the loudest under the ear. And when listeners tried to guess whether each violin was old or new, only 122 of 273 guesses (44.7%) were right—slightly worse than a coin toss (PNAS 2017; PNAS 2017 PDF).
+Mental Models & Practical Takeaways
+Separate Objective Performance from Provenance Premium: Great musicians aren't being dishonest; in unblinded settings, prestige, history, and multi-million-dollar price tags actively reshape sensory perception—just as they do with fine wine, luxury goods, and institutional credentials. What makes a Stradivarius genuinely irreplaceable is not unrepeatable physics, but its historical rarity, cultural status, and collectible asset value.
+Audit "Unquestioned Consensus" with Blind Baselines: Centuries of expert agreement can survive intact through circular attribution—blaming flaws on the player when holding a legend, and blaming the instrument when holding a newcomer. In any field where taste, prestige, and craftsmanship intertwine, asking "Would this still win if we stripped off the label?" is the sharpest defense against paying a 100× markup for a story.
+
+https://t.co/AYuM31dgza · https://x.com/Luke_Shanks_Liu/status/2131710554351788542
+- 2026-12-12T11:14:19.000Z · An X post accusing Claude Code of "spying on ~/Downloads and shutting itself down" over Kindle DRM tools just passed 800K views and hit the front page of Hacker News.
+
+Read the actual screenshot before panicking. The session was launched directly in the home directory (~) with auto mode on, and Claude didn't shut itself down—it declined the KFX conversion step and kept helping set up Calibre.
+
+Still, the real takeaway isn't "user error." Auto mode approves read-only shell commands automatically, and Claude Code allows reads outside your working directory by default unless you opt into blockReadsOutsideWorkingDirectories.
+
+Treat any local coding agent like untrusted third-party code: run it inside a container, a VM, or a dedicated unprivileged OS user. Kernel permissions don't hallucinate, don't moralize, and don't care what's in your Downloads folder.
+
+If your local agent's filesystem boundary is an opt-in JSON config flag instead of an OS sandbox, you don't have a sandbox—you have a suggestion. · https://x.com/Luke_Shanks_Liu/status/2131709227756605866
+- 2026-12-12T08:34:11.000Z · Cloudflare just open-sourced Infire (Apache 2.0), its in-house Rust LLM inference engine with RDMA disaggregated prefill. In their own benchmarks, it hit up to 44% faster prefill than SGLang on Kimi K2.7 Code.
+​And yet Cloudflare isn't using it for new model deployments—they openly admit Infire is already "a generation behind" on newer models and serving features, and are going back to building on SGLang and vLLM.
+​There's a sharp infrastructure law buried in that honesty.
+​In traditional infra (HTTP proxies, databases, BGP routers), the underlying protocol barely moves for a decade, so rewriting the engine in Rust compounds forever. In LLM serving, attention variants, quantization formats, and decoding schemes mutate every 60 days. A custom engine isn't competing against SGLang's current kernels—it's competing against the velocity of a thousand open-source contributors landing Day-0 support for every new architecture.
+​In classic systems engineering, rewriting it in Rust buys you a 10-year moat. In AI inference, rewriting it in Rust buys you 44% faster prefill on last quarter's model and a full-time job chasing every new attention paper. · https://x.com/Luke_Shanks_Liu/status/2131668929668166121
+- 2026-12-12T07:08:10.000Z · #DeepSeekIPO
+Reuters reports DeepSeek is weighing a Shanghai STAR Market IPO at roughly 250 billion USD, aiming to file by Feb 6, 2027.
+​Look at the six-month trajectory: 52.6B USD in June -> 90B USD in October (after a 15B USD round backed by Tencent and CATL) -> nearly tripling again toward 250B USD. · https://x.com/Luke_Shanks_Liu/status/2131647279442559392
+- 2026-12-11T07:31:02.000Z · More agents in an autoresearch loop mostly buy wall-clock time.
+
+In a Meta/Princeton paper on verifier-scored code optimization, a tuned single agent often needed less compute, unless it anchored on one idea.
+
+If a team wins at equal compute, the solo agent probably got stuck. · https://x.com/Luke_Shanks_Liu/status/2131290646665200054
+- 2026-12-11T06:50:38.000Z · Anthropic just raised its catastrophic-risk rating for automated AI research—models helping train their own successors—from "low" to "uncertain," and delayed its next training run until January.
+
+In a new 60 Minutes excerpt, Dario Amodei took a pointed swipe at leaders from chip and traditional software backgrounds (agreeing when asked if that includes Jensen Huang and Mark Zuckerberg): "I don't think they understand the nature of these systems, that there's no one specific bug. The issue is that this is a more complex and unpredictable technology."
+
+On the engineering epistemology, he has a real point. Silicon and classical software are designed and decomposable: when something breaks, there is a root cause—a timing violation, a race condition, a bad pointer. Frontier models are grown, not written, and self-referential research loops turn emergent behavior into a feedback system you cannot unit-test away.
+
+That said, upgrading catastrophic risk to "uncertain" and responding by delaying the next training run until January is peak Silicon Valley: we're no longer sure it's safe, so let's circle back after the holidays. · https://x.com/Luke_Shanks_Liu/status/2131280480595304648
+- 2026-12-11T06:38:42.000Z · Microsoft's in-house MAI Code 2.1 just scored 53 on Artificial Analysis's Coding Agent Index (running in GitHub Copilot CLI)—tying OpenAI's GPT-6.2 Astra in Codex at around 52 cents a task on Microsoft's published promo pricing.
+
+The real signal isn't the tie. It's the delta: +14 points over MAI Code 2, which shipped at Ignite only three weeks ago.
+
+Nobody pretrains a new frontier base model in 21 days. A +14 point jump across FrontierCode, Terminal-Bench, and SWE-Atlas in three weeks is what happens when you own the entire vertical loop—GitHub, VS Code, Copilot CLI—and run tight RL post-training directly against your own agent harness.
+
+The leaderboard is quietly shifting from "who has the biggest base model" to "who controls the cleanest execution environment and trajectory data."
+
+Also, nothing strengthens your hand in an OpenAI partnership like matching their flagship coding model inside your own CLI for half a dollar a task. · https://x.com/Luke_Shanks_Liu/status/2131277477951762720
+- 2026-12-11T02:08:48.000Z · Meta and NVIDIA just posted a 4x speedup on a Muse Spark Open pretraining workload using early-access Vera Rubin NVL72 racks and open-source TorchTitan—compared against an "initial" GB300 NVL72 baseline. · https://x.com/Luke_Shanks_Liu/status/2131209552934969393
+- 2026-12-10T13:25:39.000Z · nice angle！ https://t.co/J38QCojwKt · https://x.com/Luke_Shanks_Liu/status/2131017499949023260
+- 2026-12-10T13:19:15.000Z · The best line in any GitHub README this week belongs to tela, a bare-metal C++20/CUDA engine for MiniMax-H3 video that drops Python entirely and streams down to 3 GB VRAM:
+
+"Agents do not connect nodes with wires. They run code."
+
+That single sentence explains a bigger shift happening across the whole AI stack.
+
+For three years, open-source media generation lived inside Python node graphs built for humans dragging wires by hand. Visual node graphs are great for tinkering, and terrible for automation: slow Python cold starts, fragile virtualenvs, and giant JSON graphs no agent can cleanly diff or compose.
+
+When the primary caller switches from a human with a mouse to an agent with a shell, the winning interface flips right back to 1970s Unix: a single fast binary, predictable flags, and a clean HTTP endpoint.
+
+Watching a coding agent try to debug a 40-node ComfyUI workflow inside a broken conda environment should count as cruel and unusual punishment. · https://x.com/Luke_Shanks_Liu/status/2131015892624617963
+- 2026-12-10T07:00:31.000Z · Congress just introduced the bipartisan TRACE Act, which would require Hugging Face and GitHub to KYC-register anyone who uploads or downloads covered AI models or agents built in China.
+
+This is a textbook case of the streetlight effect in tech policy: regulators police the most legible surface, not the actual threat vector.
+
+Open weights are static files. The second a checkpoint drops, it exists on ModelScope, torrents, and a hundred private mirrors. Putting an ID check in front of git clone doesn't stop state-backed hackers—it just adds compliance friction to US startups, grad students, and CI pipelines while driving everyone else off visible platforms.
+
+Truly inspiring to imagine an APT operator staring at a "Please scan your passport to download this safetensors file" screen and deciding to take the afternoon off. · https://x.com/Luke_Shanks_Liu/status/2130920581017255944
+- 2026-12-10T01:58:20.000Z · Why Almost Every Ancient Language Invented "Blue" Last
+
+The Cognitive Shock: Nowhere in the Iliad or the Odyssey does Homer ever call anything "blue"—instead, he repeatedly describes the Aegean as the "wine-dark sea." Cross-cultural linguistics reveals that the ancient Greeks were not colorblind; rather, human languages worldwide evolve basic color terms in a remarkably uniform sequence—dark/light first, then red, then green and yellow, and blue almost always last—driven not by eye anatomy, but by information-theoretic communication efficiency and the rise of artificial dyes (Wikipedia: Wine-dark sea; PNAS, Gibson et al. 2017).
+Core Mechanism: From Homer's Puzzle to Real-Time Linguistic Perception
+In 1858, British statesman and classicist William Gladstone—later a four-time Prime Minister—systematically catalogued color references in Homer and noticed something eerie: the phrase "wine-dark sea" (oînops póntos, literally "wine-faced sea") appears 17 times across the two epics, while kyanós (which means blue in modern Greek) was used by Homer merely to mean "dark," as in the eyebrows of Zeus (Psychology Today; Wikipedia). Over the next century and a half, anthropology, information theory, and cognitive science uncovered three interlocking mechanisms behind this pattern:
+A Universal Lexical Hierarchy: In their landmark 1969 book Basic Color Terms, anthropologist Brent Berlin and linguist Paul Kay surveyed 98 languages worldwide and uncovered a rigid evolutionary order. Languages with only two basic color terms always divide the world into black/dark and white/light. A third term is invariably red; fourth and fifth are green and yellow (in either order); sixth is blue; seventh is brown, followed by purple, pink, orange, and gray (University of New Brunswick PDF; KUJHSS). Ancient Greeks had the exact same retinal cones we do; their language simply had not yet carved out a dedicated basic lexical slot for blue.
+The Information-Theoretic Driver (Foreground vs. Background): Why do warm hues always outrun blue? In 2017, MIT cognitive scientist Edward Gibson, neuroscientist Bevil Conway, and colleagues analyzed the 110 languages of the World Color Survey alongside original fieldwork with the remote Amazonian Tsimane' hunter-gatherers (PubMed, PNAS 2017). Measuring communicative efficiency via information-theoretic surprisal, they found that across all 110 languages, warm colors (reds and yellows) are consistently communicated more efficiently than cool colors (blues and greens) (MIT TedLab PDF). The reason is strikingly practical: statistical analysis of natural image databases shows that salient foreground objects humans actually need to identify and talk about—ripe fruit, blood, fire, skin, animals—are overwhelmingly warm-colored, whereas cool colors like blue belong mostly to unchanging backgrounds (sky, ocean). Tellingly, Tsimane' color-naming consistency jumped when participants described artificially colored items rather than natural ones, demonstrating that industrialization and synthetic dyes created the communicative pressure for finer color terms (PubMed, PNAS 2017).
+Language Actively Shapes Real-Time Perception: Once a language adds a boundary, does it alter how you see? In a 2007 PNAS study, MIT researchers Jonathan Winawer, Lera Boroditsky, and colleagues compared English speakers with Russian speakers—because Russian enforces an obligatory basic distinction between light blue (goluboy) and dark blue (siniy) (PNAS 2007). On a speeded color-discrimination task, Russian speakers were measurably faster at distinguishing two shades of blue when they fell across the goluboy/siniy boundary than within the same category—especially on hard, near-color pairs—while English speakers showed zero boundary advantage on the identical stimuli. Crucially, this Russian advantage vanished under a verbal dual task, yet survived a spatial dual task, proving that linguistic categories intervene online during everyday perceptual decisions (PubMed, PNAS 2007).
+Mental Models & Practical Takeaways
+Vocabulary Is Task-Driven Lossy Compression: Words are not passive labels mirroring raw reality; they are adaptive compression schemes shaped by what a culture repeatedly needs to distinguish in the foreground. Once a conceptual boundary is encoded into language, it feeds back into perception, sharpening real-time sensitivity along that exact cut.
+Conceptual Gaps Create Perceptual Blind Spots: When an unfamiliar domain—whether financial structuring, contract law, organizational dynamics, or aesthetics—looks like an undifferentiated blur, the bottleneck is rarely raw data; it is the absence of a crisp basic vocabulary. Learning the precise distinctions of a new field literally installs new perceptual boundaries in your working cognition.
+
+https://t.co/PavT9YwT79 · https://x.com/Luke_Shanks_Liu/status/2130844533739205049
+- 2026-12-10T01:07:31.000Z · Exa just raised $500M at a $7B valuation—more than tripling from $2.2B seven months ago—on a simple bet: AI agents will soon run more web queries than humans.
+
+Passing $100M ARR and 2 billion monthly requests makes one architectural shift hard to ignore: human search and agent search optimize completely different objective functions.
+
+Traditional search ranks ten blue links for human eyeballs and ad auctions. Agents don't click ads, don't care about page layout, and choke on SEO bloat. They need an index built for token density, low latency, and structured retrieval straight into a context window.
+
+At ~70x ARR, the real moat test isn't retrieval models—it's crawl economics. Once publishers lock down bot access and meter content, running an independent web index stops being an ML problem and becomes a licensing war.
+
+Still hilarious that after 25 years of SEO-optimizing the web for humans, Silicon Valley is paying $7B so AI agents don't have to scroll past a 1,500-word life story to read a single table. · https://x.com/Luke_Shanks_Liu/status/2130831743204851903
+- 2026-12-09T13:22:53.000Z · After five years of assuming every byte of an LLM has to live inside expensive HBM, model teams just rediscovered virtual memory.
+
+Look at two of this week's biggest releases:
+
+Qwen4-35B-A3B (3B active, 1M context) hides a 20.5B-parameter N-gram table that runs off SSD via mmap so the 4-bit model still fits on a single 24GB GPU.
+
+MiniMax M4 (2.74T total / 66B active, 1M context) cuts KV cache 4x and streams older context straight from SSDs.
+
+Classic computer architecture always wins in the end: separate hot compute state from cold lookup and history state, then build a real memory hierarchy.
+
+Give it another year and AI labs will reinvent L2 caches and branch predictors from first principles. · https://x.com/Luke_Shanks_Liu/status/2130654418999849113
+- 2026-12-09T07:19:17.000Z · Meta just dropped Muse Ember 1.1: $0.07/$0.35 per million tokens, $0.002 cached input, and no more 3x surcharge past 200k tokens thanks to sparse attention.
+
+Two things stand out if you actually run agents in production:
+
+Killing the long-context pricing cliff matters more than another +2% on a benchmark. Agent bills rarely blow up on turn one—they blow up on turn 40 when context accumulates across tool calls and file reads.
+
+List price per token is still a vanity metric. In Plotly's independent DataAnalyticsBench run today, Muse Ember 1.1 scored 38/43 at $0.80 a run—while GPT-6 Luna hit the exact same 38/43 for $0.13. Token verbosity and loop count eat cheap per-token pricing alive.
+
+Also wild to watch the 2026 timeline invert: Amazon is shipping 1.1T open-weight models while Meta is fighting closed-API margin wars. · https://x.com/Luke_Shanks_Liu/status/2130562916227355078
+- 2026-12-09T06:16:07.000Z · Google just shipped Nano Banana 3 with raster layer decomposition, native RGBA transparency, and layered SVGs with live editable text.
+
+Ignore the 8K upscaling headline. The real breakthrough is architectural: generative media is finally moving from "reroll the slot machine" to outputting a structured intermediate representation.
+
+For three years, image models worked like a compiler that only gave you a stripped binary. Ask to move a button ten pixels left or swap a font, and the model recompiled the entire scene—drifting the lighting, breaking the layout, and quietly mutating the background.
+
+Separating a flat image into an inpainted background plate, transparent foreground layers, and live SVG text turns a probabilistic model into something deterministic pipelines can actually compose with.
+
+Wild that a model literally named "Nano Banana 3" is what finally lets a designer nudge a headline four pixels to the left without praying to the diffusion gods. · https://x.com/Luke_Shanks_Liu/status/2130547017634152681
+- 2026-12-09T03:36:48.000Z · If something has to be called 'politically correct,' it's usually because it isn't factually correct. What is inherently right doesn't need politics to enforce it. · https://x.com/Luke_Shanks_Liu/status/2130506923401486550
+- 2026-12-09T03:20:44.000Z · Quantum computing startups spent a decade and billions of dollars promising to break modern encryption.
+
+Turns out classical silicon doing matrix multiplication got to the NSA advisory first.
+
+Anthropic just updated its Usage Policy to ban using Claude to develop new ways to break widely used encryption—or even to solve the underlying mathematical problems its security relies on. The ban applies across the board, including vetted researchers in their own Cyber Verification Program, and Anthropic openly warns the filters may trigger false positives on legitimate number theory and complexity theory.
+
+Forget the crypto-market panic for a second. The structural shift here is bigger than any single elliptic-curve weakness.
+
+In the 1990s Crypto Wars, the US government tried to classify encryption code as munitions, and cryptographers defeated it by printing PGP source code in a paperback book so it counted as protected speech.
+
+In 2026, we just crossed a weirder threshold: pure mathematics is becoming a gated compute capability. You don't outlaw the theorem; you put a classifier in front of the GPU cluster that can search the proof space faster than a human.
+
+Two takeaways if you build systems or follow AI infrastructure:
+
+The threat model for PQC migration just moved from "future cryogenic hardware" to "current inference scaling." Treating post-quantum migration as a 2030s roadmap item is no longer a conservative engineering bet.
+
+When frontier math becomes dual-use and clearance-gated, open-weight models stop being just a cost-and-privacy story. They become the dividing line between public science and permissioned research.
+
+Somewhere out there, a grad student is about to get a safety refusal on a number theory problem set. · https://x.com/Luke_Shanks_Liu/status/2130502882319602077
+- 2026-12-09T01:54:38.000Z · Braess's Paradox: Why Building a Free, Zero-Delay Shortcut Can Make Everyone's Commute Slower
+
+The Cognitive Shock: In a congested network of independent, rational decision-makers, adding a free, instantaneous shortcut does not necessarily relieve gridlock—it can actually make every single traveler's commute longer. Conversely, demolishing a heavily used six-lane highway can speed up traffic across the city. Nor is this a quirk of human folly: in a purely physical network of springs and strings, cutting a taut supporting string can cause a suspended weight to rise (Transportation Science, Braess et al. 2005; American Scientist).
+Core Mechanism: When Rational Self-Interest Breaks the System
+First formulated by German mathematician Dietrich Braess in 1968 (translated into English in Transportation Science 2005), the paradox exposes a sharp mathematical wedge between user-optimized equilibrium and system-optimized efficiency.
+The 30-Second Proof: Imagine 4,000 commuters driving from Start to End across two symmetric routes. Each route combines one wide, uncongested road (always taking 45 minutes) and one narrow, congestion-sensitive road (taking $T/100$ minutes, where $T$ is the number of cars on it) (Effortless Math). Initially, drivers split evenly—2,000 on each route—and everyone arrives in $2000/100 + 45 = 65$ minutes. Now suppose the city builds a free, one-way, zero-minute shortcut connecting the two narrow roads. From any single driver's perspective, a narrow road takes at most $4000/100 = 40$ minutes even if every car in town uses it—strictly better than the 45-minute wide road. Acting completely rationally, all 4,000 drivers switch to the new "narrow → shortcut → narrow" route. Every single commute jumps from 65 minutes to $40 + 0 + 40 = 80$ minutes. Worse, no individual driver can improve by switching back (an old route would now take $40 + 45 = 85$ minutes). Everyone is trapped in an inferior Nash equilibrium.
+Real-World "Road Removal" Evidence: This is not just a chalkboard curiosity. In 1969, Stuttgart, Germany invested in a new downtown road segment, only to watch congestion worsen until authorities closed the newly built road again. On Earth Day 1990, temporarily closing Manhattan's busy 42nd Street improved surrounding traffic flow. Most dramatically, during Seoul's Cheonggyecheon restoration project (2003–2005), the city tore down a perpetually jammed six-lane elevated expressway carrying roughly 160,000 cars per day—and traffic speeds across the surrounding road network improved (UMass Amherst Lecture Notes; Wikipedia).
+Neither Navigation Apps Nor Physics Are Immune: You might assume real-time smartphone navigation would solve the problem, yet a 2020 simulation study showed that predictive routing apps simply help drivers converge more reliably to the user-optimal Nash equilibrium—meaning Braess states still robustly emerge (arXiv 2011.09456). Even more strikingly, Joel E. Cohen and Paul Horowitz demonstrated in Nature (1991) that inanimate systems obey the exact same math: in a specific arrangement of springs and strings holding up a heavy weight, snipping a tight supporting string causes the weight to move upward, and removing a branch from certain electrical circuits can increase current flow (American Scientist).
+Mental Models & Practical Takeaways
+Adding Capacity Can Trigger an Equilibrium Shift: Braess's paradox occurs strictly under decentralized, user-optimized behavior—never under centralized system optimization (UMass Amherst Encyclopedia Chapter). Whenever you add a "free fast track" inside a competitive, uncoordinated system—whether an urban road grid, an organizational approval workflow, or a shared market channel—you risk pulling every rational agent off slower parallel paths and overloading the shared bottlenecks.
+Subtraction and Marginal Pricing Beat Brute-Force Expansion: Escaping a Braess equilibrium requires one of two counterintuitive levers: strategic subtraction (removing the link that induces destructive crowding) or congestion pricing (charging tolls on bottleneck links so each agent internalizes the delay they impose on everyone else, realigning individual incentives with the global optimum) (UMass Amherst Encyclopedia Chapter).
+
+https://t.co/aCOsGepbVN · https://x.com/Luke_Shanks_Liu/status/2130481213085548849
+- 2026-12-08T17:00:14.000Z · The murder of Jiecai Liang is a tragedy, but using it to justify racism against Black people is equally wrong. Crime is crime—it should be judged strictly on the facts. Crime rates are driven by socioeconomic status and education, not race. Generalizing an isolated case to an entire group is completely unscientific. #JiecaiLiang · https://x.com/Luke_Shanks_Liu/status/2130346726892646517
+- 2026-12-08T15:53:07.000Z · #ChineseLivesMatter
+#JackyJieCaiLiang
+Heartbreaking. I thought of my grandmother, grandfather, mother and father. Chinese elders dedicate so much to their families. They work hard and rarely look after themselves.😢😢😢 https://t.co/ZOM1CnImCo · https://x.com/Luke_Shanks_Liu/status/2130329837126746463
+- 2026-12-08T15:11:56.000Z · Absolutely right https://t.co/QjAUCEgyTB · https://x.com/Luke_Shanks_Liu/status/2130319474767376441
+- 2026-12-08T12:23:33.000Z · Today’s AI silicon is still designed for stateless matrix math. AI agents break that assumption completely.
+
+Once an LLM stops being a one-shot text generator and starts acting like a CPU—running long-horizon loops, firing tool calls like syscalls, and constantly swapping context—the bottleneck shifts from raw FLOPS to state management, memory hierarchy, and interrupt latency.
+
+We don’t just need faster GEMM engines. Computer architecture needs an agent-native paradigm: hardware-assisted KV-cache paging, ultra-low-latency context switching, and heterogeneous compute built for control flow—not just brute-force tensor ops. · https://x.com/Luke_Shanks_Liu/status/2130277097461686629
+- 2026-12-08T08:34:59.000Z · Singularity achieved. https://t.co/YifBcTvIPR · https://x.com/Luke_Shanks_Liu/status/2130219575782633891
+- 2026-12-08T06:14:46.000Z · A sus frame😂 #showmespeed @ishowspeedsui https://t.co/iUqFBGITBb · https://x.com/Luke_Shanks_Liu/status/2130184290214531408
+- 2026-12-08T02:45:16.000Z · The cute kid and dog https://t.co/UXUFWjlhGI · https://x.com/Luke_Shanks_Liu/status/2130131569247654079
+- 2026-12-08T01:37:39.000Z · #Antigravity  @antigravity 
+Hot branding take: "Antigravity" has way too many syllables to win developer mindshare.
+
+Five syllables creates real friction in word-of-mouth. Iconic dev tools almost always roll off the tongue in 2–3.
+
+Google should seriously rebrand it to:
+
+Google Code
+
+Gemini Code
+
+Or just "Cursor"—pretty sure that name is up for grabs now that it's Grok Build. 👀 · https://x.com/Luke_Shanks_Liu/status/2130114552088199511
+- 2026-12-08T01:24:36.000Z · In a multi-agent swarm, detection is the easy part.
+
+The scarce design is who adjudicates, and whether bad work can be retracted.
+
+Agents can run the ops layer. Humans keep the constitutional layer: rules, and a jury that isn't drawn from the judged. · https://x.com/Luke_Shanks_Liu/status/2130111268555981187
+- 2026-12-07T11:41:06.000Z · Trying to tune my X feed for higher signal. 
+Looking to connect with people thinking seriously about: 
+- AI systems, compute bottlenecks, and hardware-software co-design 
+- Agent harnesses, context hygiene, and production reliability 
+- Cross-disciplinary mental models (economics, history, biology, systems theory)  
+
+Less hype, fewer tool lists, more first principles. 
+If you write or build in any of these corners, say hi or drop what you're working on. · https://x.com/Luke_Shanks_Liu/status/2129904028561903768
+- 2026-12-07T10:52:54.000Z · Huawei and Nvidia are not on the same roadmap.
+
+Nvidia still scales from a leading-edge GPU and a tight scale-up domain.
+Huawei, under process constraints, went the other way: supernodes, many chips standing in for one, tied together with UnifiedBus.
+
+The protocol is the obvious move. The actual problem is linearity. As you add nodes, does delivered compute still rise in a straight line? · https://x.com/Luke_Shanks_Liu/status/2129891897367798187
+- 2026-12-07T10:34:36.000Z · I think everyone should seriously consider shorting Nvidia in 2027–2028. · https://x.com/Luke_Shanks_Liu/status/2129887293427376171
+- 2026-12-07T10:32:01.000Z · WTF, that's too sci-fi. https://t.co/xssTKy5WXs · https://x.com/Luke_Shanks_Liu/status/2129886641389256823
+- 2026-12-07T07:47:13.000Z · Most people know P vs NP. Fewer talk about P vs BQP—the real battleground of quantum computing.
+
+• P: Efficiently solvable by classical computers. • BQP: Efficiently solvable by quantum computers.
+If P = BQP, the laws of quantum physics don't give us a fundamentally faster universe for computation. Classical silicon could simulate it all. · https://x.com/Luke_Shanks_Liu/status/2129845167662522680
+- 2026-12-07T02:53:21.000Z · 99% of AI news is noise that expires in 48 hours.
+
+I use this account to do one thing: turn complex AI shifts into durable mental models.
+
+Here is what you'll get by following: 
+• Cross-disciplinary frameworks for better thinking 
+• Contrarian takes backed by first principles
+• Deep dives into AI systems & agents (beyond the hype)
+
+Start here with my best threads: 
+1/ [The Ledger Truth Behind How Modern Money Is Created 'Out of Thin Air' + https://t.co/pU0sfrnEfU] 
+2/ [Life’s 2-Billion-Year Power Wall—And the Architecture That Broke It + https://t.co/n3h17bpaa2] 
+3/ [Your Brain’s PR Department: Why Reason Follows Action + https://t.co/AfR5i5Odxv]
+Follow along if you value signal over noise. · https://x.com/Luke_Shanks_Liu/status/2129771216143831191
+- 2026-12-07T01:46:55.000Z · 很多时候大脑的决策是没有理由的，理由其实都是后面拟合的。 https://t.co/idtHTbVRbs · https://x.com/Luke_Shanks_Liu/status/2129754495253184652
+- 2026-12-07T01:46:17.000Z · Your Brain’s PR Department: Why Reason Follows Action
+
+一句话认知冲击：我们潜意识里都认为“先有理性思考，再有决策行动”，但神经科学与认知心理学的一系列实验证明，人类意识更像是一个滞后的“事后公关部门”——哪怕你的最终选择在几秒内被魔术般暗中掉包成截然相反的选项，大脑依然会面不改色地瞬间编造出一套连贯、自信、连你自己都深信不疑的“理性理由”（Science, Johansson et al. 2005；Brain, Gazzaniga 2017）。
+核心机制拆解：从裂脑人的“鸡舍铲子”到健康人的“选择盲视”
+这种反直觉现象并非偶尔的记忆错乱，而是人类大脑叙事架构的底层出厂设置，由两条独立的科学证据链共同锁定：
+第一条证据：左脑解释器（The Left-Hemisphere Interpreter）。神经科学家 Michael Gazzaniga 与 Joseph LeDoux 在对裂脑患者（因治疗癫痫切断了连接左右脑的胼胝体）的经典实验中，向患者 P.S. 的右视野（信息仅进入掌管语言的左脑）闪现一张“鸡爪”图片，同时向左视野（信息仅进入无语言能力的右脑）闪现一张“雪景”图片（Oxford Academic, Brain 2017）。随后让他在 8 张图里用双手各自选出相关联的图片：右手（左脑控制）指向了“鸡”，左手（右脑控制）指向了“雪铲”。当研究者追问他为何如此选择时，根本没见过雪景的左脑没有丝毫停顿，立刻给出了一个天衣无缝的解释：“很简单，鸡爪配鸡，而你需要一把铲子来清理鸡舍。”（Brain, Gazzaniga 2017）Gazzaniga 由此发现，人类左脑存在一个永不停歇的“解释器”模块，它的核心任务不是还原客观因果，而是把已经发生的动作强行缝合成一个自我一致的连贯故事（Brain, Gazzaniga 2000）。
+第二条证据：健康大脑的“选择盲视（Choice Blindness）”。有人曾质疑这只是脑部手术患者的特例，直到 2005 年瑞典隆德大学 Petter Johansson 等人在《科学》发表了震动学界的魔术掉包实验：他们让 120 名健康受试者在成对的女性面孔照片中选出更有吸引力的一张，随后用双层卡片魔术暗中掉包，把刚刚被受试者淘汰的那张递回去并追问“为什么选她”（Lund University PDF, Science 2005）。结果令人瞠目：所有实验条件下，识破掉包的比例不超过 26%；绝大多数健康人不仅毫无察觉，还当场自信地编造出极其具体的内省细节来夸赞自己原本拒绝的面孔（PubMed, Science 2005）。
+从感官到道德立场的全面失守：这一效应迅速在更贴近现实的场景中被复现。2010 年的超市盲测中，研究者在顾客刚选完果酱和茶叶后暗中调包样品，总识破率不超过三分之一——哪怕把甜香的“肉桂苹果酱”换成发苦的“西柚酱”，依然有超过一半的测试未被识破（PubMed, Cognition 2010）。2012 年的问卷实验更进一步：当研究者用魔术贴纸把受试者几秒前填好的道德原则与社会议题立场完全反转后，高达 69% 的人至少漏掉了一次反转，甚至当场为与自己真实立场截然相反的观点构建出逻辑严密、态度坚定的辩护词（PLOS ONE, Hall et al. 2012）。
+元认知盲区：“选择盲视盲视”：在 2005 年实验结束后，研究者向那些完全没发现被掉包的受试者描述了这个魔术设计，问他们“如果你遇到这种情况，觉得自己能发现吗？”高达 84% 的人坚信自己绝对能当场识破（Lund University Thesis, Johansson）。
+认知启发与现实意义
+把“内省感”与“真实因果”彻底解耦：我们在复盘自己的重大决策（为什么买这只股票、为什么否定某个技术方案、为什么喜欢某个人）或听取他人解释动机时，大脑给出的“极其流畅、合情合理”的理由，往往只是左脑解释器在事后生成的叙事拟合（Confabulation），流畅度与真实性之间毫无必然联系。真正可靠的决策审计，必须依赖事前写下的决策日志（Decision Journal）——在结果揭晓前锁死你的核心假设与否决条件，切断左脑在事后篡改记忆和合理化偏见的通道。
+重新理解“说服”与“立场固化”的底层机制：传统辩论假设“只要摆出更优的证据就能改变对方立场”，但道德选择盲视揭示了一个残酷真相：一旦一个人被迫在公开场合为某个立场（哪怕最初只是偶然或半推半就站队）完成了一次“口头辩护”，左脑解释器就会把这个现编的论点吸纳为“我的真实信念”，从而让立场自我强化。与其正面逼迫对方为旧观点辩护（这只会激活他的解释器），不如先给出一个不伤及自我一致性的“新情境入口”。
+
+https://t.co/BhYhF1Ye9g · https://x.com/Luke_Shanks_Liu/status/2129754337450889659
 - 2026-12-06T12:31:43.000Z · #Anthropic #Claude #AI
 Quick Chinese internet lore: devs in China call Anthropic "A畜" (A-chù) — literally "Anthropic the Scum / Beast."
 
