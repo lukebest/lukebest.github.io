@@ -503,6 +503,23 @@ Each claim below is only what the linked post says. This section covers only the
 1. 4-bit AI and NVIDIA patent applications US 2026/0310750 A1 and US 2026/0310751 A1. The post says everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup, and that reading NVIDIA's twin patent applications published October 8, 2026 shows a hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem. It says that on Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM, and that adding fine-grained block scale factors on top of that makes the register file drown in port contention and spills. The post ends with the media link https://t.co/FtA1wIpNDw. This file records those public lines only. It does not treat them as a confirmed private view.
    - 2026-12-23T02:50:42.000Z · https://x.com/Luke_Shanks_Liu/status/2135568754159559015
 
+## 2026-12-24
+
+- fetched_at: 2026-12-24T13:37:13.967Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 85
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. Die shoreline, HBM4E interposer routing, and NVIDIA patent US 2025/0358091 A1. The post says that once two reticle-limit GPU dies are stitched together (like Blackwell B200), or HBM4E is pushed to 2,048 bits per stack, die shoreline and interposer routing layers run out long before transistors do. It says standard unidirectional links (UCIe / standard HBM) need two separate wires for every full-duplex lane, forcing HBM4E to double interposer layers over HBM3E (5x over HBM2). It says NVIDIA's patent US 2025/0358091 A1 ("Die-to-die interface using simultaneous bidirectional links on an interposer", published Nov 2025) takes a shortcut of sending and receiving on the exact same wire at the exact same time. The stored post text ends with the line "Required changes:". This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-24T02:05:21.000Z · https://x.com/Luke_Shanks_Liu/status/2135919727696658935
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
