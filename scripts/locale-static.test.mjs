@@ -4,24 +4,37 @@ import test from "node:test";
 
 const email = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
 
-test("index.html defaults to Chinese and does not read the browser language", () => {
+test("index.html defaults to English and does not read the browser language", () => {
   const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /<html lang="zh-CN">/);
-  assert.match(html, /<title>lukebest \/\/ 数字孪生<\/title>/);
-  assert.match(html, /神经链路会请求 Cloudflare Worker/);
-  assert.match(html, /不会编造回复/);
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<title>lukebest \/\/ digital twin<\/title>/);
+  assert.match(html, /The neural link calls a Cloudflare Worker/);
+  assert.match(html, /does not invent a reply/);
   assert.match(html, /lukebest\.locale/);
-  assert.match(html, /saved !== "en"/);
+  assert.match(html, /saved !== "zh"/);
+  assert.match(html, /document\.title = "lukebest \/\/ 数字孪生"/);
+  assert.match(html, /不会编造回复/);
+  assert.doesNotMatch(html, /数字弉生/);
   assert.doesNotMatch(html, /navigator\.language/);
   assert.doesNotMatch(html, /navigator\.languages/);
 });
 
-test("404 defaults to Chinese and can follow the saved locale", () => {
+test("404 defaults to English and follows a saved Chinese locale", () => {
   const html = readFileSync(new URL("../public/404.html", import.meta.url), "utf8");
-  assert.match(html, /<html lang="zh-CN">/);
-  assert.match(html, /此路径不在 lukebest 的 digital twin 终端上/);
+  assert.match(html, /<html lang="en">/);
+  assert.match(html, /<title>404 \/\/ not on this host<\/title>/);
+  assert.match(html, /<h1 data-lang="en">404 \/\/ NOT ON THIS HOST<\/h1>/);
+  assert.match(html, /<h1 data-lang="zh" hidden>404 \/\/ 此主机无此路径<\/h1>/);
+  assert.match(html, /<p data-lang="en">This path is not part of the digital-twin terminal/);
+  assert.match(html, /<p data-lang="zh" hidden>此路径不在 lukebest 的 digital twin 终端上/);
+  assert.match(html, /<a data-lang="en" href="\/">return to the terminal<\/a>/);
+  assert.match(html, /<a data-lang="zh" href="\/" hidden>返回终端<\/a>/);
   assert.match(html, /lukebest\.locale/);
-  assert.match(html, /return to the terminal/);
+  assert.match(html, /saved !== "zh"/);
+  assert.match(html, /document\.title = "404 \/\/ 此主机无此路径"/);
+  const nodes = html.indexOf('data-lang="zh"');
+  const apply = html.indexOf('querySelectorAll("[data-lang]")');
+  assert.ok(nodes !== -1 && apply > nodes, "saved-locale script must run after the language nodes exist");
   assert.doesNotMatch(html, /navigator\.language/);
   assert.doesNotMatch(html, /navigator\.languages/);
 });
@@ -29,6 +42,7 @@ test("404 defaults to Chinese and can follow the saved locale", () => {
 test("locale provider remembers a choice and does not sniff the browser", () => {
   const text = readFileSync(new URL("../src/i18n/LocaleProvider.tsx", import.meta.url), "utf8");
   assert.match(text, /lukebest\.locale/);
+  assert.match(text, /return "en"/);
   assert.doesNotMatch(text, /navigator/);
 });
 

@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>lukebest // 数字孪生</title>
+    <title>lukebest // digital twin</title>
     <meta
       name="description"
-      content="GitHub 用户 lukebest 的公开数字孪生主机。神经链路会请求 Cloudflare Worker。连不上时不会编造回复。"
+      content="Public digital-twin host for GitHub user lukebest. The neural link calls a Cloudflare Worker. If that call fails, the terminal does not invent a reply."
     />
     <meta name="theme-color" content="#070806" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -18,14 +18,14 @@
         } catch (e) {
           return;
         }
-        if (saved !== "en") return;
-        document.documentElement.lang = "en";
-        document.title = "lukebest // digital twin";
+        if (saved !== "zh") return;
+        document.documentElement.lang = "zh-CN";
+        document.title = "lukebest // 数字孪生";
         var meta = document.querySelector('meta[name="description"]');
         if (meta) {
           meta.setAttribute(
             "content",
-            "Public digital-twin host for GitHub user lukebest. The neural link calls a Cloudflare Worker. If that call fails, the terminal does not invent a reply.",
+            "GitHub 用户 lukebest 的公开数字孪生主机。神经链路会请求 Cloudflare Worker。连不上时不会编造回复。",
           );
         }
       })();

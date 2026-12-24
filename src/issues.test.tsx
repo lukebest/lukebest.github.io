@@ -37,8 +37,8 @@ describe("issue log", () => {
     render(<App />);
 
     expect(issueSnapshot.issues).toHaveLength(0);
-    expect(screen.getAllByText("空槽")).toHaveLength(3);
-    expect(screen.getAllByText("此槽没有 GitHub issue")).toHaveLength(3);
+    expect(screen.getAllByText("empty")).toHaveLength(3);
+    expect(screen.getAllByText("no GitHub issue in this slot")).toHaveLength(3);
     expect(screen.getByTestId("issue-slot-0").querySelector("a")).toBeNull();
     expect(screen.getByTestId("issue-slot-1").querySelector("a")).toBeNull();
     expect(screen.getByTestId("issue-slot-2").querySelector("a")).toBeNull();
@@ -47,10 +47,10 @@ describe("issue log", () => {
     await user.click(screen.getByTestId("neural-submit"));
 
     expect(screen.getByTestId("local-line")).toHaveTextContent("hello local");
-    expect(await screen.findByTestId("notice")).toHaveTextContent("没有回复，也没有编造");
-    expect(screen.getByTestId("local-line")).toHaveTextContent("没有回复，也没有编造");
+    expect(await screen.findByTestId("notice")).toHaveTextContent("There is no reply, and none was invented.");
+    expect(screen.getByTestId("local-line")).toHaveTextContent("There is no reply, and none was invented.");
     expect(screen.queryByTestId("twin-reply")).not.toBeInTheDocument();
-    expect(screen.getAllByText("空槽")).toHaveLength(3);
+    expect(screen.getAllByText("empty")).toHaveLength(3);
     vi.unstubAllGlobals();
   });
 
@@ -64,13 +64,13 @@ describe("issue log", () => {
     const link = screen.getByRole("link", { name: "How does the host boot?" });
     expect(link).toHaveAttribute("href", "https://github.com/lukebest/lukebest.github.io/issues/7");
     expect(screen.getByText("2026-12-02")).toBeInTheDocument();
-    expect(screen.getByText("开放")).toBeInTheDocument();
+    expect(screen.getByText("open")).toBeInTheDocument();
     expect(screen.getByText("boot sequence")).toBeInTheDocument();
     expect(screen.getByText("ask_tech")).toBeInTheDocument();
-    expect(screen.getAllByText("空槽")).toHaveLength(2);
+    expect(screen.getAllByText("empty")).toHaveLength(2);
     const slot = screen.getByTestId("issue-slot-0");
-    expect(slot).toHaveTextContent("数字分身");
-    expect(slot).toHaveTextContent("不是 Luke 本人");
+    expect(slot).toHaveTextContent("digital twin");
+    expect(slot).toHaveTextContent("not Luke");
     expect(screen.queryByText(/^Luke$/)).not.toBeInTheDocument();
   });
 

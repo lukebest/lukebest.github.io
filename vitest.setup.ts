@@ -34,7 +34,7 @@ if (hasDom) {
   afterEach(() => {
     cleanup();
     localStorage.clear();
-    document.documentElement.lang = "zh-CN";
+    document.documentElement.lang = "en";
     document.title = "";
     document.querySelector('meta[name="description"]')?.remove();
   });

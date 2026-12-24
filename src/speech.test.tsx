@@ -67,7 +67,7 @@ describe("voice input", () => {
     expect(FakeRecognition.instances).toHaveLength(0);
     expect(FakeRecognition.starts).toBe(0);
     expect(screen.getByTestId("voice-button")).toBeEnabled();
-    expect(screen.getByTestId("voice-button")).toHaveTextContent("语音输入");
+    expect(screen.getByTestId("voice-button")).toHaveTextContent("voice input");
     expect(screen.queryByTestId("wireframe")).not.toBeInTheDocument();
     expect(CHAT_ENDPOINT).toBe("https://neural-link.lukebest.workers.dev/chat");
     expect(readUplink()).toEqual({
@@ -108,8 +108,8 @@ describe("voice input", () => {
       });
     });
     expect(screen.getByTestId("local-line")).toHaveTextContent("status please");
-    expect(await screen.findByTestId("notice")).toHaveTextContent("没有回复");
-    expect(screen.getByTestId("local-line")).toHaveTextContent("没有回复");
+    expect(await screen.findByTestId("notice")).toHaveTextContent("There is no reply, and none was invented.");
+    expect(screen.getByTestId("local-line")).toHaveTextContent("There is no reply, and none was invented.");
     expect(screen.getByTestId("neural-input")).toHaveValue("");
     expect(screen.queryByTestId("twin-reply")).not.toBeInTheDocument();
     expect(FakeRecognition.starts).toBe(1);
@@ -123,9 +123,9 @@ describe("voice input", () => {
     expect(inspectPhase2Hooks().speech).toBe("unsupported");
     const button = screen.getByTestId("voice-button");
     expect(button).toBeDisabled();
-    expect(button).toHaveTextContent("语音不可用");
+    expect(button).toHaveTextContent("voice unavailable");
     await user.click(button);
     expect(screen.queryByTestId("local-line")).not.toBeInTheDocument();
-    expect(screen.getByText("不可用")).toBeInTheDocument();
+    expect(screen.getByText("unavailable")).toBeInTheDocument();
   });
 });
