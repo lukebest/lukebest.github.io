@@ -53,7 +53,7 @@ const GPT_ADA_TEXT = "gpt ada, opus 5.6, everything in tech is over.😐";
 
 const FP4_PATENT_TEXT = "Everyone treats 4-bit AI (NVFP4 / MXFP4) like a free 2x–4x speedup. Read NVIDIA's twin patent applications published October 8, 2026 — US 2026/0310750 A1 and US 2026/0310751 A1 — and you see the hidden silicon tax: at 4 bits per element, the block scale factors become their own memory hierarchy problem.\n\nOn Hopper, Tensor Core accumulators and operands shared the 256 KB general-purpose Register File per SM. Add fine-grained block scale factors on top of that and the register file drowns in port contention and spills.\n\nhttps://t.co/FtA1wIpNDw";
 
-const HBM_SHORELINE_TEXT = "Once you stitch two reticle-limit GPU dies together (like Blackwell B200) or push HBM4E to 2,048 bits per stack, you run out of die shoreline and interposer routing layers long before you run out of transistors.\n\nStandard unidirectional links (UCIe / standard HBM) need two separate wires for every full-duplex lane — forcing HBM4E to double interposer layers over HBM3E (5x over HBM2). NVIDIA's patent US 2025/0358091 A1 (\"Die-to-die interface using simultaneous bidirectional links on an interposer\", published Nov 2025) takes a much nastier shortcut: send and receive on the exact same wire at the exact same time.\n\nRequired changes:";
+const HBM_SHORELINE_TEXT = "Once you stitch two reticle-limit GPU dies together (like Blackwell B200) or push HBM4E to 2,048 bits per stack, you run out of die shoreline and interposer routing layers long before you run out of transistors.\n\nStandard unidirectional links (UCIe / standard HBM) need two separate wires for every full-duplex lane — forcing HBM4E to double interposer layers over HBM3E (5x over HBM2). NVIDIA's patent US 2025/0358091 A1 (\"Die-to-die interface using simultaneous bidirectional links on an interposer\", published Nov 2025) takes a much nastier shortcut: send and receive on the exact same wire at the exact same time.";
 
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
@@ -342,7 +342,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(hbmShoreline.url, "https://x.com/Luke_Shanks_Liu/status/2135919727696658935");
   assert.equal(hbmShoreline.created_at, "2026-12-24T02:05:21.000Z");
   assert.equal(hbmShoreline.text.includes("US 2025/0358091 A1"), true);
-  assert.equal(hbmShoreline.text.endsWith("Required changes:"), true);
+  assert.equal(hbmShoreline.text.endsWith("at the exact same time."), true);
+  assert.equal(hbmShoreline.text.includes("Required changes:"), false);
+  assert.equal(raw.posts[0].text.includes("Required changes:"), false);
   assert.equal(hbmShoreline.text.length > 280, true);
   assert.equal(fp4Patent.text, FP4_PATENT_TEXT);
   assert.equal(fp4Patent.url, "https://x.com/Luke_Shanks_Liu/status/2135568754159559015");

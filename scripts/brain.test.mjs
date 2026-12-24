@@ -112,7 +112,8 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /gpt ada, opus 5\.6, everything in tech is over/);
   assert.match(text, /US 2026\/0310750 A1/);
   assert.match(text, /US 2025\/0358091 A1/);
-  assert.match(text, /Required changes:/);
+  assert.match(text, /at the exact same time\./);
+  assert.doesNotMatch(text, /Required changes:/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
@@ -203,6 +204,8 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /gpt ada, opus 5\.6, everything in tech is over/);
   assert.match(text, /US 2026\/0310750 A1/);
   assert.match(text, /US 2025\/0358091 A1/);
+  assert.match(text, /at the exact same time\./);
+  assert.doesNotMatch(text, /Required changes:/);
   assert.match(text, /posts in this snapshot: 85/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
