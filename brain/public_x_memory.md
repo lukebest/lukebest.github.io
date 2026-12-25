@@ -520,6 +520,23 @@ Each claim below is only what the linked post says. This section covers only the
 1. Die shoreline, HBM4E interposer routing, and NVIDIA patent US 2025/0358091 A1. The post says that once two reticle-limit GPU dies are stitched together (like Blackwell B200), or HBM4E is pushed to 2,048 bits per stack, die shoreline and interposer routing layers run out long before transistors do. It says standard unidirectional links (UCIe / standard HBM) need two separate wires for every full-duplex lane, forcing HBM4E to double interposer layers over HBM3E (5x over HBM2). It says NVIDIA's patent US 2025/0358091 A1 ("Die-to-die interface using simultaneous bidirectional links on an interposer", published Nov 2025) takes a shortcut of sending and receiving on the exact same wire at the exact same time. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-24T02:05:21.000Z · https://x.com/Luke_Shanks_Liu/status/2135919727696658935
 
+## 2026-12-25
+
+- fetched_at: 2026-12-25T13:39:20.564Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 86
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. Pluggable optical transceiver power, 448G copper PCB reach, and NVIDIA CPO patents US 12,519,544 B2 and US 2026/0128797 A1. The post says scaling to 1 million GPUs with pluggable optical transceivers hits a power wall: roughly 6 transceivers per GPU adds about 180 W per GPU, or 180 MW burned on interconnect optics and transceiver DSPs, while 448G copper runs out of PCB reach. It says NVIDIA's granted patent US 12,519,544 B2 (Jan 2026) and its continuation US 2026/0128797 A1 (May 2026), by photonics architects Benjamin Giles Lee and Meer Nazmus Sakib, show how NVIDIA is re-engineering the optical datapath inside Co-Packaged Optics (CPO) switches like Quantum-X and Spectrum-X Photonics. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-25T01:53:24.000Z · https://x.com/Luke_Shanks_Liu/status/2136279107382219165
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
