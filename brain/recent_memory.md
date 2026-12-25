@@ -67,8 +67,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-24T13:37:13.967Z
+- fetched_at: 2026-12-25T13:39:20.564Z
 - source: x_api:get_users_posts
+- 2026-12-25T01:53:24.000Z · Scaling to 1 million GPUs with pluggable optical transceivers hits an ugly power wall: roughly 6 transceivers per GPU adds ~180 W per GPU — 180 MW burned purely on interconnect optics and transceiver DSPs — while 448G copper runs out of PCB reach.
+
+NVIDIA's granted patent US 12,519,544 B2 (Jan 2026) and its continuation US 2026/0128797 A1 (May 2026), by photonics architects Benjamin Giles Lee and Meer Nazmus Sakib, show how NVIDIA is re-engineering the optical datapath inside Co-Packaged Optics (CPO) switches like Quantum-X and Spectrum-X Photonics. · https://x.com/Luke_Shanks_Liu/status/2136279107382219165
 - 2026-12-24T02:05:21.000Z · Once you stitch two reticle-limit GPU dies together (like Blackwell B200) or push HBM4E to 2,048 bits per stack, you run out of die shoreline and interposer routing layers long before you run out of transistors.
 
 Standard unidirectional links (UCIe / standard HBM) need two separate wires for every full-duplex lane — forcing HBM4E to double interposer layers over HBM3E (5x over HBM2). NVIDIA's patent US 2025/0358091 A1 ("Die-to-die interface using simultaneous bidirectional links on an interposer", published Nov 2025) takes a much nastier shortcut: send and receive on the exact same wire at the exact same time. · https://x.com/Luke_Shanks_Liu/status/2135919727696658935
