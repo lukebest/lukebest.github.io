@@ -537,6 +537,23 @@ Each claim below is only what the linked post says. This section covers only the
 1. Pluggable optical transceiver power, 448G copper PCB reach, and NVIDIA CPO patents US 12,519,544 B2 and US 2026/0128797 A1. The post says scaling to 1 million GPUs with pluggable optical transceivers hits a power wall: roughly 6 transceivers per GPU adds about 180 W per GPU, or 180 MW burned on interconnect optics and transceiver DSPs, while 448G copper runs out of PCB reach. It says NVIDIA's granted patent US 12,519,544 B2 (Jan 2026) and its continuation US 2026/0128797 A1 (May 2026), by photonics architects Benjamin Giles Lee and Meer Nazmus Sakib, show how NVIDIA is re-engineering the optical datapath inside Co-Packaged Optics (CPO) switches like Quantum-X and Spectrum-X Photonics. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-25T01:53:24.000Z · https://x.com/Luke_Shanks_Liu/status/2136279107382219165
 
+## 2026-12-26
+
+- fetched_at: 2026-12-26T13:42:44.485Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 87
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. Multi-GPU NVLink domains, MoE decode payloads, and NVIDIA patent application US 2026/0037134 A1. The post says that when multi-GPU clusters scale to 72-GPU NVLink domains and MoE decode shrinks payloads to tiny per-token expert shards, synchronization overhead gets louder than the data itself. It says that in classic two-step remote writes, the source GPU pushes data segments over the fabric, stalls on ordering fences, and then fires a separate sync message (atomic or flag write) to tell the destination GPU the payload landed. It says NVIDIA's patent application US 2026/0037134 A1 ("Self-Synchronizing Remote Memory Operations in a Multiprocessor System", published Feb 5, 2026, Olivier Giroux, Srinivas Madugula et al.) deletes that second trip entirely. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-26T08:42:17.000Z · https://x.com/Luke_Shanks_Liu/status/2136744397727502725
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
