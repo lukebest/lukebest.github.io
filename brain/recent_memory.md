@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-25T08:57:10.213Z
+- fetched_at: 2026-12-26T08:36:36.827Z
 - ok: yes
 - reason: none
-- events_in_window: 80
+- events_in_window: 85
 - events_recorded_below: 12
 - public_repo_count: 21
 - repo_list_complete: yes
@@ -24,23 +24,23 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-25T13:46:46Z · pull_request · merged · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
+- 2026-12-25T13:42:59Z · pull_request · opened · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
+- 2026-12-25T08:43:52Z · push · lukebest/TuringSim · ref refs/heads/flowcontrol · head 2b8b409 · commits 62 · subject: R15: HHA data buffer + per-slice miss-buffer credits · subject: R15 test: express the per-pipeline miss-buffer cap with p_miss_buf_per_pipe · subject: step1 fail · https://github.com/lukebest/TuringSim/commit/2b8b4092cad850237b472063c7dc38ef75c98f2e
+- 2026-12-25T07:58:05Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head 28fa828 · commits 2 · subject: docs: refine README roadmap and add align-branch ESL convergence curve · subject: docs: polish README layout and add English README.en.md · https://github.com/lukebest/TuringSim/commit/28fa82822328095c9368921ddc2312e3dd9e5986
+- 2026-12-25T07:42:42Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head d8b2372 · commits 2 · subject: docs: clarify mandatory Core BIU reuse over fixed NoC infrastructure · subject: docs: restructure README with framework/module overview and move alignment stat… · https://github.com/lukebest/TuringSim/commit/d8b2372407ac1330e49d712fd6ae7e7824afe1a2
+- 2026-12-24T13:47:07Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 8dc0a54 · commits 1 · subject: 同步 1 条公开 X 原发帖到 Signal Core 与公开记忆 (#19) · https://github.com/lukebest/lukebest.github.io/commit/8dc0a542c30a8e9c6e6a6b8d0fc5a927c3284330
 - 2026-12-24T13:47:05Z · pull_request · merged · lukebest/lukebest.github.io · #19 · https://github.com/lukebest/lukebest.github.io/pull/19
 - 2026-12-24T13:41:52Z · pull_request · opened · lukebest/lukebest.github.io · #19 · https://github.com/lukebest/lukebest.github.io/pull/19
 - 2026-12-24T09:28:24Z · pull_request · merged · lukebest/lukebest.github.io · #12 · https://github.com/lukebest/lukebest.github.io/pull/12
 - 2026-12-24T09:24:39Z · pull_request · merged · lukebest/lukebest.github.io · #18 · https://github.com/lukebest/lukebest.github.io/pull/18
 - 2026-12-23T07:06:14Z · star · started · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
 - 2026-12-23T03:42:06Z · star · started · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
-- 2026-12-23T03:37:19Z · star · started · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
-- 2026-12-22T08:35:22Z · push · lukebest/bufferless-ring-noc · ref refs/heads/main · head a1a20f1 · commits 1 · subject: add for ai agent · https://github.com/lukebest/bufferless-ring-noc/commit/a1a20f14d7c5b6d3391f72e72bb1aa37b9b5483b
-- 2026-12-21T07:46:12Z · public · lukebest/TuringSim · https://github.com/lukebest/TuringSim
-- 2026-12-20T12:25:25Z · pull_request · merged · lukebest/omarsync · #8 · https://github.com/lukebest/omarsync/pull/8
-- 2026-12-17T13:00:03Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 3daab96 · commits 4 · subject: test: bind recent_memory fetch times to the synced snapshots · subject: Merge master and stop pinning nightly sync clocks · subject: Merge master into cursor/fix-memory-fetch-timestamp-aa77 · https://github.com/lukebest/lukebest.github.io/commit/3daab9618c6e8f25b64c204e2c0818c33f91153e
-- 2026-12-17T13:00:02Z · pull_request · merged · lukebest/lukebest.github.io · #16 · https://github.com/lukebest/lukebest.github.io/pull/16
 
 ## Public repos by recent push
 
-- lukebest/TuringSim · pushed 2026-12-25T08:44:48Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
-- lukebest/lukebest.github.io · pushed 2026-12-24T13:47:05Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-25T13:46:46Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/TuringSim · pushed 2026-12-25T09:43:02Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
