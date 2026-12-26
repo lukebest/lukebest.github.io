@@ -115,6 +115,8 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /at the exact same time\./);
   assert.match(text, /US 12,519,544 B2/);
   assert.match(text, /Spectrum-X Photonics/);
+  assert.match(text, /US 2026\/0037134 A1/);
+  assert.match(text, /72-GPU NVLink domains/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
@@ -209,9 +211,12 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /at the exact same time\./);
   assert.match(text, /US 12,519,544 B2/);
   assert.match(text, /Spectrum-X Photonics/);
+  assert.match(text, /US 2026\/0037134 A1/);
+  assert.match(text, /72-GPU NVLink domains/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.match(text, /posts in this snapshot: 85/);
   assert.match(text, /posts in this snapshot: 86/);
+  assert.match(text, /posts in this snapshot: 87/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -359,6 +364,7 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2135568754159559015",
     "2135919727696658935",
     "2136279107382219165",
+    "2136744397727502725",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

@@ -67,8 +67,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-25T13:39:20.564Z
+- fetched_at: 2026-12-26T13:42:44.485Z
 - source: x_api:get_users_posts
+- 2026-12-26T08:42:17.000Z · When multi-GPU clusters scale to 72-GPU NVLink domains and MoE decode shrinks payloads to tiny per-token expert shards, synchronization overhead gets louder than the data itself.
+
+In classic two-step remote writes, the source GPU pushes data segments over the fabric, stalls on ordering fences, and then fires a separate sync message (atomic or flag write) to tell the destination GPU the payload landed. NVIDIA's patent application US 2026/0037134 A1 ("Self-Synchronizing Remote Memory Operations in a Multiprocessor System", published Feb 5, 2026, Olivier Giroux, Srinivas Madugula et al.) deletes that second trip entirely. · https://x.com/Luke_Shanks_Liu/status/2136744397727502725
 - 2026-12-25T01:53:24.000Z · Scaling to 1 million GPUs with pluggable optical transceivers hits an ugly power wall: roughly 6 transceivers per GPU adds ~180 W per GPU — 180 MW burned purely on interconnect optics and transceiver DSPs — while 448G copper runs out of PCB reach.
 
 NVIDIA's granted patent US 12,519,544 B2 (Jan 2026) and its continuation US 2026/0128797 A1 (May 2026), by photonics architects Benjamin Giles Lee and Meer Nazmus Sakib, show how NVIDIA is re-engineering the optical datapath inside Co-Packaged Optics (CPO) switches like Quantum-X and Spectrum-X Photonics. · https://x.com/Luke_Shanks_Liu/status/2136279107382219165

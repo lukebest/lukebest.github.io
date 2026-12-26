@@ -57,6 +57,8 @@ const HBM_SHORELINE_TEXT = "Once you stitch two reticle-limit GPU dies together 
 
 const CPO_OPTICS_TEXT = "Scaling to 1 million GPUs with pluggable optical transceivers hits an ugly power wall: roughly 6 transceivers per GPU adds ~180 W per GPU — 180 MW burned purely on interconnect optics and transceiver DSPs — while 448G copper runs out of PCB reach.\n\nNVIDIA's granted patent US 12,519,544 B2 (Jan 2026) and its continuation US 2026/0128797 A1 (May 2026), by photonics architects Benjamin Giles Lee and Meer Nazmus Sakib, show how NVIDIA is re-engineering the optical datapath inside Co-Packaged Optics (CPO) switches like Quantum-X and Spectrum-X Photonics.";
 
+const NVLINK_SYNC_TEXT = "When multi-GPU clusters scale to 72-GPU NVLink domains and MoE decode shrinks payloads to tiny per-token expert shards, synchronization overhead gets louder than the data itself.\n\nIn classic two-step remote writes, the source GPU pushes data segments over the fabric, stalls on ordering fences, and then fires a separate sync message (atomic or flag write) to tell the destination GPU the payload landed. NVIDIA's patent application US 2026/0037134 A1 (\"Self-Synchronizing Remote Memory Operations in a Multiprocessor System\", published Feb 5, 2026, Olivier Giroux, Srinivas Madugula et al.) deletes that second trip entirely.";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -156,21 +158,22 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-25T13:39:20.564Z");
-  assert.equal(status.posts.length, 86);
-  assert.equal(status.posts[0].id, "2136279107382219165");
-  assert.equal(status.posts[1].id, "2135919727696658935");
-  assert.equal(status.posts[2].id, "2135568754159559015");
-  assert.equal(status.posts[3].id, "2135314250797322581");
-  assert.equal(status.posts[4].id, "2135195649272598881");
-  assert.equal(status.posts[5].id, "2135195359165215206");
-  assert.equal(status.posts[6].id, "2134873110117818597");
-  assert.equal(status.posts[7].id, "2134619055827169581");
-  assert.equal(status.posts[8].id, "2134112344196485414");
-  assert.equal(status.posts[9].id, "2133948188599922904");
-  assert.equal(status.posts[10].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2026-12-26T13:42:44.485Z");
+  assert.equal(status.posts.length, 87);
+  assert.equal(status.posts[0].id, "2136744397727502725");
+  assert.equal(status.posts[1].id, "2136279107382219165");
+  assert.equal(status.posts[2].id, "2135919727696658935");
+  assert.equal(status.posts[3].id, "2135568754159559015");
+  assert.equal(status.posts[4].id, "2135314250797322581");
+  assert.equal(status.posts[5].id, "2135195649272598881");
+  assert.equal(status.posts[6].id, "2135195359165215206");
+  assert.equal(status.posts[7].id, "2134873110117818597");
+  assert.equal(status.posts[8].id, "2134619055827169581");
+  assert.equal(status.posts[9].id, "2134112344196485414");
+  assert.equal(status.posts[10].id, "2133948188599922904");
+  assert.equal(status.posts[11].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(14, 18).map((post) => post.id),
+    status.posts.slice(15, 19).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -178,8 +181,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[18].id, "2132408338050879555");
-  assert.equal(status.posts[27].id, "2131290646665200054");
+  assert.equal(status.posts[19].id, "2132408338050879555");
+  assert.equal(status.posts[28].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -217,6 +220,9 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.posts.some((post) => post.id === "2135920106022776843"), false);
   assert.equal(status.posts.some((post) => post.id === "2136279159014076846"), false);
   assert.equal(status.posts.some((post) => post.id === "2136279205449281550"), false);
+  assert.equal(status.posts.some((post) => post.id === "2136744546583327078"), false);
+  assert.equal(status.posts.some((post) => post.id === "2136744630528221376"), false);
+  assert.equal(status.posts.some((post) => post.id === "2136745500015763469"), false);
   assert.equal(status.posts.some((post) => post.id === "2136249296903377044"), false);
   assert.equal(status.posts.some((post) => post.id === "2136040397898170589"), false);
   assert.equal(status.posts.some((post) => post.id === "2136040321968648345"), false);
@@ -242,6 +248,7 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const nvlinkSync = status.posts.find((post) => post.id === "2136744397727502725");
   const cpoOptics = status.posts.find((post) => post.id === "2136279107382219165");
   const hbmShoreline = status.posts.find((post) => post.id === "2135919727696658935");
   const fp4Patent = status.posts.find((post) => post.id === "2135568754159559015");
@@ -349,6 +356,16 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(nvlinkSync.text, NVLINK_SYNC_TEXT);
+  assert.equal(nvlinkSync.url, "https://x.com/Luke_Shanks_Liu/status/2136744397727502725");
+  assert.equal(nvlinkSync.created_at, "2026-12-26T08:42:17.000Z");
+  assert.equal(nvlinkSync.text.includes("US 2026/0037134 A1"), true);
+  assert.equal(nvlinkSync.text.includes("Self-Synchronizing Remote Memory Operations in a Multiprocessor System"), true);
+  assert.equal(nvlinkSync.text.endsWith("deletes that second trip entirely."), true);
+  assert.equal(nvlinkSync.text.includes("https://t.co/FbEYGZ3s6k"), false);
+  assert.equal(nvlinkSync.text.includes("Required changes:"), false);
+  assert.equal(raw.posts[0].text.includes("Required changes:"), false);
+  assert.equal(nvlinkSync.text.length > 280, true);
   assert.equal(cpoOptics.text, CPO_OPTICS_TEXT);
   assert.equal(cpoOptics.url, "https://x.com/Luke_Shanks_Liu/status/2136279107382219165");
   assert.equal(cpoOptics.created_at, "2026-12-25T01:53:24.000Z");
