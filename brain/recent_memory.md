@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-26T08:36:36.827Z
+- fetched_at: 2026-12-27T08:45:57.413Z
 - ok: yes
 - reason: none
-- events_in_window: 85
+- events_in_window: 87
 - events_recorded_below: 12
 - public_repo_count: 21
 - repo_list_complete: yes
@@ -24,22 +24,22 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-26T15:27:13Z · star · started · zju3dv/INTACT-JEPA · https://github.com/zju3dv/INTACT-JEPA
+- 2026-12-26T13:47:31Z · pull_request · merged · lukebest/lukebest.github.io · #21 · https://github.com/lukebest/lukebest.github.io/pull/21
+- 2026-12-26T13:46:01Z · pull_request · opened · lukebest/lukebest.github.io · #21 · https://github.com/lukebest/lukebest.github.io/pull/21
 - 2026-12-25T13:46:46Z · pull_request · merged · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
 - 2026-12-25T13:42:59Z · pull_request · opened · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
 - 2026-12-25T08:43:52Z · push · lukebest/TuringSim · ref refs/heads/flowcontrol · head 2b8b409 · commits 62 · subject: R15: HHA data buffer + per-slice miss-buffer credits · subject: R15 test: express the per-pipeline miss-buffer cap with p_miss_buf_per_pipe · subject: step1 fail · https://github.com/lukebest/TuringSim/commit/2b8b4092cad850237b472063c7dc38ef75c98f2e
 - 2026-12-25T07:58:05Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head 28fa828 · commits 2 · subject: docs: refine README roadmap and add align-branch ESL convergence curve · subject: docs: polish README layout and add English README.en.md · https://github.com/lukebest/TuringSim/commit/28fa82822328095c9368921ddc2312e3dd9e5986
 - 2026-12-25T07:42:42Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head d8b2372 · commits 2 · subject: docs: clarify mandatory Core BIU reuse over fixed NoC infrastructure · subject: docs: restructure README with framework/module overview and move alignment stat… · https://github.com/lukebest/TuringSim/commit/d8b2372407ac1330e49d712fd6ae7e7824afe1a2
+- 2026-12-25T07:28:34Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head 1a2fee6 · commits 35 · subject: round 21 · subject: R22: restore global 512-set TagDir default, fix set hash, expand sweep prompt · subject: round 22 · https://github.com/lukebest/TuringSim/commit/1a2fee68827c8c02a543a6dcd4af954b106a89fc
 - 2026-12-24T13:47:07Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 8dc0a54 · commits 1 · subject: 同步 1 条公开 X 原发帖到 Signal Core 与公开记忆 (#19) · https://github.com/lukebest/lukebest.github.io/commit/8dc0a542c30a8e9c6e6a6b8d0fc5a927c3284330
 - 2026-12-24T13:47:05Z · pull_request · merged · lukebest/lukebest.github.io · #19 · https://github.com/lukebest/lukebest.github.io/pull/19
 - 2026-12-24T13:41:52Z · pull_request · opened · lukebest/lukebest.github.io · #19 · https://github.com/lukebest/lukebest.github.io/pull/19
-- 2026-12-24T09:28:24Z · pull_request · merged · lukebest/lukebest.github.io · #12 · https://github.com/lukebest/lukebest.github.io/pull/12
-- 2026-12-24T09:24:39Z · pull_request · merged · lukebest/lukebest.github.io · #18 · https://github.com/lukebest/lukebest.github.io/pull/18
-- 2026-12-23T07:06:14Z · star · started · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
-- 2026-12-23T03:42:06Z · star · started · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
 
 ## Public repos by recent push
 
-- lukebest/lukebest.github.io · pushed 2026-12-25T13:46:46Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/lukebest.github.io · pushed 2026-12-26T13:47:31Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/TuringSim · pushed 2026-12-25T09:43:02Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
@@ -50,6 +50,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Stars given
 
+- 2026-12-26T15:27:13Z · zju3dv/INTACT-JEPA · https://github.com/zju3dv/INTACT-JEPA
 - 2026-12-23T07:06:14Z · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
 - 2026-12-23T03:42:06Z · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
 - 2026-12-23T03:37:19Z · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
@@ -57,7 +58,6 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - 2026-12-03T11:49:30Z · appshubcc/Bettbox · https://github.com/appshubcc/Bettbox
 - 2026-11-30T10:06:19Z · NVIDIA/nccl · https://github.com/NVIDIA/nccl
 - 2026-11-11T10:31:39Z · openai/codex · https://github.com/openai/codex
-- 2026-11-08T09:03:06Z · memory-of-star/OpenSUN · https://github.com/memory-of-star/OpenSUN
 
 ## Public X posts
 
