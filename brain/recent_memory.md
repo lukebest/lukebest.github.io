@@ -67,8 +67,18 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-26T13:42:44.485Z
+- fetched_at: 2026-12-28T13:37:49.469Z
 - source: x_api:get_users_posts
+- 2026-12-28T10:10:29.000Z · Everyone talks about AI models. Very few look under the hood at the silicon that actually makes them possible.
+
+I spend my time dissecting AI Infra and computer architecture—from massive cloud clusters down to embodied AI edge chips.
+
+Follow along for deep dives on: → AI Silicon: NVIDIA GPUs, Huawei Ascend NPUs & custom ASICs → Scale-up & Memory: HBM bottlenecks, NoC, NVLink, UB & cluster topologies → Embodied AI Microarchitecture: Low-latency, power-constrained robotics & Physical AI SoCs → Hardware-Software Co-design: Kernels, compilers & system-level tradeoffs
+No hype, no surface-level news. Just first-principles hardware analysis.
+Drop a follow if you build, invest in, or obsess over AI compute. 👇 What architecture topic should I break down next? · https://x.com/Luke_Shanks_Liu/status/2137491370113950019
+- 2026-12-28T08:44:36.000Z · Mixture-of-Experts (MoE) cuts FLOPs per token, yet still brutalizes GPU HBM in production. Under realistic multi-user traffic, a mixed batch touches almost every expert in the model — leaving you stuck between pinning mostly idle weights in expensive HBM or stalling tokens on PCIe/NVLink expert offloads.
+
+NVIDIA Research's patent application US 2026/0203103 A1 ("Mixture of Expert Large Language Models by Using Restricted Set of Experts", published Jul 16, 2026, Anish Saxena, Po-An Tsai, Bingyao Li & Aamer Jaleel) flips the problem on its head: stop letting the request queue dictate random memory access. · https://x.com/Luke_Shanks_Liu/status/2137469753086394626
 - 2026-12-26T08:42:17.000Z · When multi-GPU clusters scale to 72-GPU NVLink domains and MoE decode shrinks payloads to tiny per-token expert shards, synchronization overhead gets louder than the data itself.
 
 In classic two-step remote writes, the source GPU pushes data segments over the fabric, stalls on ordering fences, and then fires a separate sync message (atomic or flag write) to tell the destination GPU the payload landed. NVIDIA's patent application US 2026/0037134 A1 ("Self-Synchronizing Remote Memory Operations in a Multiprocessor System", published Feb 5, 2026, Olivier Giroux, Srinivas Madugula et al.) deletes that second trip entirely. · https://x.com/Luke_Shanks_Liu/status/2136744397727502725
