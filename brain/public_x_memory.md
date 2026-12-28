@@ -554,6 +554,26 @@ Each claim below is only what the linked post says. This section covers only the
 1. Multi-GPU NVLink domains, MoE decode payloads, and NVIDIA patent application US 2026/0037134 A1. The post says that when multi-GPU clusters scale to 72-GPU NVLink domains and MoE decode shrinks payloads to tiny per-token expert shards, synchronization overhead gets louder than the data itself. It says that in classic two-step remote writes, the source GPU pushes data segments over the fabric, stalls on ordering fences, and then fires a separate sync message (atomic or flag write) to tell the destination GPU the payload landed. It says NVIDIA's patent application US 2026/0037134 A1 ("Self-Synchronizing Remote Memory Operations in a Multiprocessor System", published Feb 5, 2026, Olivier Giroux, Srinivas Madugula et al.) deletes that second trip entirely. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-26T08:42:17.000Z · https://x.com/Luke_Shanks_Liu/status/2136744397727502725
 
+## 2026-12-28
+
+- fetched_at: 2026-12-28T13:37:49.469Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 89
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the two original public posts that were not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. AI models, silicon, and a public follow request. The post says everyone talks about AI models and very few look under the hood at the silicon that makes them possible. It says the account spends its time dissecting AI Infra and computer architecture, from massive cloud clusters down to embodied AI edge chips. It lists follow-along topics: AI Silicon (NVIDIA GPUs, Huawei Ascend NPUs and custom ASICs); Scale-up and Memory (HBM bottlenecks, NoC, NVLink, UB and cluster topologies); Embodied AI Microarchitecture (low-latency, power-constrained robotics and Physical AI SoCs); Hardware-Software Co-design (kernels, compilers and system-level tradeoffs). It says "No hype, no surface-level news. Just first-principles hardware analysis." It asks readers who build, invest in, or obsess over AI compute to follow, and asks what architecture topic should be broken down next. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-28T10:10:29.000Z · https://x.com/Luke_Shanks_Liu/status/2137491370113950019
+
+2. Mixture-of-Experts HBM traffic and NVIDIA Research patent application US 2026/0203103 A1. The post says Mixture-of-Experts (MoE) cuts FLOPs per token, yet still brutalizes GPU HBM in production. It says under realistic multi-user traffic, a mixed batch touches almost every expert in the model, leaving a choice between pinning mostly idle weights in expensive HBM or stalling tokens on PCIe/NVLink expert offloads. It says NVIDIA Research's patent application US 2026/0203103 A1 ("Mixture of Expert Large Language Models by Using Restricted Set of Experts", published Jul 16, 2026, Anish Saxena, Po-An Tsai, Bingyao Li & Aamer Jaleel) flips the problem: stop letting the request queue dictate random memory access. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-28T08:44:36.000Z · https://x.com/Luke_Shanks_Liu/status/2137469753086394626
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
