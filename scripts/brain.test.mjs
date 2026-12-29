@@ -120,6 +120,9 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /US 2026\/0203103 A1/);
   assert.match(text, /Mixture-of-Experts \(MoE\) cuts FLOPs per token/);
   assert.match(text, /embodied AI edge chips/);
+  assert.match(text, /Ever wondered how Attention actually runs on Huawei Ascend 950/);
+  assert.match(text, /Ascend Cluster 3D Interactive Lab/);
+  assert.match(text, /DeepSeek V4.1 MoE teaching code/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2130347946784981024/);
@@ -219,11 +222,15 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /US 2026\/0203103 A1/);
   assert.match(text, /Mixture-of-Experts \(MoE\) cuts FLOPs per token/);
   assert.match(text, /embodied AI edge chips/);
+  assert.match(text, /Ever wondered how Attention actually runs on Huawei Ascend 950/);
+  assert.match(text, /Ascend Cluster 3D Interactive Lab/);
+  assert.match(text, /DeepSeek V4.1 MoE teaching code/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.match(text, /posts in this snapshot: 85/);
   assert.match(text, /posts in this snapshot: 86/);
   assert.match(text, /posts in this snapshot: 87/);
   assert.match(text, /posts in this snapshot: 89/);
+  assert.match(text, /posts in this snapshot: 90/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -374,6 +381,7 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2136744397727502725",
     "2137469753086394626",
     "2137491370113950019",
+    "2137841523857457599",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

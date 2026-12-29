@@ -574,6 +574,23 @@ Each claim below is only what the linked post says. This section covers only the
 2. Mixture-of-Experts HBM traffic and NVIDIA Research patent application US 2026/0203103 A1. The post says Mixture-of-Experts (MoE) cuts FLOPs per token, yet still brutalizes GPU HBM in production. It says under realistic multi-user traffic, a mixed batch touches almost every expert in the model, leaving a choice between pinning mostly idle weights in expensive HBM or stalling tokens on PCIe/NVLink expert offloads. It says NVIDIA Research's patent application US 2026/0203103 A1 ("Mixture of Expert Large Language Models by Using Restricted Set of Experts", published Jul 16, 2026, Anish Saxena, Po-An Tsai, Bingyao Li & Aamer Jaleel) flips the problem: stop letting the request queue dictate random memory access. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-28T08:44:36.000Z · https://x.com/Luke_Shanks_Liu/status/2137469753086394626
 
+## 2026-12-29
+
+- fetched_at: 2026-12-29T13:42:32.377Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 90
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. Huawei Ascend 950 Attention and the Ascend Cluster 3D Interactive Lab. The post asks "Ever wondered how Attention actually runs on Huawei Ascend 950?" It says most AI cluster diagrams stop at static boxes and arrows. It says Ascend Cluster 3D Interactive Lab puts the full stack in one browser view—from 950 racks, LingQu optical bundles, and blade teardowns down to exploded NPU packages (schematic models based on public Ascend specs). It says the real standout is how it ties software execution back to physical hardware in two modes. In Operators mode, it says that instead of abstract graphs, collectives and compute ops like Attention run directly on the topology; a reader can pick a collective and placement strategy to inspect ports, per-card TX/RX, and link load, or click on-chip units and output tiles to see how compute maps to silicon, with a timeline that can be scrubbed or stepped through frame by frame. In Code Trace mode, it says the lab maps DeepSeek V4.1 MoE teaching code line by line onto cluster dataflow; a reader can click a Python API to inspect dispatch details, follow tokens out to experts and results back to the origin card, then switch cluster models to watch how the exact same token batch routes differently. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-29T09:21:53.000Z · https://x.com/Luke_Shanks_Liu/status/2137841523857457599
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

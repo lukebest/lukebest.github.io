@@ -67,8 +67,16 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-28T13:37:49.469Z
+- fetched_at: 2026-12-29T13:42:32.377Z
 - source: x_api:get_users_posts
+- 2026-12-29T09:21:53.000Z · Ever wondered how Attention actually runs on Huawei Ascend 950? 
+Most AI cluster diagrams stop at static boxes and arrows. Ascend Cluster 3D Interactive Lab puts the full stack in one browser view—from 950 racks, LingQu optical bundles, and blade teardowns down to exploded NPU packages (schematic models based on public Ascend specs).
+
+The real standout is how it ties software execution back to physical hardware in two modes:
+
+Operators Instead of abstract graphs, collectives and compute ops like Attention run directly on the topology. Pick a collective and placement strategy to inspect ports, per-card TX/RX, and link load, or click on-chip units and output tiles to see how compute maps to silicon—all with a timeline you can scrub or step through frame by frame.
+
+Code Trace It maps DeepSeek V4.1 MoE teaching code line by line onto cluster dataflow. Click a Python API to inspect dispatch details, follow tokens out to experts and results back to the origin card, then switch cluster models to watch how the exact same token batch routes differently. · https://x.com/Luke_Shanks_Liu/status/2137841523857457599
 - 2026-12-28T10:10:29.000Z · Everyone talks about AI models. Very few look under the hood at the silicon that actually makes them possible.
 
 I spend my time dissecting AI Infra and computer architecture—from massive cloud clusters down to embodied AI edge chips.
