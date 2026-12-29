@@ -13,51 +13,51 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-28T09:44:28.915Z
+- fetched_at: 2026-12-29T09:28:26.060Z
 - ok: yes
 - reason: none
-- events_in_window: 86
+- events_in_window: 92
 - events_recorded_below: 12
-- public_repo_count: 21
+- public_repo_count: 23
 - repo_list_complete: yes
-- public_star_sum: 14
+- public_star_sum: 15
 
 ## Public events
 
+- 2026-12-29T08:35:19Z · fork · mengchengTang/ascend-lab-3d · lukebest/ascend-lab-3d · https://github.com/lukebest/ascend-lab-3d
+- 2026-12-29T08:04:23Z · star · started · lukebest/physical_ai_book · https://github.com/lukebest/physical_ai_book
+- 2026-12-29T07:13:26Z · star · started · AbdullahMalik17/Physical_AI · https://github.com/AbdullahMalik17/Physical_AI
+- 2026-12-29T07:12:40Z · star · started · harvard-edge/physical-ai · https://github.com/harvard-edge/physical-ai
+- 2026-12-28T13:47:32Z · pull_request · merged · lukebest/lukebest.github.io · #22 · https://github.com/lukebest/lukebest.github.io/pull/22
+- 2026-12-28T13:45:16Z · pull_request · opened · lukebest/lukebest.github.io · #22 · https://github.com/lukebest/lukebest.github.io/pull/22
 - 2026-12-28T08:28:42Z · star · started · stablyai/orca · https://github.com/stablyai/orca
 - 2026-12-26T15:27:13Z · star · started · zju3dv/INTACT-JEPA · https://github.com/zju3dv/INTACT-JEPA
 - 2026-12-26T13:47:31Z · pull_request · merged · lukebest/lukebest.github.io · #21 · https://github.com/lukebest/lukebest.github.io/pull/21
 - 2026-12-26T13:46:01Z · pull_request · opened · lukebest/lukebest.github.io · #21 · https://github.com/lukebest/lukebest.github.io/pull/21
 - 2026-12-25T13:46:46Z · pull_request · merged · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
 - 2026-12-25T13:42:59Z · pull_request · opened · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
-- 2026-12-25T08:43:52Z · push · lukebest/TuringSim · ref refs/heads/flowcontrol · head 2b8b409 · commits 62 · subject: R15: HHA data buffer + per-slice miss-buffer credits · subject: R15 test: express the per-pipeline miss-buffer cap with p_miss_buf_per_pipe · subject: step1 fail · https://github.com/lukebest/TuringSim/commit/2b8b4092cad850237b472063c7dc38ef75c98f2e
-- 2026-12-25T07:58:05Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head 28fa828 · commits 2 · subject: docs: refine README roadmap and add align-branch ESL convergence curve · subject: docs: polish README layout and add English README.en.md · https://github.com/lukebest/TuringSim/commit/28fa82822328095c9368921ddc2312e3dd9e5986
-- 2026-12-25T07:42:42Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head d8b2372 · commits 2 · subject: docs: clarify mandatory Core BIU reuse over fixed NoC infrastructure · subject: docs: restructure README with framework/module overview and move alignment stat… · https://github.com/lukebest/TuringSim/commit/d8b2372407ac1330e49d712fd6ae7e7824afe1a2
-- 2026-12-25T07:28:34Z · push · lukebest/TuringSim · ref refs/heads/dv2xx · head 1a2fee6 · commits 35 · subject: round 21 · subject: R22: restore global 512-set TagDir default, fix set hash, expand sweep prompt · subject: round 22 · https://github.com/lukebest/TuringSim/commit/1a2fee68827c8c02a543a6dcd4af954b106a89fc
-- 2026-12-24T13:47:07Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 8dc0a54 · commits 1 · subject: 同步 1 条公开 X 原发帖到 Signal Core 与公开记忆 (#19) · https://github.com/lukebest/lukebest.github.io/commit/8dc0a542c30a8e9c6e6a6b8d0fc5a927c3284330
-- 2026-12-24T13:47:05Z · pull_request · merged · lukebest/lukebest.github.io · #19 · https://github.com/lukebest/lukebest.github.io/pull/19
 
 ## Public repos by recent push
 
+- lukebest/ascend-lab-3d · pushed 2026-12-29T09:03:37Z · stars 0 · language unset · https://github.com/lukebest/ascend-lab-3d
+- lukebest/physical_ai_book · pushed 2026-12-29T08:04:16Z · stars 1 · language unset · https://github.com/lukebest/physical_ai_book
+- lukebest/lukebest.github.io · pushed 2026-12-28T13:47:32Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/TuringSim · pushed 2026-12-28T08:06:34Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
-- lukebest/lukebest.github.io · pushed 2026-12-27T08:46:03Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
 - lukebest/Vibe-UB-Switch · pushed 2026-12-07T11:32:39Z · stars 2 · language SystemVerilog · https://github.com/lukebest/Vibe-UB-Switch
 - lukebest/AI_infra_LLM_wiki · pushed 2026-12-02T01:05:54Z · stars 6 · language HTML · https://github.com/lukebest/AI_infra_LLM_wiki
-- lukebest/hccl · pushed 2026-12-01T03:01:02Z · stars 0 · language C++ · https://github.com/lukebest/hccl
-- lukebest/booksim2 · pushed 2026-11-16T14:53:03Z · stars 0 · language HTML · https://github.com/lukebest/booksim2
 
 ## Stars given
 
+- 2026-12-29T08:04:23Z · lukebest/physical_ai_book · https://github.com/lukebest/physical_ai_book
+- 2026-12-29T07:13:26Z · AbdullahMalik17/Physical_AI · https://github.com/AbdullahMalik17/Physical_AI
+- 2026-12-29T07:12:40Z · harvard-edge/physical-ai · https://github.com/harvard-edge/physical-ai
 - 2026-12-28T08:28:42Z · stablyai/orca · https://github.com/stablyai/orca
 - 2026-12-26T15:27:13Z · zju3dv/INTACT-JEPA · https://github.com/zju3dv/INTACT-JEPA
 - 2026-12-23T07:06:14Z · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
 - 2026-12-23T03:42:06Z · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
 - 2026-12-23T03:37:19Z · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
-- 2026-12-06T06:04:53Z · chipweaver/veripower · https://github.com/chipweaver/veripower
-- 2026-12-03T11:49:30Z · appshubcc/Bettbox · https://github.com/appshubcc/Bettbox
-- 2026-11-30T10:06:19Z · NVIDIA/nccl · https://github.com/NVIDIA/nccl
 
 ## Public X posts
 
