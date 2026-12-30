@@ -123,8 +123,14 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /Ever wondered how Attention actually runs on Huawei Ascend 950/);
   assert.match(text, /Ascend Cluster 3D Interactive Lab/);
   assert.match(text, /DeepSeek V4.1 MoE teaching code/);
+  assert.match(text, /Everyone thinks of a GPU as a pure 32-wide parallel vector machine/);
+  assert.match(text, /US 12,405,801 B2/);
+  assert.match(text, /scalarizing SIMT warp instructions/);
+  assert.match(text, /96.9% of the vector pipe idle/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
+  assert.doesNotMatch(text, /2138107163793052053/);
+  assert.doesNotMatch(text, /2138107201789309368/);
   assert.doesNotMatch(text, /2130347946784981024/);
   assert.doesNotMatch(text, /2130921102885146694/);
   assert.doesNotMatch(text, /2130844622012522718/);
@@ -225,12 +231,18 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /Ever wondered how Attention actually runs on Huawei Ascend 950/);
   assert.match(text, /Ascend Cluster 3D Interactive Lab/);
   assert.match(text, /DeepSeek V4.1 MoE teaching code/);
+  assert.match(text, /Everyone thinks of a GPU as a pure 32-wide parallel vector machine/);
+  assert.match(text, /US 12,405,801 B2/);
+  assert.match(text, /US 2025\/0383879 A1/);
+  assert.match(text, /scalarizing SIMT warp instructions/);
+  assert.match(text, /96.9% of the vector pipe idle/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.match(text, /posts in this snapshot: 85/);
   assert.match(text, /posts in this snapshot: 86/);
   assert.match(text, /posts in this snapshot: 87/);
   assert.match(text, /posts in this snapshot: 89/);
   assert.match(text, /posts in this snapshot: 90/);
+  assert.match(text, /posts in this snapshot: 91/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -249,6 +261,8 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.doesNotMatch(text, /2133750990952411494/);
   assert.doesNotMatch(text, /2133751061320245291/);
   assert.doesNotMatch(text, /2133751095172493353/);
+  assert.doesNotMatch(text, /2138107163793052053/);
+  assert.doesNotMatch(text, /2138107201789309368/);
   for (const post of posts) {
     assert.equal(text.includes(post.url), true, post.id);
     assert.equal(text.includes(post.created_at), true, post.id);
@@ -382,6 +396,7 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2137469753086394626",
     "2137491370113950019",
     "2137841523857457599",
+    "2138107070855725446",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

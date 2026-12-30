@@ -67,8 +67,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-29T13:42:32.377Z
+- fetched_at: 2026-12-30T13:44:29.810Z
 - source: x_api:get_users_posts
+- 2026-12-30T02:57:04.000Z · Everyone thinks of a GPU as a pure 32-wide parallel vector machine. Yet NVIDIA's granted patent US 12,405,801 B2 (Sep 2025) and its continuation US 2025/0383879 A1 (Dec 2025) — by Jack Choquette, Ronny Krashinsky, Olivier Giroux, Aditya Atluri et al. — focus on the exact opposite: scalarizing SIMT warp instructions onto dedicated serial execution units.
+
+In modern AI kernels (FlashAttention, TMA descriptor setup, dynamic tile loops), pure 32-wide SIMT hits two ugly walls: either all 32 lanes redundantly burn ALUs and register-file ports computing the exact same base address, or you mask off 31 lanes and leave 96.9% of the vector pipe idle for a single elected thread. · https://x.com/Luke_Shanks_Liu/status/2138107070855725446
 - 2026-12-29T09:21:53.000Z · Ever wondered how Attention actually runs on Huawei Ascend 950? 
 Most AI cluster diagrams stop at static boxes and arrows. Ascend Cluster 3D Interactive Lab puts the full stack in one browser view—from 950 racks, LingQu optical bundles, and blade teardowns down to exploded NPU packages (schematic models based on public Ascend specs).
 

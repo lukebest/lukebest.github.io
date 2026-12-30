@@ -65,6 +65,8 @@ const MOE_HBM_TEXT = "Mixture-of-Experts (MoE) cuts FLOPs per token, yet still b
 
 const ASCEND_LAB_TEXT = "Ever wondered how Attention actually runs on Huawei Ascend 950? \nMost AI cluster diagrams stop at static boxes and arrows. Ascend Cluster 3D Interactive Lab puts the full stack in one browser view—from 950 racks, LingQu optical bundles, and blade teardowns down to exploded NPU packages (schematic models based on public Ascend specs).\n\nThe real standout is how it ties software execution back to physical hardware in two modes:\n\nOperators Instead of abstract graphs, collectives and compute ops like Attention run directly on the topology. Pick a collective and placement strategy to inspect ports, per-card TX/RX, and link load, or click on-chip units and output tiles to see how compute maps to silicon—all with a timeline you can scrub or step through frame by frame.\n\nCode Trace It maps DeepSeek V4.1 MoE teaching code line by line onto cluster dataflow. Click a Python API to inspect dispatch details, follow tokens out to experts and results back to the origin card, then switch cluster models to watch how the exact same token batch routes differently.";
 
+const SIMT_SCALAR_TEXT = "Everyone thinks of a GPU as a pure 32-wide parallel vector machine. Yet NVIDIA's granted patent US 12,405,801 B2 (Sep 2025) and its continuation US 2025/0383879 A1 (Dec 2025) — by Jack Choquette, Ronny Krashinsky, Olivier Giroux, Aditya Atluri et al. — focus on the exact opposite: scalarizing SIMT warp instructions onto dedicated serial execution units.\n\nIn modern AI kernels (FlashAttention, TMA descriptor setup, dynamic tile loops), pure 32-wide SIMT hits two ugly walls: either all 32 lanes redundantly burn ALUs and register-file ports computing the exact same base address, or you mask off 31 lanes and leave 96.9% of the vector pipe idle for a single elected thread.";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -164,25 +166,26 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-29T13:42:32.377Z");
-  assert.equal(status.posts.length, 90);
-  assert.equal(status.posts[0].id, "2137841523857457599");
-  assert.equal(status.posts[1].id, "2137491370113950019");
-  assert.equal(status.posts[2].id, "2137469753086394626");
-  assert.equal(status.posts[3].id, "2136744397727502725");
-  assert.equal(status.posts[4].id, "2136279107382219165");
-  assert.equal(status.posts[5].id, "2135919727696658935");
-  assert.equal(status.posts[6].id, "2135568754159559015");
-  assert.equal(status.posts[7].id, "2135314250797322581");
-  assert.equal(status.posts[8].id, "2135195649272598881");
-  assert.equal(status.posts[9].id, "2135195359165215206");
-  assert.equal(status.posts[10].id, "2134873110117818597");
-  assert.equal(status.posts[11].id, "2134619055827169581");
-  assert.equal(status.posts[12].id, "2134112344196485414");
-  assert.equal(status.posts[13].id, "2133948188599922904");
-  assert.equal(status.posts[14].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2026-12-30T13:44:29.810Z");
+  assert.equal(status.posts.length, 91);
+  assert.equal(status.posts[0].id, "2138107070855725446");
+  assert.equal(status.posts[1].id, "2137841523857457599");
+  assert.equal(status.posts[2].id, "2137491370113950019");
+  assert.equal(status.posts[3].id, "2137469753086394626");
+  assert.equal(status.posts[4].id, "2136744397727502725");
+  assert.equal(status.posts[5].id, "2136279107382219165");
+  assert.equal(status.posts[6].id, "2135919727696658935");
+  assert.equal(status.posts[7].id, "2135568754159559015");
+  assert.equal(status.posts[8].id, "2135314250797322581");
+  assert.equal(status.posts[9].id, "2135195649272598881");
+  assert.equal(status.posts[10].id, "2135195359165215206");
+  assert.equal(status.posts[11].id, "2134873110117818597");
+  assert.equal(status.posts[12].id, "2134619055827169581");
+  assert.equal(status.posts[13].id, "2134112344196485414");
+  assert.equal(status.posts[14].id, "2133948188599922904");
+  assert.equal(status.posts[15].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(18, 22).map((post) => post.id),
+    status.posts.slice(19, 23).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -190,8 +193,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[22].id, "2132408338050879555");
-  assert.equal(status.posts[31].id, "2131290646665200054");
+  assert.equal(status.posts[23].id, "2132408338050879555");
+  assert.equal(status.posts[32].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -237,6 +240,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.posts.some((post) => post.id === "2137469796367085640"), false);
   assert.equal(status.posts.some((post) => post.id === "2137840389402833205"), false);
   assert.equal(status.posts.some((post) => post.id === "2137841662709928243"), false);
+  assert.equal(status.posts.some((post) => post.id === "2138107163793052053"), false);
+  assert.equal(status.posts.some((post) => post.id === "2138107201789309368"), false);
   assert.equal(status.posts.some((post) => post.id === "2136249296903377044"), false);
   assert.equal(status.posts.some((post) => post.id === "2136040397898170589"), false);
   assert.equal(status.posts.some((post) => post.id === "2136040321968648345"), false);
@@ -262,6 +267,7 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const simtScalar = status.posts.find((post) => post.id === "2138107070855725446");
   const ascendLab = status.posts.find((post) => post.id === "2137841523857457599");
   const aiSilicon = status.posts.find((post) => post.id === "2137491370113950019");
   const moeHbm = status.posts.find((post) => post.id === "2137469753086394626");
@@ -373,6 +379,19 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(simtScalar.text, SIMT_SCALAR_TEXT);
+  assert.equal(simtScalar.url, "https://x.com/Luke_Shanks_Liu/status/2138107070855725446");
+  assert.equal(simtScalar.created_at, "2026-12-30T02:57:04.000Z");
+  assert.equal(simtScalar.text.startsWith("Everyone thinks of a GPU as a pure 32-wide parallel vector machine."), true);
+  assert.equal(simtScalar.text.includes("US 12,405,801 B2"), true);
+  assert.equal(simtScalar.text.includes("US 2025/0383879 A1"), true);
+  assert.equal(simtScalar.text.includes("scalarizing SIMT warp instructions"), true);
+  assert.equal(simtScalar.text.includes("96.9% of the vector pipe idle"), true);
+  assert.equal(simtScalar.text.endsWith("leave 96.9% of the vector pipe idle for a single elected thread."), true);
+  assert.equal(simtScalar.text.includes("t.co"), false);
+  assert.equal(simtScalar.text.includes("Required changes:"), false);
+  assert.equal(simtScalar.text.length, 675);
+  assert.equal((simtScalar.text.match(/\u2014/g) || []).length, 2);
   assert.equal(ascendLab.text, ASCEND_LAB_TEXT);
   assert.equal(ascendLab.url, "https://x.com/Luke_Shanks_Liu/status/2137841523857457599");
   assert.equal(ascendLab.created_at, "2026-12-29T09:21:53.000Z");
