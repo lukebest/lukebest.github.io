@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-29T09:28:26.060Z
+- fetched_at: 2026-12-30T09:16:36.031Z
 - ok: yes
 - reason: none
-- events_in_window: 92
+- events_in_window: 99
 - events_recorded_below: 12
 - public_repo_count: 23
 - repo_list_complete: yes
@@ -24,24 +24,24 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2026-12-30T08:23:46Z · pull_request · merged · lukebest/physical_ai_book · #1 · https://github.com/lukebest/physical_ai_book/pull/1
+- 2026-12-30T08:23:18Z · pull_request · opened · lukebest/physical_ai_book · #1 · https://github.com/lukebest/physical_ai_book/pull/1
+- 2026-12-29T13:51:27Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 137e66c · commits 1 · subject: 同步 1 条公开 X 原发帖到 Signal Core 与公开记忆 (#23) · https://github.com/lukebest/lukebest.github.io/commit/137e66cd65b6941a48c38c1ffde7a27a55989fbd
+- 2026-12-29T13:51:26Z · pull_request · merged · lukebest/lukebest.github.io · #23 · https://github.com/lukebest/lukebest.github.io/pull/23
+- 2026-12-29T13:49:40Z · pull_request · opened · lukebest/lukebest.github.io · #23 · https://github.com/lukebest/lukebest.github.io/pull/23
+- 2026-12-29T13:16:24Z · push · lukebest/physical_ai_book · ref refs/heads/draft/initial-manuscripts · head 4b6eee0 · commits 1 · subject: 第 1 章示意图替换为高清配图 · https://github.com/lukebest/physical_ai_book/commit/4b6eee074ad213a4030638ede0fb243c4c422082
+- 2026-12-29T10:15:40Z · create · lukebest/physical_ai_book · ref draft/initial-manuscripts · https://github.com/lukebest/physical_ai_book
+- 2026-12-29T09:03:38Z · push · lukebest/ascend-lab-3d · ref refs/heads/main · head c6d00d0 · commits 1 · subject: feat(i18n): translate interactive 3D web app to English · https://github.com/lukebest/ascend-lab-3d/commit/c6d00d01e774fedb3599227c3e9c5d17f2ffb44e
 - 2026-12-29T08:35:19Z · fork · mengchengTang/ascend-lab-3d · lukebest/ascend-lab-3d · https://github.com/lukebest/ascend-lab-3d
 - 2026-12-29T08:04:23Z · star · started · lukebest/physical_ai_book · https://github.com/lukebest/physical_ai_book
 - 2026-12-29T07:13:26Z · star · started · AbdullahMalik17/Physical_AI · https://github.com/AbdullahMalik17/Physical_AI
 - 2026-12-29T07:12:40Z · star · started · harvard-edge/physical-ai · https://github.com/harvard-edge/physical-ai
-- 2026-12-28T13:47:32Z · pull_request · merged · lukebest/lukebest.github.io · #22 · https://github.com/lukebest/lukebest.github.io/pull/22
-- 2026-12-28T13:45:16Z · pull_request · opened · lukebest/lukebest.github.io · #22 · https://github.com/lukebest/lukebest.github.io/pull/22
-- 2026-12-28T08:28:42Z · star · started · stablyai/orca · https://github.com/stablyai/orca
-- 2026-12-26T15:27:13Z · star · started · zju3dv/INTACT-JEPA · https://github.com/zju3dv/INTACT-JEPA
-- 2026-12-26T13:47:31Z · pull_request · merged · lukebest/lukebest.github.io · #21 · https://github.com/lukebest/lukebest.github.io/pull/21
-- 2026-12-26T13:46:01Z · pull_request · opened · lukebest/lukebest.github.io · #21 · https://github.com/lukebest/lukebest.github.io/pull/21
-- 2026-12-25T13:46:46Z · pull_request · merged · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
-- 2026-12-25T13:42:59Z · pull_request · opened · lukebest/lukebest.github.io · #20 · https://github.com/lukebest/lukebest.github.io/pull/20
 
 ## Public repos by recent push
 
-- lukebest/ascend-lab-3d · pushed 2026-12-29T09:03:37Z · stars 0 · language unset · https://github.com/lukebest/ascend-lab-3d
-- lukebest/physical_ai_book · pushed 2026-12-29T08:04:16Z · stars 1 · language unset · https://github.com/lukebest/physical_ai_book
-- lukebest/lukebest.github.io · pushed 2026-12-28T13:47:32Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/physical_ai_book · pushed 2026-12-30T08:36:16Z · stars 1 · language Python · https://github.com/lukebest/physical_ai_book
+- lukebest/lukebest.github.io · pushed 2026-12-29T13:51:26Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/ascend-lab-3d · pushed 2026-12-29T09:48:07Z · stars 0 · language HTML · https://github.com/lukebest/ascend-lab-3d
 - lukebest/TuringSim · pushed 2026-12-28T08:06:34Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
 - lukebest/omarsync · pushed 2026-12-20T12:25:25Z · stars 2 · language TypeScript · https://github.com/lukebest/omarsync
