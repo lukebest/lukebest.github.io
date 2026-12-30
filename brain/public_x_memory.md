@@ -591,6 +591,23 @@ Each claim below is only what the linked post says. This section covers only the
 1. Huawei Ascend 950 Attention and the Ascend Cluster 3D Interactive Lab. The post asks "Ever wondered how Attention actually runs on Huawei Ascend 950?" It says most AI cluster diagrams stop at static boxes and arrows. It says Ascend Cluster 3D Interactive Lab puts the full stack in one browser view—from 950 racks, LingQu optical bundles, and blade teardowns down to exploded NPU packages (schematic models based on public Ascend specs). It says the real standout is how it ties software execution back to physical hardware in two modes. In Operators mode, it says that instead of abstract graphs, collectives and compute ops like Attention run directly on the topology; a reader can pick a collective and placement strategy to inspect ports, per-card TX/RX, and link load, or click on-chip units and output tiles to see how compute maps to silicon, with a timeline that can be scrubbed or stepped through frame by frame. In Code Trace mode, it says the lab maps DeepSeek V4.1 MoE teaching code line by line onto cluster dataflow; a reader can click a Python API to inspect dispatch details, follow tokens out to experts and results back to the origin card, then switch cluster models to watch how the exact same token batch routes differently. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-29T09:21:53.000Z · https://x.com/Luke_Shanks_Liu/status/2137841523857457599
 
+## 2026-12-30
+
+- fetched_at: 2026-12-30T13:44:29.810Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 91
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. GPU SIMT warps, NVIDIA patents US 12,405,801 B2 and US 2025/0383879 A1, and scalarizing warp instructions. The post says "Everyone thinks of a GPU as a pure 32-wide parallel vector machine." It says NVIDIA's granted patent US 12,405,801 B2 (Sep 2025) and its continuation US 2025/0383879 A1 (Dec 2025) — by Jack Choquette, Ronny Krashinsky, Olivier Giroux, Aditya Atluri et al. — focus on the exact opposite: scalarizing SIMT warp instructions onto dedicated serial execution units. It says that in modern AI kernels (FlashAttention, TMA descriptor setup, dynamic tile loops), pure 32-wide SIMT hits two ugly walls: either all 32 lanes redundantly burn ALUs and register-file ports computing the exact same base address, or you mask off 31 lanes and leave 96.9% of the vector pipe idle for a single elected thread. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-30T02:57:04.000Z · https://x.com/Luke_Shanks_Liu/status/2138107070855725446
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
