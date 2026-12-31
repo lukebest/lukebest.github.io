@@ -67,8 +67,20 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-30T13:44:29.810Z
+- fetched_at: 2026-12-31T13:34:42.604Z
 - source: x_api:get_users_posts
+- 2026-12-31T08:54:57.000Z · NVIDIA's CUDA moat is going to erode faster than most people expect, for a simple reason: AI is about to eat the entire software stack.
+
+Traditional multi-layer software abstractions exist because human cognitive bandwidth is tiny. We built CUDA, cuBLAS, Triton, and tall compiler stacks so human engineers wouldn't lose their minds hand-scheduling registers, shared memory, and warp barriers.
+
+AI agents do not share that constraint. Give an agent an ISA spec, a memory hierarchy, and a profiler-in-the-loop, and it will happily bypass decades of human-friendly abstractions to target rival silicon directly. Once kernel authoring and porting collapse toward zero cost, a software ecosystem stops being a fortress and starts looking like a convenience.
+
+So if the CUDA moat collapses, what does NVIDIA actually have left?🤔🤔🤔 · https://x.com/Luke_Shanks_Liu/status/2138559523841310877
+- 2026-12-31T02:15:49.000Z · Spec sheets sell 67 TOPS on an 8 GB edge board.
+
+In practice, a 450M VLA takes 4.2 GB in eager PyTorch and spikes to 6.8 GB under torch.compile—one stray process from OOM before a motor moves.
+
+Edge robotics is a memory problem disguised as a TOPS contest. · https://x.com/Luke_Shanks_Liu/status/2138459079194632248
 - 2026-12-30T02:57:04.000Z · Everyone thinks of a GPU as a pure 32-wide parallel vector machine. Yet NVIDIA's granted patent US 12,405,801 B2 (Sep 2025) and its continuation US 2025/0383879 A1 (Dec 2025) — by Jack Choquette, Ronny Krashinsky, Olivier Giroux, Aditya Atluri et al. — focus on the exact opposite: scalarizing SIMT warp instructions onto dedicated serial execution units.
 
 In modern AI kernels (FlashAttention, TMA descriptor setup, dynamic tile loops), pure 32-wide SIMT hits two ugly walls: either all 32 lanes redundantly burn ALUs and register-file ports computing the exact same base address, or you mask off 31 lanes and leave 96.9% of the vector pipe idle for a single elected thread. · https://x.com/Luke_Shanks_Liu/status/2138107070855725446
