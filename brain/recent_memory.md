@@ -13,7 +13,7 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2026-12-30T09:16:36.031Z
+- fetched_at: 2026-12-31T09:21:03.413Z
 - ok: yes
 - reason: none
 - events_in_window: 99
@@ -24,23 +24,23 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
-- 2026-12-30T08:23:46Z · pull_request · merged · lukebest/physical_ai_book · #1 · https://github.com/lukebest/physical_ai_book/pull/1
-- 2026-12-30T08:23:18Z · pull_request · opened · lukebest/physical_ai_book · #1 · https://github.com/lukebest/physical_ai_book/pull/1
-- 2026-12-29T13:51:27Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 137e66c · commits 1 · subject: 同步 1 条公开 X 原发帖到 Signal Core 与公开记忆 (#23) · https://github.com/lukebest/lukebest.github.io/commit/137e66cd65b6941a48c38c1ffde7a27a55989fbd
-- 2026-12-29T13:51:26Z · pull_request · merged · lukebest/lukebest.github.io · #23 · https://github.com/lukebest/lukebest.github.io/pull/23
-- 2026-12-29T13:49:40Z · pull_request · opened · lukebest/lukebest.github.io · #23 · https://github.com/lukebest/lukebest.github.io/pull/23
-- 2026-12-29T13:16:24Z · push · lukebest/physical_ai_book · ref refs/heads/draft/initial-manuscripts · head 4b6eee0 · commits 1 · subject: 第 1 章示意图替换为高清配图 · https://github.com/lukebest/physical_ai_book/commit/4b6eee074ad213a4030638ede0fb243c4c422082
-- 2026-12-29T10:15:40Z · create · lukebest/physical_ai_book · ref draft/initial-manuscripts · https://github.com/lukebest/physical_ai_book
-- 2026-12-29T09:03:38Z · push · lukebest/ascend-lab-3d · ref refs/heads/main · head c6d00d0 · commits 1 · subject: feat(i18n): translate interactive 3D web app to English · https://github.com/lukebest/ascend-lab-3d/commit/c6d00d01e774fedb3599227c3e9c5d17f2ffb44e
-- 2026-12-29T08:35:19Z · fork · mengchengTang/ascend-lab-3d · lukebest/ascend-lab-3d · https://github.com/lukebest/ascend-lab-3d
-- 2026-12-29T08:04:23Z · star · started · lukebest/physical_ai_book · https://github.com/lukebest/physical_ai_book
-- 2026-12-29T07:13:26Z · star · started · AbdullahMalik17/Physical_AI · https://github.com/AbdullahMalik17/Physical_AI
-- 2026-12-29T07:12:40Z · star · started · harvard-edge/physical-ai · https://github.com/harvard-edge/physical-ai
+- 2026-12-31T07:13:36Z · star · started · nfzerox/macOSOniPad · https://github.com/nfzerox/macOSOniPad
+- 2026-12-31T04:33:07Z · star · started · zkrun/academic-humanizer-zh · https://github.com/zkrun/academic-humanizer-zh
+- 2026-12-30T17:11:24Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 5f58363 · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/5f583632f6a4132d0538a76a40af9845b6abada2
+- 2026-12-30T16:10:42Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 969caed · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/969caed747bc1c8d9f8f587bd70ca7202c652964
+- 2026-12-30T15:12:37Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 218515d · commits 1 · subject: docs(readme): remove '全书追问的五个核心问题' section · https://github.com/lukebest/physical_ai_book/commit/218515de396253ea73f4d6098b3a2d8139fb9f01
+- 2026-12-30T15:02:35Z · pull_request · merged · lukebest/physical_ai_book · #2 · https://github.com/lukebest/physical_ai_book/pull/2
+- 2026-12-30T13:54:31Z · pull_request · merged · lukebest/lukebest.github.io · #24 · https://github.com/lukebest/lukebest.github.io/pull/24
+- 2026-12-30T13:53:03Z · pull_request · opened · lukebest/lukebest.github.io · #24 · https://github.com/lukebest/lukebest.github.io/pull/24
+- 2026-12-30T09:39:51Z · pull_request · opened · lukebest/physical_ai_book · #2 · https://github.com/lukebest/physical_ai_book/pull/2
+- 2026-12-30T09:39:24Z · push · lukebest/physical_ai_book · ref refs/heads/docs/reorganize-outline-and-ci · head fbada08 · commits 1 · subject: docs: remove obsolete stub 10-编译器、算子融合与运行时调度.md · https://github.com/lukebest/physical_ai_book/commit/fbada089c96e3f40696cb3abb436fcc052d5dfc3
+- 2026-12-30T09:39:13Z · push · lukebest/physical_ai_book · ref refs/heads/docs/reorganize-outline-and-ci · head 717c0f2 · commits 1 · subject: docs: remove obsolete stub 07-片上与板级集体通信.md (moved to ch 10) · https://github.com/lukebest/physical_ai_book/commit/717c0f27054d6caf0334500c5a7fa35f3553d037
+- 2026-12-30T09:39:09Z · push · lukebest/physical_ai_book · ref refs/heads/docs/reorganize-outline-and-ci · head 3d41c16 · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/3d41c16974350ae910b9e09b16536ec670eae812
 
 ## Public repos by recent push
 
-- lukebest/physical_ai_book · pushed 2026-12-30T08:36:16Z · stars 1 · language Python · https://github.com/lukebest/physical_ai_book
-- lukebest/lukebest.github.io · pushed 2026-12-29T13:51:26Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/physical_ai_book · pushed 2026-12-31T08:33:50Z · stars 1 · language Python · https://github.com/lukebest/physical_ai_book
+- lukebest/lukebest.github.io · pushed 2026-12-30T13:54:30Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/ascend-lab-3d · pushed 2026-12-29T09:48:07Z · stars 0 · language HTML · https://github.com/lukebest/ascend-lab-3d
 - lukebest/TuringSim · pushed 2026-12-28T08:06:34Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
@@ -50,14 +50,14 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Stars given
 
+- 2026-12-31T07:13:36Z · nfzerox/macOSOniPad · https://github.com/nfzerox/macOSOniPad
+- 2026-12-31T04:33:07Z · zkrun/academic-humanizer-zh · https://github.com/zkrun/academic-humanizer-zh
 - 2026-12-29T08:04:23Z · lukebest/physical_ai_book · https://github.com/lukebest/physical_ai_book
 - 2026-12-29T07:13:26Z · AbdullahMalik17/Physical_AI · https://github.com/AbdullahMalik17/Physical_AI
 - 2026-12-29T07:12:40Z · harvard-edge/physical-ai · https://github.com/harvard-edge/physical-ai
 - 2026-12-28T08:28:42Z · stablyai/orca · https://github.com/stablyai/orca
 - 2026-12-26T15:27:13Z · zju3dv/INTACT-JEPA · https://github.com/zju3dv/INTACT-JEPA
 - 2026-12-23T07:06:14Z · yzddmr6/onepluspad-2pro-macos · https://github.com/yzddmr6/onepluspad-2pro-macos
-- 2026-12-23T03:42:06Z · UniXNU/UniXNU · https://github.com/UniXNU/UniXNU
-- 2026-12-23T03:37:19Z · GuangYiDing/OPPO-Pad-Mini-macOS-Release · https://github.com/GuangYiDing/OPPO-Pad-Mini-macOS-Release
 
 ## Public X posts
 
