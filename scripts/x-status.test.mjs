@@ -67,6 +67,10 @@ const ASCEND_LAB_TEXT = "Ever wondered how Attention actually runs on Huawei Asc
 
 const SIMT_SCALAR_TEXT = "Everyone thinks of a GPU as a pure 32-wide parallel vector machine. Yet NVIDIA's granted patent US 12,405,801 B2 (Sep 2025) and its continuation US 2025/0383879 A1 (Dec 2025) — by Jack Choquette, Ronny Krashinsky, Olivier Giroux, Aditya Atluri et al. — focus on the exact opposite: scalarizing SIMT warp instructions onto dedicated serial execution units.\n\nIn modern AI kernels (FlashAttention, TMA descriptor setup, dynamic tile loops), pure 32-wide SIMT hits two ugly walls: either all 32 lanes redundantly burn ALUs and register-file ports computing the exact same base address, or you mask off 31 lanes and leave 96.9% of the vector pipe idle for a single elected thread.";
 
+const CUDA_MOAT_TEXT = "NVIDIA's CUDA moat is going to erode faster than most people expect, for a simple reason: AI is about to eat the entire software stack.\n\nTraditional multi-layer software abstractions exist because human cognitive bandwidth is tiny. We built CUDA, cuBLAS, Triton, and tall compiler stacks so human engineers wouldn't lose their minds hand-scheduling registers, shared memory, and warp barriers.\n\nAI agents do not share that constraint. Give an agent an ISA spec, a memory hierarchy, and a profiler-in-the-loop, and it will happily bypass decades of human-friendly abstractions to target rival silicon directly. Once kernel authoring and porting collapse toward zero cost, a software ecosystem stops being a fortress and starts looking like a convenience.\n\nSo if the CUDA moat collapses, what does NVIDIA actually have left?🤔🤔🤔";
+
+const EDGE_VLA_TEXT = "Spec sheets sell 67 TOPS on an 8 GB edge board.\n\nIn practice, a 450M VLA takes 4.2 GB in eager PyTorch and spikes to 6.8 GB under torch.compile—one stray process from OOM before a motor moves.\n\nEdge robotics is a memory problem disguised as a TOPS contest.";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -166,26 +170,28 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-30T13:44:29.810Z");
-  assert.equal(status.posts.length, 91);
-  assert.equal(status.posts[0].id, "2138107070855725446");
-  assert.equal(status.posts[1].id, "2137841523857457599");
-  assert.equal(status.posts[2].id, "2137491370113950019");
-  assert.equal(status.posts[3].id, "2137469753086394626");
-  assert.equal(status.posts[4].id, "2136744397727502725");
-  assert.equal(status.posts[5].id, "2136279107382219165");
-  assert.equal(status.posts[6].id, "2135919727696658935");
-  assert.equal(status.posts[7].id, "2135568754159559015");
-  assert.equal(status.posts[8].id, "2135314250797322581");
-  assert.equal(status.posts[9].id, "2135195649272598881");
-  assert.equal(status.posts[10].id, "2135195359165215206");
-  assert.equal(status.posts[11].id, "2134873110117818597");
-  assert.equal(status.posts[12].id, "2134619055827169581");
-  assert.equal(status.posts[13].id, "2134112344196485414");
-  assert.equal(status.posts[14].id, "2133948188599922904");
-  assert.equal(status.posts[15].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2026-12-31T13:34:42.604Z");
+  assert.equal(status.posts.length, 93);
+  assert.equal(status.posts[0].id, "2138559523841310877");
+  assert.equal(status.posts[1].id, "2138459079194632248");
+  assert.equal(status.posts[2].id, "2138107070855725446");
+  assert.equal(status.posts[3].id, "2137841523857457599");
+  assert.equal(status.posts[4].id, "2137491370113950019");
+  assert.equal(status.posts[5].id, "2137469753086394626");
+  assert.equal(status.posts[6].id, "2136744397727502725");
+  assert.equal(status.posts[7].id, "2136279107382219165");
+  assert.equal(status.posts[8].id, "2135919727696658935");
+  assert.equal(status.posts[9].id, "2135568754159559015");
+  assert.equal(status.posts[10].id, "2135314250797322581");
+  assert.equal(status.posts[11].id, "2135195649272598881");
+  assert.equal(status.posts[12].id, "2135195359165215206");
+  assert.equal(status.posts[13].id, "2134873110117818597");
+  assert.equal(status.posts[14].id, "2134619055827169581");
+  assert.equal(status.posts[15].id, "2134112344196485414");
+  assert.equal(status.posts[16].id, "2133948188599922904");
+  assert.equal(status.posts[17].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(19, 23).map((post) => post.id),
+    status.posts.slice(21, 25).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -193,8 +199,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[23].id, "2132408338050879555");
-  assert.equal(status.posts[32].id, "2131290646665200054");
+  assert.equal(status.posts[25].id, "2132408338050879555");
+  assert.equal(status.posts[34].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -267,6 +273,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const cudaMoat = status.posts.find((post) => post.id === "2138559523841310877");
+  const edgeVla = status.posts.find((post) => post.id === "2138459079194632248");
   const simtScalar = status.posts.find((post) => post.id === "2138107070855725446");
   const ascendLab = status.posts.find((post) => post.id === "2137841523857457599");
   const aiSilicon = status.posts.find((post) => post.id === "2137491370113950019");
@@ -379,6 +387,27 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(cudaMoat.text, CUDA_MOAT_TEXT);
+  assert.equal(cudaMoat.url, "https://x.com/Luke_Shanks_Liu/status/2138559523841310877");
+  assert.equal(cudaMoat.created_at, "2026-12-31T08:54:57.000Z");
+  assert.equal(cudaMoat.text.startsWith("NVIDIA's CUDA moat is going to erode faster than most people expect"), true);
+  assert.equal(cudaMoat.text.includes("CUDA, cuBLAS, Triton"), true);
+  assert.equal(cudaMoat.text.includes("profiler-in-the-loop"), true);
+  assert.equal(cudaMoat.text.endsWith("what does NVIDIA actually have left?🤔🤔🤔"), true);
+  assert.equal(cudaMoat.text.includes("t.co"), false);
+  assert.equal(cudaMoat.text.includes("Required changes:"), false);
+  assert.equal(cudaMoat.text.length, 828);
+  assert.equal(edgeVla.text, EDGE_VLA_TEXT);
+  assert.equal(edgeVla.url, "https://x.com/Luke_Shanks_Liu/status/2138459079194632248");
+  assert.equal(edgeVla.created_at, "2026-12-31T02:15:49.000Z");
+  assert.equal(edgeVla.text.startsWith("Spec sheets sell 67 TOPS on an 8 GB edge board."), true);
+  assert.equal(edgeVla.text.includes("450M VLA takes 4.2 GB"), true);
+  assert.equal(edgeVla.text.includes("torch.compile—one stray process"), true);
+  assert.equal(edgeVla.text.endsWith("Edge robotics is a memory problem disguised as a TOPS contest."), true);
+  assert.equal(edgeVla.text.includes("t.co"), false);
+  assert.equal(edgeVla.text.includes("Required changes:"), false);
+  assert.equal(edgeVla.text.length, 256);
+  assert.equal((edgeVla.text.match(/\u2014/g) || []).length, 1);
   assert.equal(simtScalar.text, SIMT_SCALAR_TEXT);
   assert.equal(simtScalar.url, "https://x.com/Luke_Shanks_Liu/status/2138107070855725446");
   assert.equal(simtScalar.created_at, "2026-12-30T02:57:04.000Z");

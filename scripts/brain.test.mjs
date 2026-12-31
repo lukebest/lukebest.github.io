@@ -127,6 +127,12 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /US 12,405,801 B2/);
   assert.match(text, /scalarizing SIMT warp instructions/);
   assert.match(text, /96.9% of the vector pipe idle/);
+  assert.match(text, /NVIDIA's CUDA moat is going to erode faster than most people expect/);
+  assert.match(text, /CUDA, cuBLAS, Triton/);
+  assert.match(text, /what does NVIDIA actually have left/);
+  assert.match(text, /Spec sheets sell 67 TOPS on an 8 GB edge board/);
+  assert.match(text, /450M VLA takes 4.2 GB/);
+  assert.match(text, /Edge robotics is a memory problem disguised as a TOPS contest/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2138107163793052053/);
@@ -236,6 +242,12 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /US 2025\/0383879 A1/);
   assert.match(text, /scalarizing SIMT warp instructions/);
   assert.match(text, /96.9% of the vector pipe idle/);
+  assert.match(text, /NVIDIA's CUDA moat is going to erode faster than most people expect/);
+  assert.match(text, /CUDA, cuBLAS, Triton/);
+  assert.match(text, /what does NVIDIA actually have left/);
+  assert.match(text, /Spec sheets sell 67 TOPS on an 8 GB edge board/);
+  assert.match(text, /450M VLA takes 4.2 GB/);
+  assert.match(text, /Edge robotics is a memory problem disguised as a TOPS contest/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.match(text, /posts in this snapshot: 85/);
   assert.match(text, /posts in this snapshot: 86/);
@@ -243,6 +255,7 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /posts in this snapshot: 89/);
   assert.match(text, /posts in this snapshot: 90/);
   assert.match(text, /posts in this snapshot: 91/);
+  assert.match(text, /posts in this snapshot: 93/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -397,6 +410,8 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2137491370113950019",
     "2137841523857457599",
     "2138107070855725446",
+    "2138459079194632248",
+    "2138559523841310877",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

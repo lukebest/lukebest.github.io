@@ -608,6 +608,26 @@ Each claim below is only what the linked post says. This section covers only the
 1. GPU SIMT warps, NVIDIA patents US 12,405,801 B2 and US 2025/0383879 A1, and scalarizing warp instructions. The post says "Everyone thinks of a GPU as a pure 32-wide parallel vector machine." It says NVIDIA's granted patent US 12,405,801 B2 (Sep 2025) and its continuation US 2025/0383879 A1 (Dec 2025) — by Jack Choquette, Ronny Krashinsky, Olivier Giroux, Aditya Atluri et al. — focus on the exact opposite: scalarizing SIMT warp instructions onto dedicated serial execution units. It says that in modern AI kernels (FlashAttention, TMA descriptor setup, dynamic tile loops), pure 32-wide SIMT hits two ugly walls: either all 32 lanes redundantly burn ALUs and register-file ports computing the exact same base address, or you mask off 31 lanes and leave 96.9% of the vector pipe idle for a single elected thread. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-30T02:57:04.000Z · https://x.com/Luke_Shanks_Liu/status/2138107070855725446
 
+## 2026-12-31
+
+- fetched_at: 2026-12-31T13:34:42.604Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 93
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the two original public posts that were not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. NVIDIA CUDA software abstractions, AI agents, and rival silicon. The post says "NVIDIA's CUDA moat is going to erode faster than most people expect, for a simple reason: AI is about to eat the entire software stack." It says traditional multi-layer software abstractions exist because human cognitive bandwidth is tiny, and that CUDA, cuBLAS, Triton, and tall compiler stacks were built so human engineers would not lose their minds hand-scheduling registers, shared memory, and warp barriers. It says AI agents do not share that constraint: given an ISA spec, a memory hierarchy, and a profiler-in-the-loop, an agent will bypass decades of human-friendly abstractions to target rival silicon directly. It says that once kernel authoring and porting collapse toward zero cost, a software ecosystem stops being a fortress and starts looking like a convenience. It asks: "So if the CUDA moat collapses, what does NVIDIA actually have left?" followed by three thinking-face marks. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-31T08:54:57.000Z · https://x.com/Luke_Shanks_Liu/status/2138559523841310877
+
+2. Edge-board TOPS claims, VLA memory use, and OOM risk. The post says "Spec sheets sell 67 TOPS on an 8 GB edge board." It says that in practice a 450M VLA takes 4.2 GB in eager PyTorch and spikes to 6.8 GB under torch.compile, one stray process from OOM before a motor moves. It says "Edge robotics is a memory problem disguised as a TOPS contest." This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2026-12-31T02:15:49.000Z · https://x.com/Luke_Shanks_Liu/status/2138459079194632248
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.
