@@ -71,6 +71,8 @@ const CUDA_MOAT_TEXT = "NVIDIA's CUDA moat is going to erode faster than most pe
 
 const EDGE_VLA_TEXT = "Spec sheets sell 67 TOPS on an 8 GB edge board.\n\nIn practice, a 450M VLA takes 4.2 GB in eager PyTorch and spikes to 6.8 GB under torch.compile—one stray process from OOM before a motor moves.\n\nEdge robotics is a memory problem disguised as a TOPS contest.";
 
+const GATHER_SCATTER_TEXT = "Most people think of AI accelerators in terms of FLOPs, but the real divide in hardware efficiency is dense contiguous access versus sparse Gather/Scatter.\nDense workloads (GEMMs, standard convolutions) are a memory controller's dream: known base address, fixed stride, bulk DMA bursts straight into on-chip SRAM or VMEM. DRAM bursts stay full and the systolic array stays fed.\nSparse Gather / Scatter flips that completely. Whether you are pulling recommendation embeddings, routing MoE tokens, or indexing 3D point clouds, every access chases a data-dependent index table (mem[idx[i]]). Bursts shatter, cache hit rates collapse, and a wide matrix unit ends up sitting idle waiting on scattered HBM reads.";
+
 test("an undocumented handle stays not synced and keeps no invented posts", () => {
   const status = normalizeXStatus({
     handle: null,
@@ -170,28 +172,29 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(status.profile_url, "https://x.com/Luke_Shanks_Liu");
   assert.equal(status.reason, null);
   assert.equal(status.source, "x_api:get_users_posts");
-  assert.equal(raw.fetched_at, "2026-12-31T13:34:42.604Z");
-  assert.equal(status.posts.length, 93);
-  assert.equal(status.posts[0].id, "2138559523841310877");
-  assert.equal(status.posts[1].id, "2138459079194632248");
-  assert.equal(status.posts[2].id, "2138107070855725446");
-  assert.equal(status.posts[3].id, "2137841523857457599");
-  assert.equal(status.posts[4].id, "2137491370113950019");
-  assert.equal(status.posts[5].id, "2137469753086394626");
-  assert.equal(status.posts[6].id, "2136744397727502725");
-  assert.equal(status.posts[7].id, "2136279107382219165");
-  assert.equal(status.posts[8].id, "2135919727696658935");
-  assert.equal(status.posts[9].id, "2135568754159559015");
-  assert.equal(status.posts[10].id, "2135314250797322581");
-  assert.equal(status.posts[11].id, "2135195649272598881");
-  assert.equal(status.posts[12].id, "2135195359165215206");
-  assert.equal(status.posts[13].id, "2134873110117818597");
-  assert.equal(status.posts[14].id, "2134619055827169581");
-  assert.equal(status.posts[15].id, "2134112344196485414");
-  assert.equal(status.posts[16].id, "2133948188599922904");
-  assert.equal(status.posts[17].id, "2133762991262990779");
+  assert.equal(raw.fetched_at, "2027-01-01T13:48:31.072Z");
+  assert.equal(status.posts.length, 94);
+  assert.equal(status.posts[0].id, "2138994802004041952");
+  assert.equal(status.posts[1].id, "2138559523841310877");
+  assert.equal(status.posts[2].id, "2138459079194632248");
+  assert.equal(status.posts[3].id, "2138107070855725446");
+  assert.equal(status.posts[4].id, "2137841523857457599");
+  assert.equal(status.posts[5].id, "2137491370113950019");
+  assert.equal(status.posts[6].id, "2137469753086394626");
+  assert.equal(status.posts[7].id, "2136744397727502725");
+  assert.equal(status.posts[8].id, "2136279107382219165");
+  assert.equal(status.posts[9].id, "2135919727696658935");
+  assert.equal(status.posts[10].id, "2135568754159559015");
+  assert.equal(status.posts[11].id, "2135314250797322581");
+  assert.equal(status.posts[12].id, "2135195649272598881");
+  assert.equal(status.posts[13].id, "2135195359165215206");
+  assert.equal(status.posts[14].id, "2134873110117818597");
+  assert.equal(status.posts[15].id, "2134619055827169581");
+  assert.equal(status.posts[16].id, "2134112344196485414");
+  assert.equal(status.posts[17].id, "2133948188599922904");
+  assert.equal(status.posts[18].id, "2133762991262990779");
   assert.deepEqual(
-    status.posts.slice(21, 25).map((post) => post.id),
+    status.posts.slice(22, 26).map((post) => post.id),
     [
       "2132673806556946505",
       "2132665373246021774",
@@ -199,8 +202,8 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
       "2132481383159189565",
     ],
   );
-  assert.equal(status.posts[25].id, "2132408338050879555");
-  assert.equal(status.posts[34].id, "2131290646665200054");
+  assert.equal(status.posts[26].id, "2132408338050879555");
+  assert.equal(status.posts[35].id, "2131290646665200054");
   assert.equal(status.posts.some((post) => post.id === "2130347946784981024"), false);
   assert.equal(status.posts.some((post) => post.id === "2130921102885146694"), false);
   assert.equal(status.posts.some((post) => post.id === "2130844622012522718"), false);
@@ -273,6 +276,7 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   const stradivarius = status.posts.find((post) => post.id === "2131710554351788542");
   const claudeCode = status.posts.find((post) => post.id === "2131709227756605866");
   const infire = status.posts.find((post) => post.id === "2131668929668166121");
+  const gatherScatter = status.posts.find((post) => post.id === "2138994802004041952");
   const cudaMoat = status.posts.find((post) => post.id === "2138559523841310877");
   const edgeVla = status.posts.find((post) => post.id === "2138459079194632248");
   const simtScalar = status.posts.find((post) => post.id === "2138107070855725446");
@@ -387,6 +391,17 @@ test("the committed public snapshot is the synced Luke_Shanks_Liu file", () => {
   assert.equal(inco.url, "https://x.com/Luke_Shanks_Liu/status/2132287248154624079");
   assert.equal(inco.created_at, "2026-12-14T01:31:10.000Z");
   assert.equal((inco.text.match(/\u200b/g) || []).length, 0);
+  assert.equal(gatherScatter.text, GATHER_SCATTER_TEXT);
+  assert.equal(gatherScatter.url, "https://x.com/Luke_Shanks_Liu/status/2138994802004041952");
+  assert.equal(gatherScatter.created_at, "2027-01-01T13:44:36.000Z");
+  assert.equal(gatherScatter.text.startsWith("Most people think of AI accelerators in terms of FLOPs"), true);
+  assert.equal(gatherScatter.text.includes("dense contiguous access versus sparse Gather/Scatter"), true);
+  assert.equal(gatherScatter.text.includes("bulk DMA bursts straight into on-chip SRAM or VMEM"), true);
+  assert.equal(gatherScatter.text.includes("mem[idx[i]]"), true);
+  assert.equal(gatherScatter.text.endsWith("waiting on scattered HBM reads."), true);
+  assert.equal(gatherScatter.text.includes("t.co"), false);
+  assert.equal(gatherScatter.text.includes("Required changes:"), false);
+  assert.equal(gatherScatter.text.length, 706);
   assert.equal(cudaMoat.text, CUDA_MOAT_TEXT);
   assert.equal(cudaMoat.url, "https://x.com/Luke_Shanks_Liu/status/2138559523841310877");
   assert.equal(cudaMoat.created_at, "2026-12-31T08:54:57.000Z");

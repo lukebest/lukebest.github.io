@@ -41,9 +41,10 @@ describe("signal core", () => {
     const core = screen.getByTestId("signal-core");
     expect(core).toHaveAttribute("data-x-status", "synced");
     expect(core).toHaveTextContent("@Luke_Shanks_Liu");
-    expect(core).toHaveTextContent("93");
+    expect(core).toHaveTextContent("94");
     expect(core).toHaveTextContent("draft only, nothing publishes");
-    expect(screen.getAllByTestId("x-post")).toHaveLength(93);
+    expect(screen.getAllByTestId("x-post")).toHaveLength(94);
+    expect(core).toHaveTextContent("Most people think of AI accelerators in terms of FLOPs");
     expect(core).toHaveTextContent("无所适从");
     expect(core).toHaveTextContent("大概等了多久");
     expect(screen.queryByTestId("x-draft")).not.toBeInTheDocument();
