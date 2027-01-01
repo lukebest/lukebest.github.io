@@ -628,6 +628,23 @@ Each claim below is only what the linked post says. This section covers only the
 2. Edge-board TOPS claims, VLA memory use, and OOM risk. The post says "Spec sheets sell 67 TOPS on an 8 GB edge board." It says that in practice a 450M VLA takes 4.2 GB in eager PyTorch and spikes to 6.8 GB under torch.compile, one stray process from OOM before a motor moves. It says "Edge robotics is a memory problem disguised as a TOPS contest." This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
    - 2026-12-31T02:15:49.000Z · https://x.com/Luke_Shanks_Liu/status/2138459079194632248
 
+## 2027-01-01
+
+- fetched_at: 2027-01-01T13:48:31.072Z
+- snapshot: public/x-status.json
+- profile_url: https://x.com/Luke_Shanks_Liu
+- posts in this snapshot: 94
+- outbound: draft_only
+- publishes: no
+- This repository does not send these posts anywhere.
+
+### Themes and public statements
+
+Each claim below is only what the linked post says. This section covers only the one original public post that was not in the previous snapshot. These claims are public post lines, not confirmed private views, biography, or personality.
+
+1. Dense contiguous access versus sparse Gather/Scatter on AI accelerators. The post says "Most people think of AI accelerators in terms of FLOPs, but the real divide in hardware efficiency is dense contiguous access versus sparse Gather/Scatter." It says dense workloads (GEMMs, standard convolutions) are a memory controller's dream: known base address, fixed stride, bulk DMA bursts straight into on-chip SRAM or VMEM, DRAM bursts stay full, and the systolic array stays fed. It says sparse Gather / Scatter flips that completely: whether pulling recommendation embeddings, routing MoE tokens, or indexing 3D point clouds, every access chases a data-dependent index table (mem[idx[i]]), bursts shatter, cache hit rates collapse, and a wide matrix unit ends up sitting idle waiting on scattered HBM reads. This file records those public lines only. It does not treat them as a confirmed private view, biography, or personality.
+   - 2027-01-01T13:44:36.000Z · https://x.com/Luke_Shanks_Liu/status/2138994802004041952
+
 ## Not written
 
 No display name, X bio, or location is stored here as an identity fact.

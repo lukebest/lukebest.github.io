@@ -133,6 +133,10 @@ test("recent_memory is a workflow draft of public activity, not a personality fi
   assert.match(text, /Spec sheets sell 67 TOPS on an 8 GB edge board/);
   assert.match(text, /450M VLA takes 4.2 GB/);
   assert.match(text, /Edge robotics is a memory problem disguised as a TOPS contest/);
+  assert.match(text, /Most people think of AI accelerators in terms of FLOPs/);
+  assert.match(text, /dense contiguous access versus sparse Gather\/Scatter/);
+  assert.match(text, /mem\[idx\[i\]\]/);
+  assert.match(text, /waiting on scattered HBM reads/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.deepEqual(statusUrls(text), snapshot.posts.map((post) => post.url));
   assert.doesNotMatch(text, /2138107163793052053/);
@@ -248,6 +252,10 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /Spec sheets sell 67 TOPS on an 8 GB edge board/);
   assert.match(text, /450M VLA takes 4.2 GB/);
   assert.match(text, /Edge robotics is a memory problem disguised as a TOPS contest/);
+  assert.match(text, /Most people think of AI accelerators in terms of FLOPs/);
+  assert.match(text, /dense contiguous access versus sparse Gather\/Scatter/);
+  assert.match(text, /mem\[idx\[i\]\]/);
+  assert.match(text, /waiting on scattered HBM reads/);
   assert.doesNotMatch(text, /Required changes:/);
   assert.match(text, /posts in this snapshot: 85/);
   assert.match(text, /posts in this snapshot: 86/);
@@ -256,6 +264,7 @@ test("public_x_memory is a sourced draft and not a personality file", () => {
   assert.match(text, /posts in this snapshot: 90/);
   assert.match(text, /posts in this snapshot: 91/);
   assert.match(text, /posts in this snapshot: 93/);
+  assert.match(text, /posts in this snapshot: 94/);
   assert.match(text, /无所适从/);
   assert.match(text, /大概等了多久/);
   assert.match(text, /views\.md/);
@@ -412,6 +421,7 @@ test("views.md is a one-time sourced draft and not an autobiography", () => {
     "2138107070855725446",
     "2138459079194632248",
     "2138559523841310877",
+    "2138994802004041952",
   ];
   assert.equal(included.length + excluded.length, snapshot.posts.length);
   for (const id of included) {

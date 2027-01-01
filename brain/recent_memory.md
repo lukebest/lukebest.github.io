@@ -67,8 +67,11 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - status: synced
 - handle: Luke_Shanks_Liu
 - profile_url: https://x.com/Luke_Shanks_Liu
-- fetched_at: 2026-12-31T13:34:42.604Z
+- fetched_at: 2027-01-01T13:48:31.072Z
 - source: x_api:get_users_posts
+- 2027-01-01T13:44:36.000Z · Most people think of AI accelerators in terms of FLOPs, but the real divide in hardware efficiency is dense contiguous access versus sparse Gather/Scatter.
+Dense workloads (GEMMs, standard convolutions) are a memory controller's dream: known base address, fixed stride, bulk DMA bursts straight into on-chip SRAM or VMEM. DRAM bursts stay full and the systolic array stays fed.
+Sparse Gather / Scatter flips that completely. Whether you are pulling recommendation embeddings, routing MoE tokens, or indexing 3D point clouds, every access chases a data-dependent index table (mem[idx[i]]). Bursts shatter, cache hit rates collapse, and a wide matrix unit ends up sitting idle waiting on scattered HBM reads. · https://x.com/Luke_Shanks_Liu/status/2138994802004041952
 - 2026-12-31T08:54:57.000Z · NVIDIA's CUDA moat is going to erode faster than most people expect, for a simple reason: AI is about to eat the entire software stack.
 
 Traditional multi-layer software abstractions exist because human cognitive bandwidth is tiny. We built CUDA, cuBLAS, Triton, and tall compiler stacks so human engineers wouldn't lose their minds hand-scheduling registers, shared memory, and warp barriers.
