@@ -13,10 +13,10 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 - source_events: https://api.github.com/users/lukebest/events/public
 - source_repos: https://api.github.com/users/lukebest/repos?type=owner&sort=pushed&per_page=100
 - source_stars: https://api.github.com/users/lukebest/starred?per_page=10&sort=created
-- fetched_at: 2027-01-01T09:42:41.199Z
+- fetched_at: 2027-01-02T09:03:39.078Z
 - ok: yes
 - reason: none
-- events_in_window: 99
+- events_in_window: 100
 - events_recorded_below: 12
 - public_repo_count: 23
 - repo_list_complete: yes
@@ -24,23 +24,23 @@ This file is not a biography. It is not Luke speaking. Personality, views, email
 
 ## Public events
 
+- 2027-01-02T00:01:15Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 39f9080 · commits 1 · subject: fix fig · https://github.com/lukebest/physical_ai_book/commit/39f908088809d83ab1a620305960acf6e45c0751
+- 2027-01-01T13:55:05Z · pull_request · merged · lukebest/lukebest.github.io · #26 · https://github.com/lukebest/lukebest.github.io/pull/26
+- 2027-01-01T13:52:41Z · pull_request · opened · lukebest/lukebest.github.io · #26 · https://github.com/lukebest/lukebest.github.io/pull/26
+- 2026-12-31T13:38:28Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 66a7a8b · commits 1 · subject: 同步 2 条公开 X 原发帖到 Signal Core 与公开记忆 (#25) · https://github.com/lukebest/lukebest.github.io/commit/66a7a8b5fd7f1cdc37ace6b70e120bc4f0315eac
 - 2026-12-31T13:38:28Z · pull_request · merged · lukebest/lukebest.github.io · #25 · https://github.com/lukebest/lukebest.github.io/pull/25
 - 2026-12-31T13:36:46Z · pull_request · opened · lukebest/lukebest.github.io · #25 · https://github.com/lukebest/lukebest.github.io/pull/25
+- 2026-12-31T07:45:27Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 5b1f245 · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/5b1f245feddf57985835de8a61ce9975cb606323
+- 2026-12-31T07:39:42Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 479473f · commits 1 · subject: refactor: replace core problems in preface with Physical AI first principles an… · https://github.com/lukebest/physical_ai_book/commit/479473f24f7dcf4960de08220d5fd96f9dabe0c3
 - 2026-12-31T07:13:36Z · star · started · nfzerox/macOSOniPad · https://github.com/nfzerox/macOSOniPad
-- 2026-12-31T04:53:43Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 657b5d4 · commits 1 · subject: docs(outline): remove old 05-Sim-to-Real与闭环验证流水线.md (moved to ch 11) · https://github.com/lukebest/physical_ai_book/commit/657b5d42e2415e3e7be5d4e219b799083bf8015e
-- 2026-12-31T04:33:07Z · star · started · zkrun/academic-humanizer-zh · https://github.com/zkrun/academic-humanizer-zh
-- 2026-12-30T17:11:24Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 5f58363 · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/5f583632f6a4132d0538a76a40af9845b6abada2
-- 2026-12-30T16:10:42Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 969caed · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/969caed747bc1c8d9f8f587bd70ca7202c652964
-- 2026-12-30T15:12:37Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 218515d · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/218515de396253ea73f4d6098b3a2d8139fb9f01
-- 2026-12-30T15:02:36Z · push · lukebest/physical_ai_book · ref refs/heads/main · head ee81d19 · commits 9 · subject: docs: revise 5 core questions and reorganize chapter outline · subject: docs: remove obsolete stub 04-边缘NPU与异构SoC架构.md (moved to ch 07) · subject: docs: remove obsolete stub 05-片上网络与系统互联.md (moved to ch 09) · https://github.com/lukebest/physical_ai_book/commit/ee81d19365801a73107bb70f1e8b443fb3bd7ab2
-- 2026-12-30T15:02:35Z · pull_request · merged · lukebest/physical_ai_book · #2 · https://github.com/lukebest/physical_ai_book/pull/2
-- 2026-12-30T13:54:32Z · push · lukebest/lukebest.github.io · ref refs/heads/master · head 530b650 · commits 1 · subject: 同步 1 条公开 X 原发帖到 Signal Core 与公开记忆 (#24) · https://github.com/lukebest/lukebest.github.io/commit/530b6503bae7ecfb719ac164b39183c9f49bd70a
-- 2026-12-30T13:54:31Z · pull_request · merged · lukebest/lukebest.github.io · #24 · https://github.com/lukebest/lukebest.github.io/pull/24
+- 2026-12-31T07:05:17Z · push · lukebest/physical_ai_book · ref refs/heads/main · head fbbd48a · commits 1 · subject: refine: focus preface on 4 core architecture problems, unify reading paths, and… · https://github.com/lukebest/physical_ai_book/commit/fbbd48a6450e302930a34a32946ac1b1cb9071b1
+- 2026-12-31T04:54:08Z · push · lukebest/physical_ai_book · ref refs/heads/main · head d12b0c7 · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/d12b0c7b0e9cda080f53a50323322174a880a14f
+- 2026-12-31T04:53:43Z · push · lukebest/physical_ai_book · ref refs/heads/main · head 657b5d4 · commit count unavailable · https://github.com/lukebest/physical_ai_book/commit/657b5d42e2415e3e7be5d4e219b799083bf8015e
 
 ## Public repos by recent push
 
-- lukebest/physical_ai_book · pushed 2027-01-01T04:42:26Z · stars 1 · language Python · https://github.com/lukebest/physical_ai_book
-- lukebest/lukebest.github.io · pushed 2026-12-31T13:38:27Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
+- lukebest/physical_ai_book · pushed 2027-01-02T00:01:15Z · stars 1 · language Python · https://github.com/lukebest/physical_ai_book
+- lukebest/lukebest.github.io · pushed 2027-01-01T13:55:05Z · stars 0 · language JavaScript · https://github.com/lukebest/lukebest.github.io
 - lukebest/ascend-lab-3d · pushed 2026-12-29T09:48:07Z · stars 0 · language HTML · https://github.com/lukebest/ascend-lab-3d
 - lukebest/TuringSim · pushed 2026-12-28T08:06:34Z · stars 0 · language C++ · https://github.com/lukebest/TuringSim
 - lukebest/bufferless-ring-noc · pushed 2026-12-22T08:35:21Z · stars 0 · language C++ · https://github.com/lukebest/bufferless-ring-noc
